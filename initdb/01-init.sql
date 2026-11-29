@@ -768,9 +768,9 @@ COPY public.documento_digital (id, titulo, tipo, peso, fecha_actualizacion, link
 \.
 
 COPY public.estudiante_autoridad (id, nombre, cargo, imagen) FROM stdin;
-2	Univ. Alejandra Edith Salas Birrueta	Delegada Estudiantil	/images/institucional/estudiante_salas.jpeg
-3	Univ. Alejandra Adela Velarde Machicado	Delegada Estudiantil	/images/institucional/estudiante_velarde.jpeg
-1	Univ. Jhoseline Gloria Chambi Velasco	Delegada Estudiantil	/images/institucional/estudiante_chambi.jpeg
+2	Univ. Alejandra Edith Salas Birrueta	Delegada Estudiantil	
+3	Univ. Alejandra Adela Velarde Machicado	Delegada Estudiantil	
+1	Univ. Jhoseline Gloria Chambi Velasco	Delegada Estudiantil	
 \.
 
 COPY public.evento (id, fecha, color, categoria, titulo, hora, ubicacion, estado) FROM stdin;
@@ -974,13 +974,13 @@ COPY public.modulo (id_modulo, titulo_modulo, numero_modulo) FROM stdin;
 
 COPY public.noticia (id, categoria, color, fecha, titulo, extracto, imagen_url, tiempo_lectura, enlace, estado, fecha_expiracion) FROM stdin;
 7	Comunicado	#00447e	2026-06-02	Comunicado de ampliación para recepción de files de auxiliaturas de cátedra	Se comunica a los postulantes que la entrega física de documentos se extiende excepcionalmente en la secretaría del IETA.	\N	2 min	/estudiantes/convocatorias-auxiliaturas	published	\N
-8	Becas	#ea580c	2026-05-01	Convocatoria caducada para becas de investigación en ciencia de datos	Esta noticia ya no se mostrará públicamente porque su fecha de vencimiento (expiryDate) está en el pasado.	/images/inicio/noticia_becas.jpg	3 min	#	published	2026-05-15
-1	Investigación	#ea580c	2025-03-15	Investigadores de la Carrera publican en revista ISI sobre modelos de pobreza multidimensional en Bolivia	El equipo del IETA presentó resultados de tres años de investigación aplicada con datos del INE, siendo la primera publicación boliviana en el índice.	/images/inicio/noticia_pobreza.jpg	4 min	/investigacion/proyectos	published	\N
-2	Académico	#00447e	2025-03-10	Apertura de inscripciones para la Maestría en Análisis de Datos 2025	El Postgrado de la Carrera de Estadística anuncia el inicio de inscripciones para la nueva cohorte y programas de postgrado autofinanciados.	/images/inicio/noticia_maestria.jpg	3 min	/postgrado/maestria-autofinanciada	published	\N
-3	Eventos	#64748b	2025-03-05	Feria de Ciencia de Datos: estudiantes presentan proyectos de análisis social	La segunda edición reunió a más de 150 estudiantes con proyectos estadísticos innovadores orientados al desarrollo nacional.	/images/inicio/noticia_feria.jpg	5 min	/investigacion/revista-varianza	published	\N
-4	Institucional	#00447e	2025-03-01	Actualización del Reglamento Académico de la Gestión de la Carrera	Nuevos lineamientos aprobados para agilizar los procesos de evaluación y el seguimiento estudiantil.	/images/inicio/noticia_reglamento.jpg	2 min	/institucional/reglamentos	published	\N
-5	Postgrado	#ea580c	2025-02-27	Becas parciales para diplomados en estadística aplicada en el sector público	Convocatoria abierta para profesionales que buscan especializarse en el análisis de datos masivos y toma de decisiones.	/images/inicio/noticia_becas.jpg	3 min	/postgrado/diplomados	published	\N
-6	Convocatorias	#ea580c	2025-02-20	Convocatoria de Auxiliaturas Académicas para la Gestión 2026	Se publican las plazas oficiales para postulantes a auxiliares de docencia y laboratorio en diversas materias.	/images/inicio/noticia_auxiliaturas.jpg	4 min	/estudiantes/convocatorias-auxiliaturas	published	\N
+8	Becas	#ea580c	2026-05-01	Convocatoria caducada para becas de investigación en ciencia de datos	Esta noticia ya no se mostrará públicamente porque su fecha de vencimiento (expiryDate) está en el pasado.	\N	3 min	#	published	2026-05-15
+1	Investigación	#ea580c	2025-03-15	Investigadores de la Carrera publican en revista ISI sobre modelos de pobreza multidimensional en Bolivia	El equipo del IETA presentó resultados de tres años de investigación aplicada con datos del INE, siendo la primera publicación boliviana en el índice.	\N	4 min	/investigacion/proyectos	published	\N
+2	Académico	#00447e	2025-03-10	Apertura de inscripciones para la Maestría en Análisis de Datos 2025	El Postgrado de la Carrera de Estadística anuncia el inicio de inscripciones para la nueva cohorte y programas de postgrado autofinanciados.	\N	3 min	/postgrado/maestria-autofinanciada	published	\N
+3	Eventos	#64748b	2025-03-05	Feria de Ciencia de Datos: estudiantes presentan proyectos de análisis social	La segunda edición reunió a más de 150 estudiantes con proyectos estadísticos innovadores orientados al desarrollo nacional.	\N	5 min	/investigacion/revista-varianza	published	\N
+4	Institucional	#00447e	2025-03-01	Actualización del Reglamento Académico de la Gestión de la Carrera	Nuevos lineamientos aprobados para agilizar los procesos de evaluación y el seguimiento estudiantil.	\N	2 min	/institucional/reglamentos	published	\N
+5	Postgrado	#ea580c	2025-02-27	Becas parciales para diplomados en estadística aplicada en el sector público	Convocatoria abierta para profesionales que buscan especializarse en el análisis de datos masivos y toma de decisiones.	\N	3 min	/postgrado/diplomados	published	\N
+6	Convocatorias	#ea580c	2025-02-20	Convocatoria de Auxiliaturas Académicas para la Gestión 2026	Se publican las plazas oficiales para postulantes a auxiliares de docencia y laboratorio en diversas materias.	\N	4 min	/estudiantes/convocatorias-auxiliaturas	published	\N
 \.
 
 COPY public.organiza_posgrado (id_programa, id_modulo) FROM stdin;
