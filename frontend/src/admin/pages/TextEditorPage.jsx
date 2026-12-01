@@ -23,6 +23,7 @@ import TesisCrud from '../components/TesisCrud'
 import BancoDatosCrud from '../components/BancoDatosCrud'
 import DatosArchivoCrud from '../components/DatosArchivoCrud'
 import NoticiaCrud from '../components/NoticiaCrud'
+import UserCrud from '../components/UserCrud'
 import CarouselEditor from '../components/CarouselEditor'
 
 import {
@@ -438,6 +439,7 @@ export default function TextEditorPage() {
   const [sections, setSections] = useState([])
   const [savedValues, setSavedValues] = useState({})
   const [activePageSlug, setActivePageSlug] = useState('/')
+  const [activeAdminSection, setActiveAdminSection] = useState('contenido')
   const [openNavGroup, setOpenNavGroup] = useState(null)
   const [activeKey, setActiveKey] = useState('')
   const [loading, setLoading] = useState(true)
@@ -589,6 +591,7 @@ export default function TextEditorPage() {
     ].includes(slug)
 
   const changePage = (pageSlug) => {
+    setActiveAdminSection('contenido')
     setActivePageSlug(pageSlug)
     setSearchTerm('')
     setTypeFilter('all')
@@ -659,6 +662,7 @@ export default function TextEditorPage() {
   }
 
   const openQuickAccess = (item) => {
+    setActiveAdminSection('contenido')
     setActivePageSlug(item.slug)
     setSearchTerm('')
     setTypeFilter('all')
@@ -860,15 +864,17 @@ export default function TextEditorPage() {
                 </span>
               </button>
             )}
-            <a
-              href={activePageSlug}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-semibold text-umsa-blue transition hover:border-umsa-blue hover:bg-sky-100 shadow-2xs"
-            >
-              <IconExternalLink className="h-4 w-4" />
-              <span>Ver página en vivo</span>
-            </a>
+            {activeAdminSection !== 'usuarios' && (
+              <a
+                href={activePageSlug}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-semibold text-umsa-blue transition hover:border-umsa-blue hover:bg-sky-100 shadow-2xs"
+              >
+                <IconExternalLink className="h-4 w-4" />
+                <span>Ver página en vivo</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={signOut}
@@ -892,7 +898,10 @@ export default function TextEditorPage() {
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {QUICK_ACCESS_ITEMS.map((item) => {
-              const isCurrent = activePageSlug === item.slug && pageMode === item.mode
+              const isCurrent =
+                activeAdminSection === 'contenido' &&
+                activePageSlug === item.slug &&
+                pageMode === item.mode
               return (
                 <button
                   key={item.id}
@@ -915,7 +924,9 @@ export default function TextEditorPage() {
         {/* Page navigation tabs */}
         <div ref={navRef} className="relative z-10 mb-4 flex flex-wrap gap-1 border-b border-slate-200 pb-1">
           {pageGroups.map((group, groupIndex) => {
-            const groupHasActivePage = group.items.some((item) => item.slug === activePageSlug)
+            const groupHasActivePage =
+              activeAdminSection === 'contenido' &&
+              group.items.some((item) => item.slug === activePageSlug)
             const groupSectionCount = group.items.reduce(
               (total, item) =>
                 total + sections.filter((section) => normalizePageSlug(section.paginaSlug) === item.slug).length,
@@ -931,7 +942,7 @@ export default function TextEditorPage() {
                   type="button"
                   onClick={() => changePage(tab.slug)}
                   className={`rounded-t-lg px-4 py-3 text-sm font-semibold transition ${
-                    activePageSlug === tab.slug
+                    activeAdminSection === 'contenido' && activePageSlug === tab.slug
                       ? 'bg-umsa-blue text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-200 hover:text-umsa-blue'
                   }`}
@@ -995,9 +1006,29 @@ export default function TextEditorPage() {
               </div>
             )
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setActiveAdminSection('usuarios')
+              setOpenNavGroup(null)
+            }}
+            className={`ml-auto inline-flex items-center gap-2 rounded-t-lg px-4 py-3 text-sm font-semibold transition ${
+              activeAdminSection === 'usuarios'
+                ? 'bg-umsa-blue text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-200 hover:text-umsa-blue'
+            }`}
+          >
+            <IconUsers className="h-4 w-4" />
+            <span>Usuarios</span>
+          </button>
         </div>
 
         {/* Main Editor Container */}
+        {activeAdminSection === 'usuarios' ? (
+          <div className="min-h-[660px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
+            <UserCrud />
+          </div>
+        ) : (
         <div className="grid min-h-[660px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-[340px_1fr]">
           {/* Sidebar with Grouped Sections */}
           <aside className="flex flex-col border-b border-slate-200 bg-slate-50 lg:border-b-0 lg:border-r">
@@ -1838,6 +1869,7 @@ export default function TextEditorPage() {
             )}
           </section>
         </div>
+        )}
       </div>
 
       {/* Notificación flotante (toast) */}
