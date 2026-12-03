@@ -52,18 +52,15 @@ const AboutHeroSection = ({ hero }) => (
       <div className="relative">
         <div className="absolute -inset-10 rounded-full bg-blue-500/5 blur-[60px]" />
         <div className="relative overflow-hidden rounded-[3rem] border border-slate-200 bg-white shadow-2xl">
-          <img 
-            src={hero.imageUrl} 
-            onError={(e) => { e.target.style.display = 'none'; }} 
-            className="h-[400px] w-full object-cover grayscale-[0.6] brightness-90 contrast-[1.2] md:h-[500px]" 
-            alt="UMSA Legacy" 
+          <img
+            src={hero.imageUrl}
+            onError={(e) => { e.target.style.display = 'none'; }}
+            className="h-[400px] w-full object-cover grayscale-[0.6] brightness-90 contrast-[1.2] md:h-[500px]"
+            alt="UMSA Legacy"
           />
           <div className="absolute inset-0 bg-[#00447e]/10" />
 
-          <div className="absolute bottom-6 right-6 rounded-[2rem] border-b-[4px] border-[#c2410c] bg-white p-6 text-center shadow-2xl md:p-8">
-            <div className="text-2xl font-black uppercase italic leading-none tracking-tighter text-[#002a52] md:text-3xl">50 ANOS</div>
-            <p className="mt-2 text-base sm:text-base md:text-lg font-black uppercase tracking-[0.2em] text-slate-400">Trayectoria</p>
-          </div>
+
         </div>
       </div>
     </div>
