@@ -104,10 +104,15 @@ export const Footer = () => {
                 Contacto
               </h3>
               <div className="space-y-3.5">
-                <div className="flex items-start gap-3">
+                <a
+                  href={footerAbout.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-sm text-slate-300 hover:text-white transition-colors"
+                >
                   <MapPin className="size-4 text-orange-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-slate-300 leading-snug">{footerAbout.address}</p>
-                </div>
+                  <span className="leading-snug">{footerAbout.address}</span>
+                </a>
                 {footerAbout.phones.map((phoneItem, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <Phone className="size-4 text-[#2563eb] shrink-0" />
@@ -154,6 +159,16 @@ export const Footer = () => {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
+                <a
+                  href={footerAbout.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-xl bg-slate-900/90 hover:bg-orange-500 border border-slate-700 hover:border-orange-400 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition-all"
+                >
+                  <MapPin className="size-3.5 text-orange-400 group-hover:text-white" />
+                  <span>Abrir en Google Maps</span>
+                  <ExternalLink className="size-3" />
+                </a>
               </div>
             </div>
 
