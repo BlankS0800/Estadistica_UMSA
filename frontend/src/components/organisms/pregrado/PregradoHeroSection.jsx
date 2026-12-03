@@ -58,7 +58,7 @@ function PregradoHeroSection({ hero }) {
       </div>
 
       <div className="absolute bottom-10 right-10 hidden flex-col items-end gap-2 font-mono text-[9px] text-white opacity-10 md:flex">
-        <div className="flex items-center gap-3"><span>REGRESION</span> <div className="h-px w-20 bg-white" /> <span>y = b0 + b1x</span></div>
+        <div className="flex items-center gap-3"><span>REGRESIÓN</span> <div className="h-px w-20 bg-white" /> <span>y = b0 + b1x</span></div>
         <div className="flex items-center gap-3"><span>CONFIANZA</span> <div className="h-px w-20 bg-white" /> <span>95% CI</span></div>
       </div>
     </section>

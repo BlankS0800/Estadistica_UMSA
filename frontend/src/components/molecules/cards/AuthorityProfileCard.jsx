@@ -24,7 +24,7 @@ const AuthorityProfileCard = ({ member }) => (
         </div>
 
         <button type="button" className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-[#00447e] transition-[gap] duration-300 hover:gap-4 motion-reduce:transition-none">
-          Ver Perfil Academico
+          Ver Perfil Académico
           <ArrowRight size={14} className="text-[#c2410c]" />
         </button>
       </div>

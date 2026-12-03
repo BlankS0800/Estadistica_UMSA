@@ -131,7 +131,7 @@ function RegulationsPage() {
               <div className="max-w-2xl">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="h-1 w-12 bg-[#c2410c]" />
-                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50">Jerarquia Superior</span>
+                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white/50">Jerarquía Superior</span>
                 </div>
                 <h2 className="text-4xl font-black uppercase italic leading-none tracking-tighter text-white md:text-5xl">
                   Marco Normativo <br />
@@ -236,7 +236,7 @@ function RegulationsPage() {
                     onClick={() => setIsModalOpen(true)}
                     className="flex items-center gap-4 rounded-full bg-white px-10 py-5 text-xs font-black uppercase tracking-widest text-[#002a52] shadow-xl transition-[background-color,color] hover:bg-[#c2410c] hover:text-white"
                   >
-                    Explorar resolucion historica <ArrowRight size={20} />
+                    Explorar resolución histórica <ArrowRight size={20} />
                   </button>
                 </div>
 

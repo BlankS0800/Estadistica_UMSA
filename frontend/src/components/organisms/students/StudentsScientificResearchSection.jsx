@@ -14,7 +14,7 @@ function StudentsScientificResearchSection({ researchLines, studyNodes }) {
       <div className="mt-20 rounded-[3rem] border border-slate-200 bg-white p-8 shadow-xl md:p-10">
         <StudentsCenterSectionHeader
           tag="Especialización"
-          title="Grupos de estudio estrategicos"
+          title="Grupos de estudio estratégicos"
           sub="Nodos de investigación donde la teoría se convierte en práctica con proyectos y experimentación real."
         />
 

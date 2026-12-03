@@ -33,7 +33,9 @@ export default function RecursosRevistasPage() {
       );
     }
     if (activeFilter === 'Boletines') {
-      return list.filter((pub) => pub.categoria === 'Boletin Informativo');
+      return list.filter(
+        (pub) => pub.categoria === 'Boletín Informativo' || pub.categoria === 'Boletin Informativo'
+      );
     }
     return list;
   }, [activeFilter, data.publicaciones]);

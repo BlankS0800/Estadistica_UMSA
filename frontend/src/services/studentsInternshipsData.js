@@ -34,7 +34,7 @@ function buildSectionMap(sections) {
 
 export const studentsInternshipsHero = {
   eyebrow: 'Vinculación laboral y titulación',
-  title: ['Gestión de Pasantías y', 'Prácticas Pre-Profesionales'],
+  title: ['Gestión de Pasantías y', 'Prácticas Preprofesionales'],
   description:
     'Conecta tu formación estadística con instituciones públicas y privadas. Encuentra plazas activas, requisitos y rutas de postulación.',
   leftShape: Sigma,
@@ -150,7 +150,7 @@ export const studentsInternshipDocuments = [
   },
   {
     title: 'Reglamento de Pasantías',
-    desc: 'Normativa oficial sobre prácticas pre-profesionales.',
+    desc: 'Normativa oficial sobre prácticas preprofesionales.',
     icon: ShieldCheck,
     tone: 'slate',
   },

@@ -222,7 +222,7 @@ export const curriculumData = [
     subjects: [
       { id: 'EST 362', n: 'Estadística Computacional', area: 'prog', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 351', 'EST 354'] },
       { id: 'EST 365', n: 'Métodos Multivariados I', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 353'] },
-      { id: 'EST 367', n: 'Series Tiempo Univariante', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 355'] },
+      { id: 'EST 367', n: 'Series de Tiempo Univariante', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 355'] },
       { id: 'EST 368', n: 'Metodología de Investigación', area: 'other', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 354'] },
       { id: 'EST 366', n: 'Estadística Bayesiana I', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 243'] },
     ],
@@ -234,7 +234,7 @@ export const curriculumData = [
       { id: 'EST 373', n: 'Diseño de Experimentos', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 353'] },
       { id: 'EST 375', n: 'Métodos Multivariados II', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 365'] },
       { id: 'EST 374', n: 'Análisis de Datos Categóricos', area: 'stats', hp: 8, hnp: 4, ht: 240, cred: 6, pre: ['EST 353'] },
-      { id: 'EST 372', n: 'Análisis de Datos Masivo I', area: 'prog', hp: 10, hnp: 4, ht: 280, cred: 7, pre: ['EST 365'] },
+      { id: 'EST 372', n: 'Análisis de Datos Masivos I', area: 'prog', hp: 10, hnp: 4, ht: 280, cred: 7, pre: ['EST 365'] },
       { id: 'OPT I', n: 'Optativa I', area: 'opt', hp: 8, hnp: 2, ht: 200, cred: 5, pre: [] },
     ],
   },
@@ -279,7 +279,7 @@ export const electivesAreas = [
       { id: 'MAP 202', n: 'Cartografía', pre: 'Computación Est. I', ht: 200, cr: 5 },
       { id: 'GEO 304', n: 'Geografía Regional', pre: 'Cartografía', ht: 200, cr: 5 },
       { id: 'GEO 305', n: 'Sistemas de Inf. Geográfica', pre: 'Geografía regional', ht: 400, cr: 10 },
-      { id: 'GOE 406', n: 'Métodos Est. Geografía', pre: 'Cartografía', ht: 200, cr: 5 },
+      { id: 'GEO 406', n: 'Métodos Est. Geografía', pre: 'Cartografía', ht: 200, cr: 5 },
     ],
   },
   {

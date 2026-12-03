@@ -62,7 +62,7 @@ export const autoresVarianzaManuscriptTypes = [
   { label: 'DE REVISIÓN', desc: 'ESTADO DEL ARTE', icon: ScrollText },
   { label: 'ESTUDIOS DE CASO', desc: 'FENÓMENOS ESPECÍFICOS', icon: Microscope },
   { label: 'NOTAS CIENTÍFICAS', desc: 'AVANCES BREVES', icon: FileBadge },
-  { label: 'COMUNICACIONES', desc: 'INTERÉS ESTIMULAR', icon: MailPlus },
+  { label: 'COMUNICACIONES', desc: 'INTERÉS PARTICULAR', icon: MailPlus },
   { label: 'RESEÑAS', desc: 'SOBRE LIBROS RECIENTES', icon: BookOpen },
   { label: 'DE ENSEÑANZA', desc: 'CLARIFICACIÓN TEÓRICA', icon: GraduationCap },
   { label: 'DATA REPORTS', desc: 'TABULACIÓN TÉCNICA', icon: Database },

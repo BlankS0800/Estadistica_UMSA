@@ -41,7 +41,7 @@ export const HeroSlideContent = ({ slide }) => {
           to={slide.secondaryTo}
           href={slide.secondaryHref}
         >
-          Mas informacion
+          Más información
         </Button>
       </div>
     </div>

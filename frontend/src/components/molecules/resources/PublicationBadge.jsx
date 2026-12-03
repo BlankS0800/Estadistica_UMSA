@@ -22,7 +22,7 @@ export default function PublicationBadge({ text, type }) {
     styles = 'bg-[#ea580c]/10 text-[#ea580c] border-[#ea580c]/20';
     Icon = Award;
   }
-  if (text === 'Boletin Informativo') {
+  if (text === 'Boletín Informativo' || text === 'Boletin Informativo') {
     styles = 'bg-blue-50 text-blue-700 border-blue-200';
     Icon = Newspaper;
   }

@@ -30,7 +30,7 @@ function StudentsCallCard({
             <CallIcon size={30} />
           </div>
 
-          <p className="mb-1 text-xs font-black uppercase tracking-[0.3em] text-blue-200">Cierre de postulacion</p>
+          <p className="mb-1 text-xs font-black uppercase tracking-[0.3em] text-blue-200">Cierre de postulación</p>
           <h3 className="text-2xl font-black leading-tight tracking-tight text-white">{call.closeDate}</h3>
         </div>
 
@@ -61,7 +61,7 @@ function StudentsCallCard({
 
           <div className="mb-6 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
-              <p className="mb-1 text-xs font-black uppercase tracking-widest text-slate-400">Publicacion oficial</p>
+              <p className="mb-1 text-xs font-black uppercase tracking-widest text-slate-400">Publicación oficial</p>
               <p className="text-xs font-bold text-[#001d3d]">{call.pubDate}</p>
             </div>
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">

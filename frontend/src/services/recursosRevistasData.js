@@ -137,7 +137,7 @@ export async function loadRevistasPageData() {
         const alcance = r.tipo?.toLowerCase().includes('nacional')
           ? 'Nacional'
           : r.tipo?.toLowerCase().includes('bolet')
-          ? 'Boletin Informativo'
+          ? 'Boletín Informativo'
           : 'Internacional';
         return {
           id: r.id ? `pub-db-${r.id}` : `pub-${Math.random()}`,

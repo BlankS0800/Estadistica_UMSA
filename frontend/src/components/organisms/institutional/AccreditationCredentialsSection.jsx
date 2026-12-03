@@ -21,8 +21,8 @@ const AccreditationCredentialsSection = ({ credentials }) => (
 
     <div className="mx-auto max-w-[1440px]">
       <div className="mb-24 text-center">
-        <span className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.6em] text-[#c2410c]">Documentacion Oficial</span>
-        <h2 className="mt-4 text-4xl font-black uppercase italic tracking-tighter text-slate-900 md:text-5xl">Galeria de Credenciales</h2>
+        <span className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.6em] text-[#c2410c]">Documentación Oficial</span>
+        <h2 className="mt-4 text-4xl font-black uppercase italic tracking-tighter text-slate-900 md:text-5xl">Galería de Credenciales</h2>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-3">

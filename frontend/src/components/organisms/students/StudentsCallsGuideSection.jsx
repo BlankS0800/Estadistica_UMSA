@@ -12,7 +12,7 @@ function StudentsCallsGuideSection({ steps }) {
       <div className="relative mx-auto max-w-[1280px]">
         <StudentsSectionHeader
           tag="Procedimiento"
-          title="Guia de postulacion"
+          title="Guía de postulación"
           sub="Sigue estos pasos para evitar observaciones y asegurar una entrega completa del expediente."
           center
         />

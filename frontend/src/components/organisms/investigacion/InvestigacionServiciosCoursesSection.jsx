@@ -50,7 +50,7 @@ const InvestigacionServiciosCoursesSection = ({ cursos, softwareStack, areasExpe
                 </div>
                 <div className="flex flex-col sm:flex-row gap-4">
                    <button className="flex-1 bg-[#001d3d] text-white px-8 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-[#ea580c] transition-all shadow-xl shadow-blue-900/20">
-                     Pre-Inscribirme Ahora
+                     Preinscribirme Ahora
                    </button>
                    <button className="border-2 border-slate-200 text-[#001d3d] px-8 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-white transition-all flex items-center justify-center gap-3">
                      Descargar Programa <Download size={18}/>

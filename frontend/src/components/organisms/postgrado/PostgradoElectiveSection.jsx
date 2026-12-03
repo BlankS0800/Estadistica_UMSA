@@ -34,7 +34,7 @@ function PostgradoElectiveSection({ section }) {
                         <span className="rounded-full bg-white px-2 py-1 text-base sm:text-base md:text-lg font-black uppercase tracking-widest text-slate-400">{item.cr} cred</span>
                       </div>
                       <h4 className="mb-1 text-sm sm:text-base md:text-lg font-black uppercase tracking-tight text-slate-800">{item.name}</h4>
-                      <p className="text-base sm:text-base md:text-lg font-bold uppercase tracking-widest text-slate-400">Prerequisito: {item.pre}</p>
+                      <p className="text-base sm:text-base md:text-lg font-bold uppercase tracking-widest text-slate-400">Prerrequisito: {item.pre}</p>
                     </li>
                   ))}
                 </ul>

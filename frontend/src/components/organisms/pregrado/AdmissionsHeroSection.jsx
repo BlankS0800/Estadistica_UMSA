@@ -31,7 +31,7 @@ function AdmissionsHeroSection({ hero }) {
           <div className="my-6 h-[1px] w-full bg-white/10" />
           <div className="flex gap-8 text-center font-mono text-sm sm:text-base md:text-lg uppercase tracking-widest text-white/40">
             {hero.stats.channels.map((item) => (
-              <div key={item}><span className="block text-base text-white">{item}</span> Via</div>
+              <div key={item}><span className="block text-base text-white">{item}</span> Vía</div>
             ))}
           </div>
         </div>

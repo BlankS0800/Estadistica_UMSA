@@ -14,7 +14,7 @@ const AuthoritiesDirectionSection = ({ directionData }) => (
     <div className="mx-auto max-w-[1440px]">
       <div className="mb-24 text-center">
         <span className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.6em] text-[#c2410c]">Nivel Ejecutivo</span>
-        <h2 className="mt-4 text-4xl font-black uppercase italic leading-none tracking-tighter text-slate-900 md:text-5xl">Direccion de Carrera</h2>
+        <h2 className="mt-4 text-4xl font-black uppercase italic leading-none tracking-tighter text-slate-900 md:text-5xl">Dirección de Carrera</h2>
       </div>
 
       <div className="grid gap-16 md:gap-24 lg:grid-cols-2">

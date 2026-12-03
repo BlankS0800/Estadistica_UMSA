@@ -15,7 +15,7 @@ export default function DocumentosSidebar({ kardexInfo }) {
               <HelpCircle className="text-[#ea580c]" /> ¿Dudas sobre Trámites?
             </h4>
             <p className="text-sm text-blue-200/80 font-medium italic leading-relaxed mb-8">
-              Si necesita orientación sobre certificados de notas, inscripciones o trámites de titulación, comuníquese con Kardex Académico.
+              Si necesita orientación sobre certificados de notas, inscripciones o trámites de titulación, comuníquese con Kárdex Académico.
             </p>
             
             <div className="space-y-4 pt-6 border-t border-white/10">

@@ -77,7 +77,7 @@ export const investigacionFeaturedProjects = {
       tone: 'red',
     },
     {
-      category: 'SOCIO-ECONOMÍA',
+      category: 'SOCIOECONOMÍA',
       title: 'EDUCACIÓN Y POBREZA URBANA Y RURAL',
       summary: 'COMPARACIÓN MULTIDIMENSIONAL EN EL DEPARTAMENTO DE LA PAZ PARA POLÍTICAS PÚBLICAS.',
       author: 'LIC. RAÚL DELGADO',

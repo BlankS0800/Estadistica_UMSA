@@ -8,7 +8,7 @@ function StudentsCallsListSection({ calls, viewIcon, downloadIcon }) {
         <StudentsSectionHeader
           tag="Oportunidades"
           title="Convocatorias vigentes"
-          sub="Revisa detalle de plazas, fechas de cierre y documentos oficiales para cada proceso de seleccion."
+          sub="Revisa detalle de plazas, fechas de cierre y documentos oficiales para cada proceso de selección."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-10">

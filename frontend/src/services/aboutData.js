@@ -34,7 +34,7 @@ export const milestones = [
   {
     year: '1984',
     title: 'Autonomía de Carrera',
-    desc: 'Por resolución del 7mo congreso de universidades, la especialidad se separa definitivamente de Matemática como carrera autónoma.',
+    desc: 'Por resolución del 7.º Congreso de Universidades, la especialidad se separa definitivamente de Matemática como carrera autónoma.',
   },
   {
     year: '1985',
