@@ -7,7 +7,7 @@ import { JwtService } from '@nestjs/jwt';
 import { compare, encrypt } from 'src/libs/bcrypt';
 import { PrismaService } from 'src/prisma/prisma.service';
 
-const FCPN_EMAIL_REGEX = /^[^\s@]+@fcpn\.edu\.bo$/i;
+const UMSA_EMAIL_REGEX = /^[^\s@]+@umsa\.bo$/i;
 
 @Injectable()
 export class AuthService {
@@ -59,9 +59,9 @@ export class AuthService {
   async signUp(email: string, password: string) {
     try {
       const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-      if (!FCPN_EMAIL_REGEX.test(normalizedEmail)) {
+      if (!UMSA_EMAIL_REGEX.test(normalizedEmail)) {
         throw new BadRequestException(
-          'El correo electrónico debe terminar en @fcpn.edu.bo.',
+          'El correo electrónico debe terminar en @umsa.bo.',
         );
       }
 

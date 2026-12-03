@@ -7,7 +7,7 @@ import {
 import { encrypt } from 'src/libs/bcrypt';
 import { PrismaService } from 'src/prisma/prisma.service';
 
-export const FCPN_EMAIL_REGEX = /^[^\s@]+@fcpn\.edu\.bo$/i;
+export const UMSA_EMAIL_REGEX = /^[^\s@]+@umsa\.bo$/i;
 
 export interface CreateUserDto {
   email: string;
@@ -140,9 +140,9 @@ export class UsersService {
 
   private validateAndNormalizeEmail(email: unknown): string {
     const normalizedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
-    if (!FCPN_EMAIL_REGEX.test(normalizedEmail)) {
+    if (!UMSA_EMAIL_REGEX.test(normalizedEmail)) {
       throw new BadRequestException(
-        'El correo electrónico debe terminar obligatoriamente en @fcpn.edu.bo.',
+        'El correo electrónico debe terminar obligatoriamente en @umsa.bo.',
       );
     }
     return normalizedEmail;

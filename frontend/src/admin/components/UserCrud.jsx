@@ -3,7 +3,7 @@ import { userService } from '../services/user.service'
 import { authService } from '../services/auth.service'
 import { IconEdit, IconLock, IconSearch, IconTrash, IconUsers } from './Icons'
 
-const FCPN_EMAIL_REGEX = /^[^\s@]+@fcpn\.edu\.bo$/i
+const UMSA_EMAIL_REGEX = /^[^\s@]+@umsa\.bo$/i
 
 const emptyForm = {
   email: '',
@@ -49,7 +49,7 @@ export default function UserCrud() {
   }, [])
 
   const trimmedEmail = form.email.trim().toLowerCase()
-  const isEmailDomainValid = trimmedEmail === '' || FCPN_EMAIL_REGEX.test(trimmedEmail)
+  const isEmailDomainValid = trimmedEmail === '' || UMSA_EMAIL_REGEX.test(trimmedEmail)
 
   const resetForm = (clearMessage = true) => {
     setForm(emptyForm)
@@ -64,8 +64,8 @@ export default function UserCrud() {
     setError('')
     setMessage('')
 
-    if (!FCPN_EMAIL_REGEX.test(trimmedEmail)) {
-      setError('El correo electrónico debe terminar obligatoriamente en @fcpn.edu.bo (ej. usuario@fcpn.edu.bo).')
+    if (!UMSA_EMAIL_REGEX.test(trimmedEmail)) {
+      setError('El correo electrónico debe terminar obligatoriamente en @umsa.bo (ej. usuario@umsa.bo).')
       return
     }
 
@@ -178,7 +178,7 @@ export default function UserCrud() {
             <h2 className="text-xl font-bold text-slate-800">Gestión de Usuarios</h2>
             <p className="mt-1 text-sm text-slate-500">
               Administra las cuentas con acceso al panel de administración. Solo se permiten correos institucionales{' '}
-              <span className="font-semibold text-umsa-blue">@fcpn.edu.bo</span>.
+              <span className="font-semibold text-umsa-blue">@umsa.bo</span>.
             </p>
           </div>
         </div>
@@ -202,14 +202,14 @@ export default function UserCrud() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="sm:col-span-2 text-sm font-semibold text-slate-700">
-            Correo Institucional (@fcpn.edu.bo) *
+            Correo Institucional (@umsa.bo) *
             <input
               type="email"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               required
               autoComplete="off"
-              placeholder="Ej. nombre.apellido@fcpn.edu.bo"
+              placeholder="Ej. nombre.apellido@umsa.bo"
               className={`mt-1 w-full rounded-lg border bg-white px-3 py-2 font-normal text-slate-800 outline-none focus:ring-1 ${
                 !isEmailDomainValid
                   ? 'border-red-400 focus:border-red-500 focus:ring-red-200'
@@ -222,8 +222,8 @@ export default function UserCrud() {
               }`}
             >
               {!isEmailDomainValid
-                ? 'El correo debe terminar obligatoriamente en @fcpn.edu.bo'
-                : 'Requisito obligatorio: el correo debe terminar en @fcpn.edu.bo'}
+                ? 'El correo debe terminar obligatoriamente en @umsa.bo'
+                : 'Requisito obligatorio: el correo debe terminar en @umsa.bo'}
             </span>
           </label>
 
