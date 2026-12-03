@@ -7,9 +7,6 @@ import PlantelCrud from '../components/PlantelCrud'
 import EstudianteAutoridadCrud from '../components/EstudianteAutoridadCrud'
 import ConvenioCrud from '../components/ConvenioCrud'
 import MateriaPlanCrud from '../components/MateriaPlanCrud'
-import ConvocatoriaCrud from '../components/ConvocatoriaCrud'
-import ProgramaCrud from '../components/ProgramaCrud'
-import ModuloCrud from '../components/ModuloCrud'
 import DirectivoEstudianteCrud from '../components/DirectivoEstudianteCrud'
 import ConvocatoriaAuxiliaturaCrud from '../components/ConvocatoriaAuxiliaturaCrud'
 import PasantiaCrud from '../components/PasantiaCrud'
@@ -76,14 +73,6 @@ const pageGroups = [
     ],
   },
   {
-    label: 'Postgrado',
-    items: [
-      { slug: '/postgrado/maestria-terminal', label: 'Maestría terminal', aliases: ['/postgrado'] },
-      { slug: '/postgrado/maestria-autofinanciada', label: 'Maestría autofinanciada', aliases: ['/postgrado/autofinanciada'] },
-      { slug: '/postgrado/diplomados', label: 'Diplomados y especialidades', aliases: ['/postgrado/diplomados-especialidades'] },
-    ],
-  },
-  {
     label: 'Estudiantes',
     items: [
       { slug: '/estudiantes/guia-seguimiento-tramites', label: 'Trámites estudiantiles' },
@@ -91,18 +80,6 @@ const pageGroups = [
       { slug: '/estudiantes/convocatorias-auxiliaturas', label: 'Auxiliaturas' },
       { slug: '/estudiantes/pasantias-bolsa-trabajo', label: 'Pasantías y bolsa de trabajo' },
       { slug: '/estudiantes/sociedad-cientifica', label: 'Sociedad científica' },
-    ],
-  },
-  {
-    label: 'Investigación',
-    items: [
-      { slug: '/investigacion/acerca-ieta', label: 'Acerca del IETA' },
-      { slug: '/investigacion/personal', label: 'Personal de investigación' },
-      { slug: '/investigacion/proyectos', label: 'Proyectos' },
-      { slug: '/investigacion/revista-varianza', label: 'Revista Varianza' },
-      { slug: '/investigacion/autores-varianza', label: 'Autores Varianza' },
-      { slug: '/investigacion/servicios', label: 'Servicios' },
-      { slug: '/investigacion/contacto', label: 'Contacto de investigación' },
     ],
   },
   {
@@ -295,7 +272,6 @@ function formatFieldLabel(subKey, tipo) {
 const QUICK_ACCESS_ITEMS = [
   { id: 'noticias', label: 'Noticias', slug: '/', mode: 'crud', description: 'Publicar o editar noticias' },
   { id: 'banner', label: 'Banner Inicio', slug: '/', mode: 'textos', description: 'Slides, textos y fotos' },
-  { id: 'convocatorias', label: 'Admisiones', slug: '/pregrado/admisiones', mode: 'crud', description: 'Convocatorias vigentes' },
   { id: 'auxiliaturas', label: 'Auxiliaturas', slug: '/estudiantes/convocatorias-auxiliaturas', mode: 'crud', description: 'Plazas y requisitos' },
   { id: 'docentes', label: 'Docentes', slug: '/institucional/docentes', mode: 'crud', description: 'Plantel docente' },
   { id: 'convalidaciones', label: 'Convalidaciones', slug: '/pregrado/convalidaciones', mode: 'textos', description: 'Tabla oficial y pasos' },
@@ -569,13 +545,6 @@ export default function TextEditorPage() {
       '/institucional/autoridades',
       '/institucional/docentes',
       '/pregrado/malla-curricular',
-      '/pregrado/admisiones',
-      '/postgrado/maestria-terminal',
-      '/postgrado',
-      '/postgrado/maestria-autofinanciada',
-      '/postgrado/autofinanciada',
-      '/postgrado/diplomados',
-      '/postgrado/diplomados-especialidades',
       '/estudiantes/centro-estudiantes',
       '/estudiantes/convocatorias-auxiliaturas',
       '/estudiantes/auxiliaturas',
@@ -897,7 +866,7 @@ export default function TextEditorPage() {
               Usa <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">Ctrl + S</kbd> para guardar rápido
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {QUICK_ACCESS_ITEMS.map((item) => {
               const isCurrent =
                 activeAdminSection === 'contenido' &&
@@ -1343,16 +1312,6 @@ export default function TextEditorPage() {
                       <IconLayers className="h-3.5 w-3.5" />
                       <span>Gestión de Convalidaciones</span>
                     </>
-                  ) : activePageSlug === '/pregrado/admisiones' ? (
-                    <>
-                      <IconCalendar className="h-3.5 w-3.5" />
-                      <span>Gestión de Convocatorias</span>
-                    </>
-                  ) : ['/postgrado', '/postgrado/maestria-terminal', '/postgrado/maestria-autofinanciada', '/postgrado/autofinanciada', '/postgrado/diplomados', '/postgrado/diplomados-especialidades'].includes(activePageSlug) ? (
-                    <>
-                      <IconBookOpen className="h-3.5 w-3.5" />
-                      <span>Módulos de Postgrado</span>
-                    </>
                   ) : activePageSlug === '/estudiantes/centro-estudiantes' ? (
                     <>
                       <IconUsers className="h-3.5 w-3.5" />
@@ -1441,21 +1400,6 @@ export default function TextEditorPage() {
                   </button>
                 )}
 
-                {['/postgrado', '/postgrado/maestria-terminal', '/postgrado/maestria-autofinanciada', '/postgrado/autofinanciada', '/postgrado/diplomados', '/postgrado/diplomados-especialidades'].includes(activePageSlug) && (
-                  <button
-                    type="button"
-                    onClick={() => setPageMode('programas')}
-                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
-                      pageMode === 'programas'
-                        ? 'bg-umsa-blue text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    <IconLayers className="h-3.5 w-3.5" />
-                    <span>Programas de Postgrado</span>
-                  </button>
-                )}
-
                 {['/estudiantes/sociedad-cientifica', '/estudiantes/sociedades-cientificas'].includes(activePageSlug) && (
                   <button
                     type="button"
@@ -1483,10 +1427,6 @@ export default function TextEditorPage() {
               <PublicacionesEstudiantilesCrud />
             ) : pageMode === 'matriz' ? (
               <MatrizCientificaCrud />
-            ) : pageMode === 'programas' ? (
-              <ProgramaCrud />
-            ) : pageMode === 'modulos' ? (
-              <ModuloCrud />
             ) : pageMode === 'crud' && activePageSlug === '/institucional/convenios' ? (
               <>
                 <div className="mb-6 border-b border-slate-200 pb-5">
@@ -1521,10 +1461,6 @@ export default function TextEditorPage() {
               </>
             ) : pageMode === 'crud' && activePageSlug === '/pregrado/malla-curricular' ? (
               <MateriaPlanCrud />
-            ) : pageMode === 'crud' && activePageSlug === '/pregrado/admisiones' ? (
-              <ConvocatoriaCrud />
-            ) : pageMode === 'crud' && ['/postgrado', '/postgrado/maestria-terminal', '/postgrado/maestria-autofinanciada', '/postgrado/autofinanciada', '/postgrado/diplomados', '/postgrado/diplomados-especialidades'].includes(activePageSlug) ? (
-              <ModuloCrud />
             ) : pageMode === 'crud' && activePageSlug === '/' ? (
               <NoticiaCrud />
             ) : pageMode === 'autores' ? (
