@@ -23,8 +23,17 @@ const InvestigacionContactoLocationSection = ({ data }) => {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               title="Mapa Cota Cota"
-              className="absolute inset-0 w-full h-full grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700"
+              className="pointer-events-none absolute inset-0 w-full h-full grayscale opacity-80 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-700"
             />
+            {data.mapLink && (
+              <a
+                href={data.mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir ubicación exacta del IETA en Google Maps"
+                className="absolute inset-0 z-10"
+              />
+            )}
             <div className="absolute inset-0 bg-blue-900/10 pointer-events-none" />
             
             <div className="absolute top-[45%] left-[55%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none">
@@ -48,9 +57,14 @@ const InvestigacionContactoLocationSection = ({ data }) => {
                <p className="text-sm text-slate-500 font-medium leading-relaxed italic mb-6">
                  {data.reference}
                </p>
-               <button className="w-full bg-[#001d3d] text-white py-4 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-[#ea580c] transition-all shadow-xl shadow-blue-900/20">
+               <a
+                 href={data.mapLink || 'https://maps.app.goo.gl/8r1yMbyj8KJhYw586'}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 className="w-full bg-[#001d3d] text-white py-4 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-[#ea580c] transition-all shadow-xl shadow-blue-900/20"
+               >
                  <Navigation size={18}/> Abrir en Google Maps
-               </button>
+               </a>
             </div>
          </div>
       </div>

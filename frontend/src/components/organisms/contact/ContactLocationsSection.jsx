@@ -1,3 +1,4 @@
+import { ExternalLink, MapPin } from 'lucide-react'
 import ContactSectionHeader from '../../molecules/contact/ContactSectionHeader'
 
 function ContactLocationsSection({ sectionData, locations }) {
@@ -25,8 +26,23 @@ function ContactLocationsSection({ sectionData, locations }) {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title={location.mapTitle}
-                  className="grayscale transition-all duration-700 group-hover:grayscale-0"
+                  className="pointer-events-none grayscale transition-all duration-700 group-hover:grayscale-0"
                 />
+                {location.mapLink && (
+                  <a
+                    href={location.mapLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Abrir ubicación exacta de ${location.title} en Google Maps`}
+                    className="absolute inset-0 z-10 flex items-end justify-end p-4 bg-transparent hover:bg-[#001d3d]/10 transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2 rounded-2xl bg-[#001d3d]/90 group-hover:bg-[#ea580c] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-xl backdrop-blur-sm transition-colors">
+                      <MapPin size={14} />
+                      <span>Abrir en Google Maps</span>
+                      <ExternalLink size={13} />
+                    </span>
+                  </a>
+                )}
               </div>
 
               <div className="p-8 md:p-10">

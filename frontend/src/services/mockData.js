@@ -120,8 +120,8 @@ export const footerAbout = {
     { display: '+591 261-2915', clean: '+59122612915' },
   ],
   email: 'estadistica@umsa.bo',
-  mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.460879555139!2d-68.13010372483162!3d-16.504289884252613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f206e2329241b%3A0x6b88939c3629e843!2sMonoblock%20Central%20UMSA!5e0!3m2!1ses!2sbo!4v1709489245100!5m2!1ses!2sbo',
-  mapLink: 'https://maps.app.goo.gl/PGjwCSWVfKtMvDi16',
+  mapUrl: 'https://www.google.com/maps?q=-16.504687,-68.1295342+(Carrera+de+Estad%C3%ADstica+UMSA)&z=18&output=embed',
+  mapLink: 'https://maps.app.goo.gl/xSRPxRvxeBzZeUmb7',
   schedule: [
     'Lunes a Viernes: 08:00 — 16:00',
     'Sábados: Cerrado'

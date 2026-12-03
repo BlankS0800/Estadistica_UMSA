@@ -114,8 +114,9 @@ export const contactLocations = [
     iconClassName: 'bg-[#001d3d] text-white',
     accentClassName: 'text-[#ea580c]',
     mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.2638891040327!2d-68.13110902484643!3d-16.50570658423851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2066c6b3e34b%3A0x6b14207865f5ed0!2sUniversidad%20Mayor%20de%20San%20Andr%C3%A9s%20(UMSA)!5e0!3m2!1ses!2sbo!4v1700000000000!5m2!1ses!2sbo',
-    mapTitle: 'Mapa Monoblock UMSA',
+      'https://www.google.com/maps?q=-16.504687,-68.1295342+(Carrera+de+Estad%C3%ADstica+UMSA)&z=18&output=embed',
+    mapLink: 'https://maps.app.goo.gl/xSRPxRvxeBzZeUmb7',
+    mapTitle: 'Mapa Carrera de Estadística - Monoblock UMSA',
     details: [
       { icon: MapPin, text: 'Av. Villazón N° 1995, Plaza del Bicentenario. Edificio Viejo del Monoblock Central, 2do piso.' },
       { icon: CalendarClock, text: 'Lunes a Viernes (08:00 - 16:00 hrs)' },
@@ -130,8 +131,9 @@ export const contactLocations = [
     iconClassName: 'bg-teal-800 text-white',
     accentClassName: 'text-teal-600',
     mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3824.2372728919634!2d-68.06941192484521!3d-16.53932758421066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2122601a4e1d%3A0x6b14207865f5ed0!2sCampus%20Universitario%20UMSA%20Cota%20Cota!5e0!3m2!1ses!2sbo!4v1700000000000!5m2!1ses!2sbo',
-    mapTitle: 'Mapa Cota Cota UMSA',
+      'https://www.google.com/maps?q=-16.5399342,-68.0678758+(Instituto+de+Estad%C3%ADstica+Te%C3%B3rica+y+Aplicada+IETA)&z=18&output=embed',
+    mapLink: 'https://maps.app.goo.gl/8r1yMbyj8KJhYw586',
+    mapTitle: 'Mapa IETA - Campus Cota Cota UMSA',
     details: [
       { icon: MapPin, text: 'Calle 27 de Cota Cota, Campus Universitario. Edificio de la FCPN, 1er piso.' },
       { icon: CalendarClock, text: 'Lunes a Viernes (09:00 - 17:00 hrs)' },

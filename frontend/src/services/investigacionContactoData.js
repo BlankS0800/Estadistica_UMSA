@@ -13,7 +13,8 @@ export const contactoHeroData = {
 export const contactoUbicacionData = {
   title: '¿Cómo Llegar al IETA?',
   image: '/images/investigacion/ieta_location.jpg',
-  mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3824.2372728919634!2d-68.06941192484521!3d-16.53932758421066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2122601a4e1d%3A0x6b14207865f5ed0!2sCampus%20Universitario%20UMSA%20Cota%20Cota!5e0!3m2!1ses!2sbo!4v1700000000000!5m2!1ses!2sbo',
+  mapEmbedUrl: 'https://www.google.com/maps?q=-16.5399342,-68.0678758+(Instituto+de+Estad%C3%ADstica+Te%C3%B3rica+y+Aplicada+IETA)&z=18&output=embed',
+  mapLink: 'https://maps.app.goo.gl/8r1yMbyj8KJhYw586',
   description: 'Calle 27 de Cota Cota. Edificio de la Facultad de Ciencias Puras y Naturales, Bloque de Laboratorios.',
   reference: 'El instituto no se encuentra en el Monoblock Central. Estamos en el bloque académico de investigación científica, rodeados de los laboratorios de Física y Química.'
 }

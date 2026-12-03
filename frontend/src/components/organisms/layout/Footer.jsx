@@ -148,9 +148,9 @@ export const Footer = () => {
               <h3 className="font-extrabold text-xs text-white uppercase tracking-widest mb-4">
                 Ubicación Facultativa
               </h3>
-              <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl relative">
+              <div className="group rounded-2xl overflow-hidden border border-slate-800 shadow-2xl relative">
                 <iframe
-                  title="Monoblock UMSA"
+                  title="Carrera de Estadística UMSA"
                   src={footerAbout.mapUrl}
                   width="100%"
                   height="150"
@@ -158,16 +158,20 @@ export const Footer = () => {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
+                  className="pointer-events-none"
                 />
                 <a
                   href={footerAbout.mapLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-xl bg-slate-900/90 hover:bg-orange-500 border border-slate-700 hover:border-orange-400 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition-all"
+                  aria-label="Abrir ubicación exacta de la Carrera de Estadística en Google Maps"
+                  className="absolute inset-0 z-10 flex items-end justify-end p-2.5 bg-transparent hover:bg-slate-950/15 transition-colors"
                 >
-                  <MapPin className="size-3.5 text-orange-400 group-hover:text-white" />
-                  <span>Abrir en Google Maps</span>
-                  <ExternalLink className="size-3" />
+                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900/90 group-hover:bg-orange-500 border border-slate-700 group-hover:border-orange-400 px-3 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition-all">
+                    <MapPin className="size-3.5 text-orange-400 group-hover:text-white transition-colors" />
+                    <span>Abrir en Google Maps</span>
+                    <ExternalLink className="size-3" />
+                  </span>
                 </a>
               </div>
             </div>
