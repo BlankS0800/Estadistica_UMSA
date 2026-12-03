@@ -123,6 +123,7 @@ const pageTabs = pageGroups.flatMap((group) => group.items)
 
 const KNOWN_GROUP_LABELS = {
   acreditacion: 'Acreditación',
+  historia: 'Historia y Contexto',
   hito: 'Hitos Históricos',
   egresado: 'Perfil del Titulado',
   ieta: 'IETA',

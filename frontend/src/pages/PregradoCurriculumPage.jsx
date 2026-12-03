@@ -4,6 +4,7 @@ import CurriculumHeroSection from '../components/organisms/pregrado/CurriculumHe
 import CurriculumCiclosSection from '../components/organisms/pregrado/CurriculumCiclosSection'
 import {
   curriculumHero as defaultHero,
+  defaultCiclosMeta,
   electivesAreas,
   electivesMeta,
   loadCurriculumPageData,
@@ -11,6 +12,7 @@ import {
 
 function PregradoCurriculumPage() {
   const [hero, setHero] = useState(defaultHero)
+  const [ciclosMeta, setCiclosMeta] = useState(defaultCiclosMeta)
   const [materias, setMaterias] = useState([])
   const [selectedPlanId, setSelectedPlanId] = useState(2) // Plan Nuevo por defecto
 
@@ -20,6 +22,7 @@ function PregradoCurriculumPage() {
       .then((data) => {
         if (!isMounted) return
         if (data.hero) setHero(data.hero)
+        if (data.ciclosMeta) setCiclosMeta(data.ciclosMeta)
         if (data.planes && data.planes.length > 0) {
           // Si existe el plan con ID 2 (Plan Nuevo), usarlo, sino el primero
           const planNuevo = data.planes.find((p) => p.idPlanEstudio === 2 || p.nombrePlan.toLowerCase().includes('nuevo'))
@@ -59,6 +62,7 @@ function PregradoCurriculumPage() {
         <div className="render-optimized">
           <CurriculumCiclosSection
             materias={materiasFiltradas}
+            ciclosMeta={ciclosMeta}
             electivesAreas={electivesAreas}
             electivesMeta={electivesMeta}
           />

@@ -47,6 +47,38 @@ export const curriculumHero = {
   highlights: ['9.600 Horas', '240 Créditos'],
 }
 
+export const defaultCiclosMeta = {
+  buttonText: 'Descargar Malla (JPG)',
+  imageUrl: '/images/pregrado/malla_curricular.jpg',
+  eyebrow: 'Visión Longitudinal de la Carrera',
+  title: 'Ruta de Aprendizaje por Ciclos',
+  description:
+    'Estructura curricular de 8 semestres organizada en 3 ciclos formativos, complementada con materias optativas de especialización para el dominio de la Ciencia de Datos y Estadística.',
+  ciclos: [
+    {
+      id: 'basico',
+      nombre: 'Ciclo Básico',
+      semestres: [1, 2],
+      descripcion:
+        'Fundamentos de cálculo, álgebra, lógica de programación y estadística descriptiva.',
+    },
+    {
+      id: 'formacion',
+      nombre: 'Ciclo de Formación',
+      semestres: [3, 4],
+      descripcion:
+        'Teoría de probabilidades, inferencia matemática, ecuaciones diferenciales y muestreo inicial.',
+    },
+    {
+      id: 'profesional',
+      nombre: 'Ciclo Profesional y de Titulación',
+      semestres: [5, 6, 7, 8],
+      descripcion:
+        'Modelos lineales, procesos estocásticos, estadística computacional, métodos multivariados, diseño experimental, minería de datos y taller de titulación profesional.',
+    },
+  ],
+}
+
 const fallbackMaterias = [
   { idMateriaAct: 1, siglaMateriaAct: 'INF-111', nombreMateriaAct: 'Programación I', horasMateria: 200, prerrequisitos: 'Ninguno', semestre: 1, incluye: [{ idPlanEstudio: 1 }, { idPlanEstudio: 2 }] },
   { idMateriaAct: 2, siglaMateriaAct: 'LAB-111', nombreMateriaAct: 'Laboratorio de Programación I', horasMateria: 240, prerrequisitos: 'Ninguno', semestre: 1, incluye: [{ idPlanEstudio: 1 }, { idPlanEstudio: 2 }] },
@@ -84,10 +116,27 @@ export async function loadCurriculumPageData() {
       ],
     }
 
+    const dynamicCiclosMeta = {
+      buttonText: secMap.get('malla_ciclos_boton_texto') || defaultCiclosMeta.buttonText,
+      imageUrl: secMap.get('malla_ciclos_imagen_url') || defaultCiclosMeta.imageUrl,
+      eyebrow: secMap.get('malla_ciclos_etiqueta') || defaultCiclosMeta.eyebrow,
+      title: secMap.get('malla_ciclos_ruta_titulo') || defaultCiclosMeta.title,
+      description: secMap.get('malla_ciclos_ruta_descripcion') || defaultCiclosMeta.description,
+      ciclos: defaultCiclosMeta.ciclos.map((ciclo, idx) => {
+        const num = String(idx + 1).padStart(2, '0')
+        return {
+          ...ciclo,
+          nombre: secMap.get(`malla_ciclos_${num}_nombre`) || ciclo.nombre,
+          descripcion: secMap.get(`malla_ciclos_${num}_descripcion`) || ciclo.descripcion,
+        }
+      }),
+    }
+
     const validMaterias = Array.isArray(subjects) && subjects.length > 0 ? subjects : fallbackMaterias
 
     return {
       hero: dynamicHero,
+      ciclosMeta: dynamicCiclosMeta,
       planes: Array.isArray(plans) && plans.length > 0 ? plans : [
         { idPlanEstudio: 1, nombrePlan: 'Plan Antiguo' },
         { idPlanEstudio: 2, nombrePlan: 'Plan Nuevo' },
@@ -98,6 +147,7 @@ export async function loadCurriculumPageData() {
     console.error('Error cargando datos dinámicos de malla:', err)
     return {
       hero: curriculumHero,
+      ciclosMeta: defaultCiclosMeta,
       planes: [
         { idPlanEstudio: 1, nombrePlan: 'Plan Antiguo' },
         { idPlanEstudio: 2, nombrePlan: 'Plan Nuevo' },

@@ -47,11 +47,11 @@ function AboutPage() {
           </div>
         )}
         <div className="render-optimized"><AboutHeroSection hero={pageData.aboutHero} /></div>
-        <div className="render-optimized"><AboutHistorySection /></div>
-        <div className="render-optimized"><AboutTimelineSection milestones={pageData.milestones} /></div>
+        <div className="render-optimized"><AboutHistorySection history={pageData.aboutHistory} /></div>
+        <div className="render-optimized"><AboutTimelineSection milestones={pageData.milestones} header={pageData.timelineHeader} /></div>
         <div className="render-optimized"><AboutMissionVisionSection missionVision={pageData.missionVision} /></div>
-        <div className="render-optimized"><AboutValuesSection values={pageData.values} /></div>
-        <div className="render-optimized"><AboutObjectivesSection objectives={pageData.objectives} /></div>
+        <div className="render-optimized"><AboutValuesSection values={pageData.values} header={pageData.valuesHeader} /></div>
+        <div className="render-optimized"><AboutObjectivesSection objectives={pageData.objectives} header={pageData.objectivesHeader} /></div>
         <div className="render-optimized"><GraduateProfile profile={pageData.graduateProfile} roles={pageData.graduateRoles} /></div>
       </div>
     </div>

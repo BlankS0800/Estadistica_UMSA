@@ -1,10 +1,17 @@
-const AboutTimelineSection = ({ milestones }) => (
+const AboutTimelineSection = ({
+  milestones,
+  header = {
+    eyebrow: 'Evolución histórica',
+    title: 'Hitos del desarrollo',
+    subtitle: 'Una trayectoria construida junto a las necesidades estadísticas de Bolivia.',
+  },
+}) => (
   <section className="bg-[#f1f5f9] px-6 py-16 md:px-10 md:py-24">
     <div className="mx-auto max-w-5xl">
       <div className="mb-10 max-w-2xl">
-        <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#c2410c]">Evolucion historica</span>
-        <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Hitos del desarrollo</h2>
-        <p className="mt-4 text-base leading-relaxed text-slate-600">Una trayectoria construida junto a las necesidades estadísticas de Bolivia.</p>
+        <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#c2410c]">{header.eyebrow}</span>
+        <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">{header.title}</h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-600">{header.subtitle}</p>
       </div>
 
       <ol className="divide-y divide-slate-200 border-y border-slate-200">

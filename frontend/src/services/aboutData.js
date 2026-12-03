@@ -101,6 +101,36 @@ export const aboutHero = {
   imageUrl: '/images/institucional/acerca_hero.jpeg',
 }
 
+export const aboutHistory = {
+  eyebrow: 'Compendio académico',
+  title: 'Contexto e Impacto',
+  paragraph1:
+    'La Carrera de Estadística de la UMSA nace de la necesidad de cuantificar el desarrollo nacional. Desde su fundación oficial en 1984, ha evolucionado de métodos puramente matemáticos a la integración de Ciencia de Datos y Machine Learning.',
+  paragraph2:
+    'Somos la unidad académica encargada de formar cuadros técnicos que lideran el INE y unidades de planificación del país, transformando datos en conocimiento estratégico para el desarrollo de Bolivia.',
+  graduationTitle: 'Modalidades de Graduación',
+  graduationDescription:
+    'La carrera trabaja en solucionar la brecha de titulación con Tesis de Grado, Trabajo Dirigido y Graduación por Excelencia.',
+  badges: ['Plan de Estudios 2021', 'Maestría Terminal'],
+}
+
+export const timelineHeader = {
+  eyebrow: 'Evolución histórica',
+  title: 'Hitos del desarrollo',
+  subtitle:
+    'Una trayectoria construida junto a las necesidades estadísticas de Bolivia.',
+}
+
+export const valuesHeader = {
+  eyebrow: 'Nuestros principios',
+  title: 'Valores rectores',
+}
+
+export const objectivesHeader = {
+  eyebrow: 'Ejes de acción',
+  title: 'Fines institucionales',
+}
+
 export const ietaSummary = {
   title: 'Instituto IETA',
   text: 'El Instituto de Estadística Teórica y Aplicada tiene la finalidad de desarrollar investigación científica y contribuir al avance en diferentes campos donde la estadística es transversal.',
@@ -137,6 +167,10 @@ export const sideBadges = {
 
 export const aboutDataFallback = {
   aboutHero,
+  aboutHistory,
+  timelineHeader,
+  valuesHeader,
+  objectivesHeader,
   ietaSummary,
   milestones,
   missionVision,
@@ -171,6 +205,37 @@ const getAboutDataFromRecords = (records) => {
       ],
       description: value('nosotros_inicio_descripcion', aboutHero.description),
       imageUrl: value('nosotros_inicio_imagen', aboutHero.imageUrl),
+    },
+    aboutHistory: {
+      eyebrow: value('nosotros_historia_etiqueta', aboutHistory.eyebrow),
+      title: value('nosotros_historia_titulo', aboutHistory.title),
+      paragraph1: value('nosotros_historia_parrafo_01', aboutHistory.paragraph1),
+      paragraph2: value('nosotros_historia_parrafo_02', aboutHistory.paragraph2),
+      graduationTitle: value(
+        'nosotros_historia_graduacion_titulo',
+        aboutHistory.graduationTitle,
+      ),
+      graduationDescription: value(
+        'nosotros_historia_graduacion_descripcion',
+        aboutHistory.graduationDescription,
+      ),
+      badges: [
+        value('nosotros_historia_graduacion_badge_01', aboutHistory.badges[0]),
+        value('nosotros_historia_graduacion_badge_02', aboutHistory.badges[1]),
+      ].filter((item) => item && item.trim() !== ''),
+    },
+    timelineHeader: {
+      eyebrow: value('nosotros_hito_seccion_etiqueta', timelineHeader.eyebrow),
+      title: value('nosotros_hito_seccion_titulo', timelineHeader.title),
+      subtitle: value('nosotros_hito_seccion_subtitulo', timelineHeader.subtitle),
+    },
+    valuesHeader: {
+      eyebrow: value('nosotros_valor_seccion_etiqueta', valuesHeader.eyebrow),
+      title: value('nosotros_valor_seccion_titulo', valuesHeader.title),
+    },
+    objectivesHeader: {
+      eyebrow: value('nosotros_objetivo_seccion_etiqueta', objectivesHeader.eyebrow),
+      title: value('nosotros_objetivo_seccion_titulo', objectivesHeader.title),
     },
     ietaSummary: {
       ...ietaSummary,

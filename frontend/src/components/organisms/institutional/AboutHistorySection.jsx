@@ -1,8 +1,24 @@
 import { CheckCircle2 } from 'lucide-react'
 import StatisticalOverlay from '../../atoms/data/StatisticalOverlay'
 
-   const AboutHistorySection = () => {
-return (
+const defaultHistory = {
+  eyebrow: 'Compendio académico',
+  title: 'Contexto e Impacto',
+  paragraph1:
+    'La Carrera de Estadística de la UMSA nace de la necesidad de cuantificar el desarrollo nacional. Desde su fundación oficial en 1984, ha evolucionado de métodos puramente matemáticos a la integración de Ciencia de Datos y Machine Learning.',
+  paragraph2:
+    'Somos la unidad académica encargada de formar cuadros técnicos que lideran el INE y unidades de planificación del país, transformando datos en conocimiento estratégico para el desarrollo de Bolivia.',
+  graduationTitle: 'Modalidades de Graduación',
+  graduationDescription:
+    'La carrera trabaja en solucionar la brecha de titulación con Tesis de Grado, Trabajo Dirigido y Graduación por Excelencia.',
+  badges: ['Plan de Estudios 2021', 'Maestría Terminal'],
+}
+
+const AboutHistorySection = ({ history = defaultHistory }) => {
+  const data = { ...defaultHistory, ...history }
+  const badges = Array.isArray(data.badges) ? data.badges : defaultHistory.badges
+
+  return (
     <section className="relative overflow-hidden bg-white px-6 py-16 md:px-10 md:py-24">
       <svg className="pointer-events-none absolute left-0 top-0 h-[500px] w-[500px] opacity-[0.06]" viewBox="0 0 500 500" fill="none" aria-hidden="true">
         <circle cx="100" cy="100" r="200" stroke="#00447e" strokeWidth="2" />
@@ -25,41 +41,43 @@ return (
         <div>
           <div className="mb-5 flex items-center gap-3">
             <div className="h-1 w-10 bg-[#c2410c]" />
-            <span className="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Compendio academico</span>
+            <span className="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">{data.eyebrow}</span>
           </div>
 
           <h2 className="mb-7 text-3xl font-black tracking-tight text-slate-900 md:text-4xl">
-            Contexto e Impacto
+            {data.title}
           </h2>
 
           <div className="space-y-6 text-base leading-relaxed text-slate-600">
-            <p>
-              La Carrera de Estadistica de la UMSA nace de la necesidad de cuantificar el desarrollo nacional. Desde su fundacion oficial in <strong className="font-black text-[#00447e]">1984</strong>, ha evolucionado de metodos puramente matematicos a la integracion de <span className="font-bold text-[#00447e]">Ciencia de Datos y Machine Learning.</span>
-            </p>
+            {data.paragraph1 && <p>{data.paragraph1}</p>}
 
-            <p>
-              Somos la unidad academica encargada de formar cuadros tecnicos que lideran el INE y unidades de planificacion del pais, transformando datos en conocimiento estrategico para el desarrollo de Bolivia.
-            </p>
+            {data.paragraph2 && <p>{data.paragraph2}</p>}
 
             <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#f8fafc] p-6 md:p-7">
               <StatisticalOverlay sigma="0.98" r2="0.95" n="380" />
               <h4 className="mb-3 flex items-center gap-2 text-lg font-bold text-[#00447e]">
                 <CheckCircle2 className="text-[#c2410c]" size={20} />
-                Modalidades de Graduacion
+                {data.graduationTitle}
               </h4>
               <p className="mb-5 text-sm leading-relaxed text-slate-600 md:text-base">
-                La carrera trabaja en solucionar la brecha de titulacion con Tesis de Grado, Trabajo Dirigido y Graduacion por Excelencia.
+                {data.graduationDescription}
               </p>
-              <div className="flex flex-wrap gap-4">
-                <div className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-500">Plan de Estudios 2021</div>
-                <div className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-500">Maestria Terminal</div>
-              </div>
+              {badges.length > 0 && (
+                <div className="flex flex-wrap gap-4">
+                  {badges.map((badge, index) => (
+                    <div
+                      key={`${badge}-${index}`}
+                      className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-500"
+                    >
+                      {badge}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
-
-      
     </section>
   )
 }

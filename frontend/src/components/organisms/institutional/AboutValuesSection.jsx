@@ -1,6 +1,12 @@
 import ValueCard from '../../molecules/cards/ValueCard'
 
-const AboutValuesSection = ({ values }) => (
+const AboutValuesSection = ({
+  values,
+  header = {
+    eyebrow: 'Nuestros principios',
+    title: 'Valores rectores',
+  },
+}) => (
   <section className="relative overflow-hidden bg-white px-6 py-16 md:px-10 md:py-24">
     <svg className="pointer-events-none absolute -left-20 top-10 h-[320px] w-[320px] opacity-[0.07]" viewBox="0 0 320 320" fill="none" aria-hidden="true">
       <circle cx="160" cy="160" r="120" stroke="#00447e" strokeWidth="1.8" />
@@ -16,9 +22,9 @@ const AboutValuesSection = ({ values }) => (
       <div className="mb-10">
         <div className="mb-3 flex items-center gap-3">
           <div className="h-1 w-10 bg-[#00447e]" />
-          <span className="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">Nuestros principios</span>
+          <span className="text-xs font-bold uppercase tracking-[0.24em] text-slate-400">{header.eyebrow}</span>
         </div>
-        <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Valores rectores</h2>
+        <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">{header.title}</h2>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">

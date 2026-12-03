@@ -29,9 +29,22 @@ const formatSemestres = (semestres) =>
 
 export default function CurriculumCiclosSection({
   materias = [],
+  ciclosMeta = null,
   electivesAreas = [],
   electivesMeta = { title: ['Materias Optativas', 'Especialización de Perfil'] },
 }) {
+  const buttonText = ciclosMeta?.buttonText || 'Descargar Malla (JPG)'
+  const imageUrl = ciclosMeta?.imageUrl || '/images/pregrado/malla_curricular.jpg'
+  const eyebrow = ciclosMeta?.eyebrow || 'Visión Longitudinal de la Carrera'
+  const title = ciclosMeta?.title || 'Ruta de Aprendizaje por Ciclos'
+  const description =
+    ciclosMeta?.description ||
+    'Estructura curricular de 8 semestres organizada en 3 ciclos formativos, complementada con materias optativas de especialización para el dominio de la Ciencia de Datos y Estadística.'
+  const ciclosConfig =
+    Array.isArray(ciclosMeta?.ciclos) && ciclosMeta.ciclos.length > 0
+      ? ciclosMeta.ciclos
+      : CICLOS_CONFIG
+
   const totalOptativas = electivesAreas.reduce((acc, area) => acc + area.items.length, 0)
   const totalHorasOptativas = electivesAreas.reduce(
     (acc, area) => acc + area.items.reduce((sum, item) => sum + (Number(item.ht) || 0), 0),
@@ -43,13 +56,13 @@ export default function CurriculumCiclosSection({
       {/* Único elemento que se conserva de la parte superior: el botón de descarga */}
       <div className="mb-10 flex justify-center md:justify-end">
         <a
-          href="/images/pregrado/malla_curricular.jpg"
+          href={imageUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#ea580c] px-8 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-orange-700"
         >
           <Download size={14} />
-          <span>Descargar Malla (JPG)</span>
+          <span>{buttonText}</span>
         </a>
       </div>
 
@@ -57,18 +70,18 @@ export default function CurriculumCiclosSection({
       <div className="rounded-[2.5rem] bg-[#001d3d] p-8 text-white shadow-2xl md:p-12">
         <div className="mb-8 border-b border-white/10 pb-6">
           <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c]">
-            Visión Longitudinal de la Carrera
+            {eyebrow}
           </span>
           <h4 className="mt-1 text-2xl font-black md:text-3xl">
-            Ruta de Aprendizaje por Ciclos
+            {title}
           </h4>
           <p className="mt-1 text-xs text-white/60">
-            Estructura curricular de 8 semestres organizada en 3 ciclos formativos, complementada con materias optativas de especialización para el dominio de la Ciencia de Datos y Estadística.
+            {description}
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {CICLOS_CONFIG.map((ciclo, idx) => {
+          {ciclosConfig.map((ciclo, idx) => {
             const materiasCiclo = materias.filter((m) => ciclo.semestres.includes(m.semestre))
             const totalHorasCiclo = materiasCiclo.reduce((acc, m) => acc + (Number(m.horasMateria) || 0), 0)
 
