@@ -265,8 +265,8 @@ function Header({
         .join(' ')}
       style={{
         background: scrolled
-          ? 'rgba(0, 41, 86, 0.98)'
-          : '#002956',
+          ? 'rgba(0, 54, 106, 0.98)'
+          : '#00366a',
         backdropFilter: 'blur(14px)',
         boxShadow: scrolled ? '0 4px 20px rgba(0,0,0,0.25)' : '0 2px 12px rgba(0,0,0,0.15)',
         borderBottom: '2px solid rgba(255,255,255,0.15)',
@@ -381,7 +381,7 @@ function Header({
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/15 bg-[#002956]/98 backdrop-blur-sm px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto" style={{ boxShadow: '0 12px 24px rgba(0,0,0,0.25)' }}>
+        <div className="lg:hidden border-t border-white/15 bg-[#00366a]/98 backdrop-blur-sm px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto" style={{ boxShadow: '0 12px 24px rgba(0,0,0,0.25)' }}>
           <div className="space-y-2">
             {resolvedNavigationItems.map((item) => (
               <MobileNavItem key={item.label} item={item} />

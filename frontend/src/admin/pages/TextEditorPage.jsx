@@ -48,6 +48,9 @@ import {
   IconExternalLink,
 } from '../components/Icons'
 
+// ID del video de YouTube (el código después de ?v= en la URL). Video "No listado".
+const TUTORIAL_VIDEO_ID = '6MDMkqInYbU'
+
 const pageGroups = [
   { label: 'Inicio', items: [{ slug: '/', label: 'Inicio' }] },
   {
@@ -417,6 +420,7 @@ export default function TextEditorPage() {
   const [savedValues, setSavedValues] = useState({})
   const [activePageSlug, setActivePageSlug] = useState('/')
   const [activeAdminSection, setActiveAdminSection] = useState('contenido')
+  const [showTutorial, setShowTutorial] = useState(false)
   const [openNavGroup, setOpenNavGroup] = useState(null)
   const [activeKey, setActiveKey] = useState('')
   const [loading, setLoading] = useState(true)
@@ -809,6 +813,38 @@ export default function TextEditorPage() {
 
   return (
     <main className="min-h-screen bg-slate-100 p-4 text-slate-800 sm:p-8">
+      {showTutorial && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
+          onClick={() => setShowTutorial(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tutorial del panel de edición"
+        >
+          <div className="w-full max-w-4xl overflow-hidden rounded-xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+              <h2 className="text-base font-bold text-umsa-blue">Tutorial del panel de edición</h2>
+              <button
+                type="button"
+                onClick={() => setShowTutorial(false)}
+                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+                aria-label="Cerrar tutorial"
+              >
+                <IconClose className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${TUTORIAL_VIDEO_ID}?rel=0`}
+                title="Tutorial del panel de edición"
+                allow="accelerometer; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
@@ -834,6 +870,14 @@ export default function TextEditorPage() {
                 </span>
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => setShowTutorial(true)}
+              className="inline-flex items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-semibold text-umsa-orange transition hover:border-umsa-orange hover:bg-orange-100 shadow-2xs"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              <span>Ver tutorial</span>
+            </button>
             {activeAdminSection !== 'usuarios' && (
               <a
                 href={activePageSlug}
