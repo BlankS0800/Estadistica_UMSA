@@ -5,7 +5,6 @@ import { ExternalLink, Library } from 'lucide-react';
 import {
   AUTORES,
   LIBROS,
-  ALPHABET,
   UMSA_LIBRARY_MORE_URL,
   loadBibliotecaPageData,
 } from '../services/recursosBibliotecaData';
@@ -29,9 +28,6 @@ export default function RecursosBibliotecaPage() {
   const [currentPageBooks, setCurrentPageBooks] = useState(1);
   const [currentPageAuthors, setCurrentPageAuthors] = useState(1);
   const itemsPerPage = 12;
-
-  const [selectedCategory, setSelectedCategory] = useState(null);
-  const [selectedLetter, setSelectedLetter] = useState(null);
 
   const [selectedBookDetail, setSelectedBookDetail] = useState(null);
   const [selectedAuthorDetail, setSelectedAuthorDetail] = useState(null);
@@ -73,48 +69,33 @@ export default function RecursosBibliotecaPage() {
   const handleSimpleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim() !== '') {
-      setSelectedCategory(null);
       setCurrentPageBooks(1);
       setCurrentPageAuthors(1);
     }
   };
 
   const filteredBooks = useMemo(() => {
-    let result = books;
-    if (debouncedSearchQuery) {
-      const q = debouncedSearchQuery.toLowerCase();
-      result = result.filter(
-        (l) =>
-          (l.titulo || '').toLowerCase().includes(q) ||
-          (l.categoria || '').toLowerCase().includes(q) ||
-          (l.temas || '').toLowerCase().includes(q) ||
-          (l.autor || '').toLowerCase().includes(q),
-      );
-    }
-    if (selectedCategory) {
-      const cat = selectedCategory.toLowerCase();
-      result = result.filter(
-        (l) =>
-          (l.categoria || '').toLowerCase().includes(cat) ||
-          (l.temas || '').toLowerCase().includes(cat),
-      );
-    }
-    return result;
-  }, [books, debouncedSearchQuery, selectedCategory]);
+    if (!debouncedSearchQuery) return books;
+    const q = debouncedSearchQuery.toLowerCase();
+    return books.filter(
+      (l) =>
+        (l.titulo || '').toLowerCase().includes(q) ||
+        (l.categoria || '').toLowerCase().includes(q) ||
+        (l.temas || '').toLowerCase().includes(q) ||
+        (l.autor || '').toLowerCase().includes(q),
+    );
+  }, [books, debouncedSearchQuery]);
 
   const paginatedBooks = filteredBooks.slice((currentPageBooks - 1) * itemsPerPage, currentPageBooks * itemsPerPage);
   const totalBooksPages = Math.ceil(filteredBooks.length / itemsPerPage);
 
   const filteredAuthors = useMemo(() => {
     let result = authors;
-    if (selectedLetter) {
-      result = result.filter(a => a.letra_inicial === selectedLetter);
-    }
     if (debouncedSearchQuery) {
       result = result.filter(a => a.nombre_completo.toLowerCase().includes(debouncedSearchQuery.toLowerCase()));
     }
-    return result.sort((a, b) => a.nombre_completo.localeCompare(b.nombre_completo));
-  }, [authors, debouncedSearchQuery, selectedLetter]);
+    return [...result].sort((a, b) => a.nombre_completo.localeCompare(b.nombre_completo));
+  }, [authors, debouncedSearchQuery]);
 
   const paginatedAuthors = filteredAuthors.slice((currentPageAuthors - 1) * itemsPerPage, currentPageAuthors * itemsPerPage);
   const totalAuthorsPages = Math.ceil(filteredAuthors.length / itemsPerPage);
@@ -132,11 +113,6 @@ export default function RecursosBibliotecaPage() {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           handleSimpleSearch={handleSimpleSearch}
-          selectedLetter={selectedLetter}
-          setSelectedLetter={setSelectedLetter}
-          setCurrentPageAuthors={setCurrentPageAuthors}
-          autores={authors}
-          alphabet={ALPHABET}
         />
 
         <AnimatePresence mode="wait">
@@ -145,10 +121,7 @@ export default function RecursosBibliotecaPage() {
               key="books-grid-main"
               paginatedBooks={paginatedBooks}
               filteredBooks={filteredBooks}
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
               searchQuery={searchQuery}
-              autores={authors}
               setSelectedBookDetail={setSelectedBookDetail}
               currentPageBooks={currentPageBooks}
               setCurrentPageBooks={setCurrentPageBooks}

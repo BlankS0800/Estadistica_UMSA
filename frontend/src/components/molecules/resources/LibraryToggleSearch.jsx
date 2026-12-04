@@ -1,7 +1,6 @@
 import React from 'react';
 import { Search, BookCopy, UserCircle } from 'lucide-react';
 import StatisticalOverlay from '../../atoms/resources/StatisticalOverlay';
-import LetterFilterDropdown from './LetterFilterDropdown';
 
 export default function LibraryToggleSearch({
   activeTab,
@@ -9,11 +8,6 @@ export default function LibraryToggleSearch({
   searchQuery,
   setSearchQuery,
   handleSimpleSearch,
-  selectedLetter,
-  setSelectedLetter,
-  setCurrentPageAuthors,
-  autores,
-  alphabet
 }) {
   return (
     <div className="bg-white rounded-[2rem] shadow-[0_8px_30px_-10px_rgba(0,0,0,0.08)] border border-slate-200 p-2.5 mb-12 sticky top-24 z-40">
@@ -52,16 +46,6 @@ export default function LibraryToggleSearch({
           />
         </form>
 
-        {/* Menú Dropdown A-Z para Autores */}
-        {activeTab === 'autores' && (
-          <LetterFilterDropdown 
-            selectedLetter={selectedLetter}
-            setSelectedLetter={setSelectedLetter}
-            setCurrentPageAuthors={setCurrentPageAuthors}
-            autores={autores}
-            alphabet={alphabet}
-          />
-        )}
       </div>
     </div>
   );

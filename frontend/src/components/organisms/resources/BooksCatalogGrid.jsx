@@ -1,6 +1,5 @@
 import React from 'react';
-import { Library, X, Search, Database, ArrowRight, User, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Library, Search, Database, ArrowRight, User, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
 import StatisticalOverlay from '../../atoms/resources/StatisticalOverlay';
 import BookCover from '../../atoms/resources/BookCover';
 
@@ -9,45 +8,25 @@ import { buildLibraryUrl } from '../../../services/recursosBibliotecaData';
 export default function BooksCatalogGrid({
   paginatedBooks,
   filteredBooks,
-  selectedCategory,
-  setSelectedCategory,
   searchQuery,
-  autores,
   setSelectedBookDetail,
   currentPageBooks,
   setCurrentPageBooks,
   totalBooksPages
 }) {
   return (
-    <motion.div key="tab-libros" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+    <div key="tab-libros">
       
       <div className="flex items-end justify-between mb-10 border-b-2 border-slate-100 pb-4">
          <div>
            <h2 className="text-3xl md:text-4xl font-black text-[#001d3d] uppercase tracking-tighter flex items-center gap-4 mb-2">
              <Library className="text-[#ea580c]" size={36}/> Libros Destacados
            </h2>
-           {selectedCategory && (
-             <p className="text-sm font-black uppercase text-slate-500 flex items-center gap-2">
-               Categoría: <span className="text-[#ea580c] bg-orange-50 px-3 py-1 rounded-md">{selectedCategory}</span>
-               <button onClick={() => setSelectedCategory(null)} className="text-slate-400 hover:text-red-500"><X size={16}/></button>
-             </p>
-           )}
          </div>
          <div className="bg-slate-100 px-6 py-3 rounded-xl border border-slate-200 hidden md:block">
            <p className="text-sm font-black uppercase tracking-widest text-[#001d3d]">{filteredBooks.length} Resultados</p>
          </div>
       </div>
-
-      {/* Botones Rápidos de Categoría si no hay búsqueda activa */}
-      {!searchQuery && !selectedCategory && (
-        <div className="flex overflow-x-auto gap-3 mb-10 hide-scrollbar pb-2">
-           {['Probabilidad', 'Inferencia', 'Econometría', 'Muestreo', 'Machine Learning'].map(cat => (
-             <button key={cat} onClick={() => setSelectedCategory(cat)} className="shrink-0 bg-white border border-slate-200 text-slate-600 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-[#ea580c] hover:text-white transition-colors shadow-sm">
-               {cat}
-             </button>
-           ))}
-        </div>
-      )}
 
       {/* Grilla de Libros */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -140,6 +119,6 @@ export default function BooksCatalogGrid({
            <button onClick={() => setCurrentPageBooks(p => Math.min(totalBooksPages, p + 1))} disabled={currentPageBooks === totalBooksPages} className="size-14 rounded-2xl border-2 border-slate-200 flex items-center justify-center text-[#001d3d] hover:bg-slate-100 hover:border-slate-300 disabled:opacity-30 transition-all bg-white"><ChevronRight size={24} /></button>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
