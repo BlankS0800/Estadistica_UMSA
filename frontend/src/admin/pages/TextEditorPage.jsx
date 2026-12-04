@@ -12,6 +12,7 @@ import ConvocatoriaAuxiliaturaCrud from '../components/ConvocatoriaAuxiliaturaCr
 import PasantiaCrud from '../components/PasantiaCrud'
 import PublicacionesEstudiantilesCrud from '../components/PublicacionesEstudiantilesCrud'
 import MatrizCientificaCrud from '../components/MatrizCientificaCrud'
+import MiembroSociedadCrud from '../components/MiembroSociedadCrud'
 import AutorCrud from '../components/AutorCrud'
 import LibroCrud from '../components/LibroCrud'
 import RevistaCrud from '../components/RevistaCrud'
@@ -197,6 +198,13 @@ const KNOWN_GROUP_LABELS = {
   libro: 'Libros',
   tesis: 'Tesis de Grado',
   datos: 'Banco de Datos',
+  marco: 'Marco Normativo Universitario',
+  interno: 'Reglamentos Internos',
+  resolucion: 'Resolución Histórica',
+  hcc: 'Honorable Consejo de Carrera (HCC)',
+  hcf: 'Honorable Consejo Facultativo (HCF)',
+  miembros: 'Miembros de la Sociedad Científica',
+  documento: 'Documento / Imagen del Calendario',
 }
 
 function formatGroupLabel(groupKey) {
@@ -290,12 +298,24 @@ const HIDDEN_INICIO_PREFIXES = [
   'inicio_servicio_',
 ]
 
+// Claves activas de Calendario Académico (versión simplificada con documento/imagen única)
+const VISIBLE_CALENDARIO_KEYS = new Set([
+  'calendario_hero_badge',
+  'calendario_hero_titulo',
+  'calendario_hero_subtitulo',
+  'calendario_documento_archivo',
+  'calendario_descarga_cta_texto',
+])
+
 function isVisibleSection(section) {
   const slug = normalizePageSlug(section.paginaSlug)
   if (slug === '/') {
     if (/^inicio_slide_\d+_stat_\d+$/.test(section.claveCampo)) return false
     if (/^inicio_acceso_\d+_stat$/.test(section.claveCampo)) return false
     return !HIDDEN_INICIO_PREFIXES.some((prefix) => section.claveCampo.startsWith(prefix))
+  }
+  if (slug === '/pregrado/calendario-academico') {
+    return VISIBLE_CALENDARIO_KEYS.has(section.claveCampo)
   }
   return true
 }
@@ -304,8 +324,16 @@ function isCarouselSection(section) {
   return section?.tipo === 'carrusel' || Boolean(section?.claveCampo?.endsWith('_carrusel'))
 }
 
+function isFileSection(section) {
+  return section?.tipo === 'archivo' || section?.claveCampo === 'calendario_documento_archivo'
+}
+
 function isMediaSection(section) {
-  return section?.tipo === 'imagen' || isCarouselSection(section)
+  return section?.tipo === 'imagen' || isFileSection(section) || isCarouselSection(section)
+}
+
+function isPdfValue(value) {
+  return typeof value === 'string' && /\.pdf(\?|$)/i.test(value.trim())
 }
 
 function normalizeRawGroup(g) {
@@ -739,14 +767,32 @@ export default function TextEditorPage() {
   const handleUploadFile = async (file) => {
     if (!file) return
 
-    if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
-      setError('Por favor selecciona una imagen válida (JPG, PNG, WEBP o GIF).')
-      return
-    }
+    const allowDocument = isFileSection(activeSection)
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '')
+    const isImage = file.type.startsWith('image/') && file.type !== 'image/svg+xml'
 
-    if (file.size > 10 * 1024 * 1024) {
-      setError('El tamaño de la imagen no debe superar los 10 MB.')
-      return
+    if (allowDocument) {
+      if (!isImage && !isPdf) {
+        setError('Selecciona una imagen (JPG, PNG, WEBP, GIF) o un documento PDF.')
+        return
+      }
+      if (isPdf && file.size > 25 * 1024 * 1024) {
+        setError('El documento PDF no debe superar los 25 MB.')
+        return
+      }
+      if (isImage && file.size > 10 * 1024 * 1024) {
+        setError('El tamaño de la imagen no debe superar los 10 MB.')
+        return
+      }
+    } else {
+      if (!isImage) {
+        setError('Por favor selecciona una imagen válida (JPG, PNG, WEBP o GIF).')
+        return
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setError('El tamaño de la imagen no debe superar los 10 MB.')
+        return
+      }
     }
 
     setUploading(true)
@@ -754,13 +800,19 @@ export default function TextEditorPage() {
     setMessage(null)
 
     try {
-      const result = await uploadService.uploadImage(file)
+      const result = allowDocument
+        ? await uploadService.uploadFile(file)
+        : await uploadService.uploadImage(file)
       updateActiveSection('valor', result.url)
-      setMessage('Imagen cargada. Haz clic en "Guardar cambios" para publicarla.')
-      showToast('info', 'Imagen subida. Recuerda presionar "Guardar cambios".')
+      setMessage(
+        allowDocument
+          ? 'Archivo cargado. Haz clic en "Guardar cambios" para publicarlo.'
+          : 'Imagen cargada. Haz clic en "Guardar cambios" para publicarla.',
+      )
+      showToast('info', 'Archivo subido. Recuerda presionar "Guardar cambios".')
     } catch (uploadError) {
-      setError(uploadError.message || 'Error al subir la imagen al servidor.')
-      showToast('error', uploadError.message || 'Error al subir la imagen')
+      setError(uploadError.message || 'Error al subir el archivo al servidor.')
+      showToast('error', uploadError.message || 'Error al subir el archivo')
     } finally {
       setUploading(false)
     }
@@ -1224,8 +1276,9 @@ export default function TextEditorPage() {
                           {group.sections.map((section) => {
                             const isSelected = section.claveCampo === activeKey
                             const isCarousel = isCarouselSection(section)
+                            const isFile = isFileSection(section)
                             const isImage = section.tipo === 'imagen'
-                            const isMedia = isImage || isCarousel
+                            const isMedia = isImage || isFile || isCarousel
                             const isDirty = dirtyKeys.has(section.claveCampo)
                             const friendlyLabel = formatFieldLabel(section.subKey, section.tipo)
 
@@ -1268,6 +1321,11 @@ export default function TextEditorPage() {
                                         <IconImage className="h-3 w-3" />
                                         <span>Carrusel</span>
                                       </>
+                                    ) : isFile ? (
+                                      <>
+                                        <IconFileText className="h-3 w-3" />
+                                        <span>PDF / Img</span>
+                                      </>
                                     ) : isImage ? (
                                       <>
                                         <IconImage className="h-3 w-3" />
@@ -1289,6 +1347,10 @@ export default function TextEditorPage() {
                                   >
                                     {isCarousel
                                       ? 'Galería de imágenes'
+                                      : isFile
+                                      ? isPdfValue(section.valor)
+                                        ? 'Documento PDF cargado'
+                                        : 'Imagen cargada'
                                       : isImage
                                       ? 'Imagen configurada'
                                       : section.valor}
@@ -1445,18 +1507,32 @@ export default function TextEditorPage() {
                 )}
 
                 {['/estudiantes/sociedad-cientifica', '/estudiantes/sociedades-cientificas'].includes(activePageSlug) && (
-                  <button
-                    type="button"
-                    onClick={() => setPageMode('matriz')}
-                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
-                      pageMode === 'matriz'
-                        ? 'bg-umsa-blue text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    <IconLayers className="h-3.5 w-3.5" />
-                    <span>Matriz Científica</span>
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPageMode('matriz')}
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
+                        pageMode === 'matriz'
+                          ? 'bg-umsa-blue text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      <IconLayers className="h-3.5 w-3.5" />
+                      <span>Matriz Científica</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPageMode('miembros_sociedad')}
+                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition ${
+                        pageMode === 'miembros_sociedad'
+                          ? 'bg-umsa-blue text-white shadow-xs'
+                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      }`}
+                    >
+                      <IconUsers className="h-3.5 w-3.5" />
+                      <span>Miembros</span>
+                    </button>
+                  </>
                 )}
               </div>
             )}
@@ -1471,6 +1547,8 @@ export default function TextEditorPage() {
               <PublicacionesEstudiantilesCrud />
             ) : pageMode === 'matriz' ? (
               <MatrizCientificaCrud />
+            ) : pageMode === 'miembros_sociedad' ? (
+              <MiembroSociedadCrud />
             ) : pageMode === 'crud' && activePageSlug === '/institucional/convenios' ? (
               <>
                 <div className="mb-6 border-b border-slate-200 pb-5">
@@ -1602,6 +1680,11 @@ export default function TextEditorPage() {
                           <IconImage className="h-4 w-4 text-amber-600" />
                           <span className="text-slate-700">Carrusel de imágenes</span>
                         </>
+                      ) : isFileSection(activeSection) ? (
+                        <>
+                          <IconFileText className="h-4 w-4 text-amber-600" />
+                          <span className="text-slate-700">Documento PDF o Imagen</span>
+                        </>
                       ) : activeSection.tipo === 'imagen' ? (
                         <>
                           <IconImage className="h-4 w-4 text-amber-600" />
@@ -1623,7 +1706,7 @@ export default function TextEditorPage() {
                     onChange={(nextValue) => updateActiveSection('valor', nextValue)}
                     onNotify={showToast}
                   />
-                ) : activeSection.tipo === 'imagen' ? (
+                ) : activeSection.tipo === 'imagen' || isFileSection(activeSection) ? (
                   <div className="flex flex-1 flex-col gap-5">
                     {/* Upload Dropzone */}
                     <div
@@ -1642,7 +1725,11 @@ export default function TextEditorPage() {
                       <input
                         ref={fileInputRef}
                         type="file"
-                        accept="image/jpeg,image/png,image/webp,image/gif"
+                        accept={
+                          isFileSection(activeSection)
+                            ? 'image/jpeg,image/png,image/webp,image/gif,application/pdf'
+                            : 'image/jpeg,image/png,image/webp,image/gif'
+                        }
                         onChange={handleImageFileChange}
                         disabled={uploading}
                         className="hidden"
@@ -1651,7 +1738,7 @@ export default function TextEditorPage() {
                       {uploading ? (
                         <div className="flex flex-col items-center gap-2 py-3">
                           <div className="h-8 w-8 animate-spin rounded-full border-3 border-umsa-blue border-t-transparent" />
-                          <p className="text-sm font-semibold text-umsa-blue">Subiendo imagen al servidor...</p>
+                          <p className="text-sm font-semibold text-umsa-blue">Subiendo archivo al servidor...</p>
                           <p className="text-xs text-slate-400">Espera un momento, se mostrará en la vista previa</p>
                         </div>
                       ) : (
@@ -1661,10 +1748,17 @@ export default function TextEditorPage() {
                           </div>
                           <div>
                             <p className="text-sm font-semibold text-slate-700">
-                              <span className="text-umsa-blue underline">Haz clic para elegir una foto</span> o arrástrala aquí
+                              <span className="text-umsa-blue underline">
+                                {isFileSection(activeSection)
+                                  ? 'Haz clic para elegir un PDF o imagen'
+                                  : 'Haz clic para elegir una foto'}
+                              </span>{' '}
+                              o arrástralo aquí
                             </p>
                             <p className="mt-1 text-xs text-slate-400">
-                              Formatos admitidos: JPG, PNG, WEBP o GIF (máximo 10 MB)
+                              {isFileSection(activeSection)
+                                ? 'Formatos admitidos: PDF (máx. 25 MB) o JPG, PNG, WEBP, GIF (máx. 10 MB)'
+                                : 'Formatos admitidos: JPG, PNG, WEBP o GIF (máximo 10 MB)'}
                             </p>
                           </div>
                         </div>
@@ -1745,29 +1839,53 @@ export default function TextEditorPage() {
 
                       <div className="flex min-h-64 flex-1 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-900/5 p-4">
                         {activeSection.valor ? (
-                          <div className="relative max-h-96 max-w-full flex flex-col items-center justify-center">
-                            {previewError ? (
-                              <div className="rounded-lg bg-amber-50 border border-amber-200 p-4 text-center text-xs text-amber-800 max-w-md">
-                                <p className="font-semibold mb-1">No se pudo cargar la vista previa</p>
-                                <p className="mt-1 text-slate-600">
-                                  Sube una nueva imagen desde el recuadro superior o verifica el enlace en opciones avanzadas.
-                                </p>
-                              </div>
-                            ) : (
-                              <img
+                          isPdfValue(activeSection.valor) ? (
+                            <div className="flex w-full flex-col items-center gap-3">
+                              <iframe
                                 key={uploadService.resolveMediaUrl(activeSection.valor)}
                                 src={uploadService.resolveMediaUrl(activeSection.valor)}
-                                alt="Vista previa de la sección"
-                                className="max-h-80 max-w-full rounded-lg object-contain shadow-md"
-                                onLoad={() => setPreviewError(false)}
-                                onError={() => setPreviewError(true)}
+                                title="Vista previa del documento PDF"
+                                className="h-80 w-full rounded-lg border border-slate-200 bg-white"
                               />
-                            )}
-                          </div>
+                              <a
+                                href={uploadService.resolveMediaUrl(activeSection.valor)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-umsa-blue hover:underline"
+                              >
+                                <IconExternalLink className="h-3.5 w-3.5" />
+                                <span>Abrir documento PDF en nueva pestaña</span>
+                              </a>
+                            </div>
+                          ) : (
+                            <div className="relative max-h-96 max-w-full flex flex-col items-center justify-center">
+                              {previewError ? (
+                                <div className="rounded-lg bg-amber-50 border border-amber-200 p-4 text-center text-xs text-amber-800 max-w-md">
+                                  <p className="font-semibold mb-1">No se pudo cargar la vista previa</p>
+                                  <p className="mt-1 text-slate-600">
+                                    Sube una nueva imagen desde el recuadro superior o verifica el enlace en opciones avanzadas.
+                                  </p>
+                                </div>
+                              ) : (
+                                <img
+                                  key={uploadService.resolveMediaUrl(activeSection.valor)}
+                                  src={uploadService.resolveMediaUrl(activeSection.valor)}
+                                  alt="Vista previa de la sección"
+                                  className="max-h-80 max-w-full rounded-lg object-contain shadow-md"
+                                  onLoad={() => setPreviewError(false)}
+                                  onError={() => setPreviewError(true)}
+                                />
+                              )}
+                            </div>
+                          )
                         ) : (
                           <div className="flex flex-col items-center gap-1 text-slate-400">
                             <IconImage className="h-10 w-10 stroke-1" />
-                            <span className="text-sm">No hay ninguna imagen asignada todavía</span>
+                            <span className="text-sm">
+                              {isFileSection(activeSection)
+                                ? 'No hay ningún documento ni imagen asignado todavía'
+                                : 'No hay ninguna imagen asignada todavía'}
+                            </span>
                           </div>
                         )}
                       </div>

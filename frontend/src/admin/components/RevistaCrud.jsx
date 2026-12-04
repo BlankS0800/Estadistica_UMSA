@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { revistaService } from '../services/revista.service'
+import { uploadService } from '../services/upload.service'
 import {
   IconSearch,
   IconClose,
@@ -19,6 +20,7 @@ const emptyForm = {
   autor: '',
   descripcion: '',
   link: '',
+  imagen: '',
 }
 
 export default function RevistaCrud() {
@@ -29,6 +31,7 @@ export default function RevistaCrud() {
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [uploadingImage, setUploadingImage] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
@@ -66,11 +69,29 @@ export default function RevistaCrud() {
       autor: item.autor || '',
       descripcion: item.descripcion || '',
       link: item.link || '',
+      imagen: item.imagen || '',
     })
     setIsFormOpen(true)
     setMessage('')
     setError('')
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleImageUpload = async (event) => {
+    const [file] = event.target.files
+    event.target.value = ''
+    if (!file) return
+    setUploadingImage(true)
+    setError('')
+    try {
+      const res = await uploadService.uploadImage(file)
+      setForm((prev) => ({ ...prev, imagen: res.url }))
+      setMessage('Portada cargada. Guarda cambios para publicarla.')
+    } catch (err) {
+      setError(err.message || 'Error al subir la imagen de portada')
+    } finally {
+      setUploadingImage(false)
+    }
   }
 
   const closeForm = () => {
@@ -106,6 +127,7 @@ export default function RevistaCrud() {
         autor: form.autor.trim(),
         descripcion: form.descripcion.trim(),
         link: form.link.trim(),
+        imagen: form.imagen?.trim() || null,
       }
 
       if (editingId) {
@@ -261,6 +283,49 @@ export default function RevistaCrud() {
                 placeholder="https://ojs.umsa.bo/..."
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-umsa-blue focus:ring-2 focus:ring-sky-100"
               />
+            </div>
+
+            <div className="md:col-span-2">
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Imagen de Portada (opcional · recomendado 800×600 px)
+              </label>
+              <div className="flex flex-col gap-2">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={form.imagen}
+                    onChange={(e) => setForm({ ...form, imagen: e.target.value })}
+                    placeholder="/uploads/images/... o /images/recursos/revistas/..."
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono text-slate-800 outline-none focus:border-umsa-blue focus:ring-2 focus:ring-sky-100"
+                  />
+                  <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:border-umsa-blue hover:text-umsa-blue">
+                    <span>{uploadingImage ? 'Subiendo...' : 'Subir'}</span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      disabled={uploadingImage}
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+                {form.imagen && (
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={uploadService.resolveMediaUrl(form.imagen)}
+                      alt="Vista previa de portada"
+                      className="h-14 w-20 rounded-lg border border-slate-200 object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setForm({ ...form, imagen: '' })}
+                      className="text-xs font-semibold text-red-600 hover:underline"
+                    >
+                      Quitar portada
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="md:col-span-2">

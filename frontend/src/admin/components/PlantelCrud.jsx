@@ -3,7 +3,7 @@ import { plantelService } from '../services/plantel.service'
 import { uploadService } from '../services/upload.service'
 
 const plantelTabs = [
-  { key: 'docentes', label: 'Docentes', fields: [['nombre', 'Nombre'], ['gradoAcademico', 'Grado académico', 'select', ['Lic.', 'M. Sc.', 'Ph. D.']], ['tipo', 'Tipo', 'select', ['Titular', 'Interino']], ['resumenCv', 'Resumen CV', 'textarea', 500], ['correoInstitucional', 'Correo institucional'], ['cargoAutoridad', 'Cargo de autoridad', 'selectOptional', ['Director(a) de Carrera', 'Director(a) Academico(a)', 'Estamendo Docente']], ['imagen', 'Imagen']] },
+  { key: 'docentes', label: 'Docentes', fields: [['nombre', 'Nombre'], ['gradoAcademico', 'Grado académico', 'select', ['Lic.', 'M. Sc.', 'Ph. D.']], ['tipo', 'Tipo', 'select', ['Titular', 'Interino']], ['resumenCv', 'Resumen CV', 'textarea', 500], ['correoInstitucional', 'Correo institucional'], ['cargoAutoridad', 'Cargo de autoridad', 'selectOptional', ['Director(a) de Carrera', 'Director(a) Academico(a)', 'HCC', 'HCF']], ['imagen', 'Imagen']] },
   { key: 'administrativos', label: 'Administrativos', fields: [['nombre', 'Nombre'], ['cargo', 'Cargo'], ['correoInstitucional', 'Correo institucional'], ['foto', 'Foto']] },
   { key: 'auxiliares', label: 'Auxiliares', fields: [['nombre', 'Nombre'], ['tipo', 'Tipo', 'select', ['academico', 'investigacio', 'interaccion social']], ['foto', 'Foto'], ['materia', 'Materia', 'academic'], ['paralelo', 'Paralelo', 'academic'], ['diasAuxiliatura', 'Días de auxiliatura', 'academic'], ['horarioAuxiliatura', 'Horario de auxiliatura', 'academic'], ['aula', 'Aula', 'academic']] },
 ]

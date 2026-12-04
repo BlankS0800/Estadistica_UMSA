@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { convenioService } from '../services/convenio.service'
+import { uploadService } from '../services/upload.service'
 
 export const ALLOWED_SECTORS = [
   'Sector Publico',
@@ -8,7 +9,15 @@ export const ALLOWED_SECTORS = [
   'Consultoria',
 ]
 
-const emptyForm = { titulo: '', descripcion: '', sector: 'Sector Publico' }
+const DEFAULT_CONVENIO_LINK = 'https://drive.google.com/'
+
+const emptyForm = {
+  titulo: '',
+  descripcion: '',
+  sector: 'Sector Publico',
+  link: DEFAULT_CONVENIO_LINK,
+  imagen: '',
+}
 
 export default function ConvenioCrud() {
   const [records, setRecords] = useState([])
@@ -18,6 +27,7 @@ export default function ConvenioCrud() {
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [uploadingImage, setUploadingImage] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
@@ -50,9 +60,16 @@ export default function ConvenioCrud() {
     setError('')
     setMessage('')
     try {
+      const payload = {
+        titulo: form.titulo.trim(),
+        descripcion: form.descripcion.trim(),
+        sector: form.sector,
+        link: form.link?.trim() || DEFAULT_CONVENIO_LINK,
+        imagen: form.imagen?.trim() || null,
+      }
       const saved = editingId
-        ? await convenioService.update(editingId, form)
-        : await convenioService.create(form)
+        ? await convenioService.update(editingId, payload)
+        : await convenioService.create(payload)
 
       setRecords((current) =>
         editingId
@@ -87,9 +104,28 @@ export default function ConvenioCrud() {
       titulo: record.titulo,
       descripcion: record.descripcion,
       sector: record.sector,
+      link: record.link || DEFAULT_CONVENIO_LINK,
+      imagen: record.imagen || '',
     })
     setMessage('')
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleImageUpload = async (event) => {
+    const [file] = event.target.files
+    event.target.value = ''
+    if (!file) return
+    setUploadingImage(true)
+    setError('')
+    try {
+      const res = await uploadService.uploadImage(file)
+      setForm((prev) => ({ ...prev, imagen: res.url }))
+      setMessage('Imagen cargada. Presiona guardar para aplicar el cambio.')
+    } catch (err) {
+      setError(err.message || 'Error al subir la imagen del convenio')
+    } finally {
+      setUploadingImage(false)
+    }
   }
 
   const filteredRecords = useMemo(() => {
@@ -160,6 +196,59 @@ export default function ConvenioCrud() {
               className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal text-slate-800 outline-none focus:border-umsa-blue focus:ring-1 focus:ring-umsa-blue"
             />
           </label>
+
+          <label className="text-sm font-semibold text-slate-700">
+            Enlace del documento / convenio *
+            <input
+              type="url"
+              value={form.link}
+              onChange={(e) => setForm({ ...form, link: e.target.value })}
+              required
+              placeholder="https://drive.google.com/..."
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal text-slate-800 outline-none focus:border-umsa-blue focus:ring-1 focus:ring-umsa-blue"
+            />
+          </label>
+
+          <div className="text-sm font-semibold text-slate-700">
+            <span>Imagen / Logo del Convenio (recomendado 400×400 px)</span>
+            <div className="mt-1 flex flex-col gap-2">
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={form.imagen}
+                  onChange={(e) => setForm({ ...form, imagen: e.target.value })}
+                  placeholder="/uploads/images/... o https://..."
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-mono font-normal text-slate-800 outline-none focus:border-umsa-blue focus:ring-1 focus:ring-umsa-blue"
+                />
+                <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:border-umsa-blue hover:text-umsa-blue">
+                  <span>{uploadingImage ? 'Subiendo...' : 'Subir'}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    disabled={uploadingImage}
+                    onChange={handleImageUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              {form.imagen && (
+                <div className="flex items-center gap-3">
+                  <img
+                    src={uploadService.resolveMediaUrl(form.imagen)}
+                    alt="Vista previa del convenio"
+                    className="h-12 w-12 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setForm({ ...form, imagen: '' })}
+                    className="text-xs font-semibold text-red-600 hover:underline"
+                  >
+                    Quitar imagen
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center gap-3 pt-2">
@@ -243,24 +332,49 @@ export default function ConvenioCrud() {
           <table className="min-w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600">
               <tr>
-                <th className="px-4 py-3">ID</th>
+                <th className="px-4 py-3">Imagen</th>
                 <th className="px-4 py-3">Institución / Título</th>
                 <th className="px-4 py-3">Sector</th>
-                <th className="px-4 py-3">Descripción</th>
+                <th className="px-4 py-3">Enlace</th>
                 <th className="px-4 py-3 text-right">Acciones</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredRecords.map((record) => (
                 <tr key={record.id} className="hover:bg-slate-50/70 transition">
-                  <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-400">{record.id}</td>
-                  <td className="px-4 py-3 font-bold text-slate-800">{record.titulo}</td>
+                  <td className="px-4 py-3">
+                    {record.imagen ? (
+                      <img
+                        src={uploadService.resolveMediaUrl(record.imagen)}
+                        alt={record.titulo}
+                        className="h-10 w-10 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                      />
+                    ) : (
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50 text-[10px] font-semibold text-slate-400">
+                        Sin img
+                      </span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3">
+                    <p className="font-bold text-slate-800">{record.titulo}</p>
+                    <p className="mt-0.5 text-xs text-slate-500 max-w-md line-clamp-1">{record.descripcion}</p>
+                  </td>
                   <td className="px-4 py-3">
                     <span className="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#00447e]">
                       {record.sector}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-600 max-w-md line-clamp-2">{record.descripcion}</td>
+                  <td className="px-4 py-3 text-xs">
+                    <a
+                      href={record.link || DEFAULT_CONVENIO_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block max-w-[200px] truncate font-medium text-umsa-blue hover:underline"
+                      title={record.link || DEFAULT_CONVENIO_LINK}
+                    >
+                      {record.link || DEFAULT_CONVENIO_LINK}
+                    </a>
+                  </td>
                   <td className="whitespace-nowrap px-4 py-3 text-right">
                     <button
                       type="button"

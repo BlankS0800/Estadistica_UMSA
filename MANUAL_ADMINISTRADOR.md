@@ -15,8 +15,8 @@ Este manual está dirigido al personal administrativo, docentes encargados y edi
 6. [Gestión de Módulos Dinámicos (Registros / CRUD)](#6-gestión-de-módulos-dinámicos-registros--crud)
    - [6.1. Noticias de Portada](#61-noticias-de-portada)
    - [6.2. Plantel Docente, Administrativo y Auxiliares](#62-plantel-docente-administrativo-y-auxiliares)
-   - [6.3. Autoridades Estudiantiles (HCC) y Convenios](#63-autoridades-estudiantiles-hcc-y-convenios)
-   - [6.4. Pregrado (Malla Curricular y Convalidaciones)](#64-pregrado-malla-curricular-y-convalidaciones)
+   - [6.3. Autoridades (HCC, HCF) y Convenios](#63-autoridades-hcc-hcf-y-convenios)
+   - [6.4. Pregrado (Malla Curricular, Convalidaciones y Calendario Académico)](#64-pregrado-malla-curricular-convalidaciones-y-calendario-académico)
    - [6.5. Estudiantes (CEE, Auxiliaturas, Pasantías y Sociedad Científica)](#65-estudiantes-cee-auxiliaturas-pasantías-y-sociedad-científica)
    - [6.6. Recursos (Biblioteca, Revistas, Documentos PDF, Tesis y Banco de Datos)](#66-recursos-biblioteca-revistas-documentos-pdf-tesis-y-banco-de-datos)
 7. [Gestión de Usuarios Administradores](#7-gestión-de-usuarios-administradores)
@@ -109,7 +109,34 @@ En secciones como el banner principal de Inicio, Acreditación o Autoridades ver
 | **Imágenes** | `JPG`, `JPEG`, `PNG`, `WEBP`, `GIF` | **10 MB** |
 | **Documentos** | `PDF` | **25 MB** |
 
-> **Recomendación:** Usa imágenes horizontales bien iluminadas (idealmente menores a 1 MB en formato `.jpg` o `.webp`) para que el portal cargue rápido en celulares.
+### 5.3. Dimensiones Recomendadas por Apartado (para evitar recortes)
+
+Para que ninguna fotografía, portada o logotipo salga cortado en computadora o celular, respeta las dimensiones y proporciones indicadas para cada sección:
+
+| Apartado / Página | Campo o módulo | Dimensión recomendada (px) | Proporción | Notas de encuadre |
+| :--- | :--- | :--- | :--- | :--- |
+| **Inicio** | Banner / Carrusel principal (Slides) | `1920 × 800` (o `1920 × 1080`) | `16:9` panorámica | Mantener el motivo principal centrado horizontal y verticalmente; evitar texto pegado a los bordes. |
+| **Inicio** | Imagen de Noticias | `1200 × 750` | `16:10` horizontal | Se recorta a `16:10` (`object-cover`). Ideal para fotos de eventos o comunicados horizontales. |
+| **Institucional → Acerca** | Imagen de portada (Hero) | `1200 × 800` | `3:2` horizontal | Contenedor de `400 px` de alto (`object-cover`). |
+| **Institucional → Acreditación** | Carrusel de portada | `1200 × 800` | `3:2` horizontal | Contenedor `aspect-[3/2]` (`object-cover`). |
+| **Institucional → Autoridades** | Carrusel de portada | `1200 × 900` | `4:3` horizontal | Contenedor `aspect-[4/3]` (`object-cover`). |
+| **Institucional → Autoridades** | Director(a) de Carrera / Académico(a) | `600 × 720` | `5:6` vertical | Retrato vertical (`240×288 px`). Centrar el rostro en el tercio superior. |
+| **Institucional → Autoridades** | Miembros HCC, HCF y Estudiantiles | `500 × 500` | `1:1` cuadrada | Avatar cuadrado con bordes redondeados; mantener el rostro centrado. |
+| **Institucional → Autoridades** | Organigrama institucional | `1600 × 900` (o superior) | Horizontal libre | Se muestra completa sin recortar (`object-contain`). Usar alta resolución para lectura clara. |
+| **Institucional → Plantel** | Portada (Hero) | `1200 × 800` | `3:2` horizontal | Contenedor de `450 px` de alto (`object-cover`). |
+| **Institucional → Plantel** | Fotos de Docentes, Administrativos y Auxiliares | `500 × 500` (o `600 × 720` si es Director/a) | `1:1` cuadrada | Dejar aire alrededor de la cabeza y hombros para evitar recortes en tarjetas circulares o cuadradas. |
+| **Institucional → Convenios** | Portada (Hero) | `1200 × 800` | `3:2` horizontal | Contenedor de `450 px` de alto (`object-cover`). |
+| **Institucional → Convenios** | Logo / Imagen de cada convenio | `400 × 400` | `1:1` cuadrada | Se ajusta completa sin recortar (`object-contain`). Preferir PNG/WEBP con fondo transparente o blanco. |
+| **Institucional → Reglamentos** | Portada (Hero) | `1200 × 800` | `3:2` horizontal | Contenedor de `450 px` de alto (`object-cover`). |
+| **Institucional → Reglamentos** | Resolución Histórica | `1200 × 900` | `4:3` horizontal | Vista previa de `400 px` de alto; al hacer clic se abre completa sin recorte. |
+| **Pregrado → Malla Curricular** | Imagen de la Malla | `1920 × 1080` (o superior) | Horizontal libre | Se muestra completa sin recortes para lectura y descarga. |
+| **Pregrado → Convalidaciones** | Tabla oficial de convalidaciones | `1600 × 1100` (o superior) | Libre (ancho completo) | Se muestra completa sin recortar; asegurar tipografía nítida. |
+| **Pregrado → Calendario Académico** | Calendario (Imagen o PDF) | Mín. `1400 px` de ancho o **PDF** | Libre (sin recorte) | Acepta imagen (JPG/PNG/WEBP) o documento PDF (hasta 25 MB). Se muestra completo y descargable. |
+| **Recursos → Biblioteca / Revistas** | Imagen de portada (Hero) | `1920 × 700` (o `1920 × 1080`) | `16:9` panorámica | Fondo panorámico (`object-cover`). |
+| **Recursos → Revistas** | Portada de cada revista | `800 × 600` | `4:3` horizontal | Contenedor de `256 px` de alto (`object-cover`). |
+| **Contacto** | Galería de sedes / instalaciones | `1200 × 750` | `16:10` horizontal | Contenedor de `256 px` de alto (`object-cover`). |
+
+> **Recomendación general:** Usa imágenes bien iluminadas en formato `.jpg` o `.webp` (idealmente menores a 1 MB, salvo documentos o tablas de alta resolución) para que el portal cargue rápido en celulares.
 
 ![Carga de imágenes y editor de carruseles](docs/capturas/04-editor-imagenes-carrusel.png)
 *Captura 4: Zona de carga de imágenes (arrastrar y soltar) y vista previa en el editor.*
@@ -122,7 +149,7 @@ Además de textos fijos, el panel administra tablas completas de registros donde
 
 ### 6.1. Noticias de Portada
 - **Ruta en el panel:** `Inicio` → pestaña **Noticias** (o acceso rápido **Noticias**).
-- **Campos principales:** Categoría, color de etiqueta, fecha, título, extracto, imagen (opcional), tiempo de lectura, enlace, estado (`published` / `draft`) y fecha de expiración (opcional).
+- **Campos principales:** Categoría, color de etiqueta, fecha, título, extracto, imagen opcional (`1200 × 750 px`, relación `16:10`), tiempo de lectura, enlace, estado (`published` / `draft`) y fecha de expiración (opcional).
 - **Tip:** Si dejas la noticia sin imagen, el portal la muestra automáticamente con el diseño institucional de **Comunicado Oficial**. Si colocas fecha de expiración, se ocultará sola al vencer.
 
 ![Gestión de noticias en el panel administrador](docs/capturas/05-crud-noticias.png)
@@ -131,20 +158,23 @@ Además de textos fijos, el panel administra tablas completas de registros donde
 ### 6.2. Plantel Docente, Administrativo y Auxiliares
 - **Ruta en el panel:** `Institucional → Plantel docente y administrativo` → pestaña **Plantel Docente y Administrativo**.
 - Permite gestionar por separado:
-  - **Docentes** (nombre, grado académico, tipo, resumen CV, correo, cargo de autoridad opcional y fotografía).
-  - **Administrativos** (nombre, cargo, correo y fotografía).
-  - **Auxiliares** (nombre, tipo, materia, paralelo, días, horario, aula y fotografía).
+  - **Docentes:** nombre, grado académico, tipo, resumen CV, correo, **cargo de autoridad opcional** (`Director(a) de Carrera`, `Director(a) Academico(a)`, `HCC` o `HCF`) y fotografía (`500 × 500 px`, o `600 × 720 px` vertical si ocupa Dirección).
+  - **Administrativos:** nombre, cargo, correo y fotografía (`500 × 500 px`).
+  - **Auxiliares:** nombre, tipo, materia, paralelo, días, horario, aula y fotografía (`500 × 500 px`).
 
 ![Gestión de plantel docente y administrativo](docs/capturas/06-crud-plantel.png)
 *Captura 6: Módulo de gestión de Plantel Docente, Administrativo y Auxiliares.*
 
-### 6.3. Autoridades Estudiantiles (HCC) y Convenios
-- **Autoridades Estudiantiles:** `Institucional → Autoridades` → pestaña **Representación Estudiantil (HCC)**.
-- **Convenios:** `Institucional → Convenios interinstitucionales` → pestaña **Convenios Interinstitucionales** (título, descripción y sector).
+### 6.3. Autoridades (HCC, HCF) y Convenios
+- **Autoridades Docentes (Dirección, HCC y HCF):** se asignan desde `Institucional → Plantel docente y administrativo` eligiendo el **Cargo de autoridad** correspondiente (`Director(a) de Carrera`, `Director(a) Academico(a)`, `HCC` para Honorable Consejo de Carrera o `HCF` para Honorable Consejo Facultativo).
+- **Autoridades Estudiantiles (HCC):** `Institucional → Autoridades` → pestaña **Representación Estudiantil (HCC)** (fotografía recomendada `500 × 500 px`).
+- **Convenios:** `Institucional → Convenios interinstitucionales` → pestaña **Convenios Interinstitucionales** (título, descripción, sector, **enlace del documento** y **logo/imagen** recomendada `400 × 400 px`).
+- **Reglamentos y Resoluciones:** `Institucional → Reglamentos y resoluciones` → pestaña **Contenido de Página** (los grupos *Marco Normativo Universitario* y *Reglamentos Internos* incluyen los campos `Enlace` editables para cada documento).
 
-### 6.4. Pregrado (Malla Curricular y Convalidaciones)
-- **Malla Curricular:** `Pregrado → Malla curricular` → pestaña **Gestión de Materias y Planes** (planes de estudio, siglas, horas, prerrequisitos y semestre).
-- **Convalidaciones:** `Pregrado → Convalidaciones` → pestaña **Contenido de Página** para actualizar la tabla oficial, pasos y documentos descargables.
+### 6.4. Pregrado (Malla Curricular, Convalidaciones y Calendario Académico)
+- **Malla Curricular:** `Pregrado → Malla curricular` → pestaña **Gestión de Materias y Planes** (planes de estudio, siglas, horas, prerrequisitos y semestre) y pestaña **Contenido de Página** para la imagen descargable de la malla (`1920 × 1080 px` o superior).
+- **Convalidaciones:** `Pregrado → Convalidaciones` → pestaña **Contenido de Página** para actualizar la tabla oficial (`1600 × 1100 px` o superior), pasos y etiqueta del botón de descarga.
+- **Calendario Académico:** `Pregrado → Calendario académico` → pestaña **Contenido de Página** → campo **Documento / Imagen del Calendario** (`calendario_documento_archivo`), donde puedes subir directamente un **PDF** (máx. 25 MB) o una **imagen** (mín. `1400 px` de ancho) que se visualiza y descarga desde el portal.
 - **Admisiones:** `Pregrado → Admisiones` → pestaña **Contenido de Página** para actualizar textos, requisitos y enlaces de admisión.
 
 ![Gestión de materias y malla curricular](docs/capturas/07-crud-pregrado.png)
@@ -154,13 +184,13 @@ Además de textos fijos, el panel administra tablas completas de registros donde
 - **Centro de Estudiantes:** `Estudiantes → Centro de estudiantes` → pestaña **Directiva Estudiantil**.
 - **Auxiliaturas:** `Estudiantes → Auxiliaturas` → pestaña **Convocatorias de Auxiliatura** (materia, tipo, descripción, fechas, plazas y estado).
 - **Pasantías:** `Estudiantes → Pasantías y bolsa de trabajo` → pestaña **Pasantías y Empleo** (título, tipo, empresa, área, fecha de cierre y requisitos).
-- **Sociedad Científica:** `Estudiantes → Sociedad científica` → pestañas **Publicaciones Estudiantiles** y **Matriz Científica**.
+- **Sociedad Científica:** `Estudiantes → Sociedad científica` → pestañas **Publicaciones Estudiantiles**, **Matriz Científica** y **Miembros** (gestión CRUD de nombre y cargo/rol de cada integrante).
 
 ### 6.6. Recursos (Biblioteca, Revistas, Documentos PDF, Tesis y Banco de Datos)
-- **Biblioteca:** `Recursos → Biblioteca` → pestañas **Catálogo de Libros** y **Autores**.
-- **Revistas:** `Recursos → Revistas` → pestaña **Revistas Académicas**.
+- **Biblioteca:** `Recursos → Biblioteca` → pestañas **Catálogo de Libros** y **Autores**. El portal muestra únicamente los registros guardados en la base de datos e incluye un botón inferior para buscar más libros en el catálogo KOHA de la UMSA.
+- **Revistas:** `Recursos → Revistas` → pestaña **Revistas Académicas** (permite gestionar las publicaciones de la base de datos, incluyendo portada opcional de `800 × 600 px`).
 - **Documentos Digitales (PDF):** `Recursos → Documentos` → pestaña **Documentos Digitales** (permite subir directamente archivos `.pdf` de hasta 25 MB o pegar un enlace externo).
-- **Tesis:** `Recursos → Tesis` → pestaña **Tesis de Grado**.
+- **Tesis:** `Recursos → Tesis` → pestaña **Tesis de Grado**. El portal muestra únicamente las tesis guardadas en la base de datos e incluye un botón inferior hacia Cyber-Tesis UMSA.
 - **Banco de Datos:** `Recursos → Banco de datos` → pestañas **Bancos de Datos** y **Archivos de Datos**.
 
 ![Gestión de documentos digitales y recursos](docs/capturas/08-crud-documentos.png)

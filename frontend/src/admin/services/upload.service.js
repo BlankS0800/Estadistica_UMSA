@@ -50,6 +50,30 @@ export const uploadService = {
     return response.json()
   },
 
+  async uploadFile(file) {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const session = authStateService.getSession()
+    const headers = {}
+    if (session?.access_token) {
+      headers.Authorization = `Bearer ${session.access_token}`
+    }
+
+    const response = await fetch(`${environment.API_URL}/upload`, {
+      method: 'POST',
+      headers,
+      body: formData,
+    })
+
+    if (!response.ok) {
+      const errorBody = await response.json().catch(() => null)
+      throw new Error(errorBody?.message || `Error al subir archivo (HTTP ${response.status})`)
+    }
+
+    return response.json()
+  },
+
   resolveMediaUrl(url) {
     if (!url || typeof url !== 'string') return ''
     const trimmed = url.trim()
