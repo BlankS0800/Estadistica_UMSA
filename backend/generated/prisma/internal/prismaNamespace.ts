@@ -418,6 +418,7 @@ export const ModelName = {
   Pasantia: 'Pasantia',
   PublicacionesEstudiantiles: 'PublicacionesEstudiantiles',
   MatrizCientifica: 'MatrizCientifica',
+  MiembroSociedadCientifica: 'MiembroSociedadCientifica',
   Autor: 'Autor',
   Libro: 'Libro',
   Revista: 'Revista',
@@ -442,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "seccionPagina" | "docente" | "administrativo" | "auxiliar" | "estudianteAutoridad" | "convenio" | "materiaPregrado" | "planEstudios" | "incluye" | "convalida" | "convocatoria" | "programa" | "modulo" | "organizaPosgrado" | "incluyePosgrado" | "directivoEstudiante" | "convocatoriaAuxiliatura" | "pasantia" | "publicacionesEstudiantiles" | "matrizCientifica" | "autor" | "libro" | "revista" | "documentoDigital" | "tesis" | "bancoDatos" | "datosArchivo" | "noticia" | "evento"
+    modelProps: "user" | "seccionPagina" | "docente" | "administrativo" | "auxiliar" | "estudianteAutoridad" | "convenio" | "materiaPregrado" | "planEstudios" | "incluye" | "convalida" | "convocatoria" | "programa" | "modulo" | "organizaPosgrado" | "incluyePosgrado" | "directivoEstudiante" | "convocatoriaAuxiliatura" | "pasantia" | "publicacionesEstudiantiles" | "matrizCientifica" | "miembroSociedadCientifica" | "autor" | "libro" | "revista" | "documentoDigital" | "tesis" | "bancoDatos" | "datosArchivo" | "noticia" | "evento"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2000,6 +2001,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MiembroSociedadCientifica: {
+      payload: Prisma.$MiembroSociedadCientificaPayload<ExtArgs>
+      fields: Prisma.MiembroSociedadCientificaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MiembroSociedadCientificaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MiembroSociedadCientificaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>
+        }
+        findFirst: {
+          args: Prisma.MiembroSociedadCientificaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MiembroSociedadCientificaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>
+        }
+        findMany: {
+          args: Prisma.MiembroSociedadCientificaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>[]
+        }
+        create: {
+          args: Prisma.MiembroSociedadCientificaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>
+        }
+        createMany: {
+          args: Prisma.MiembroSociedadCientificaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MiembroSociedadCientificaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>[]
+        }
+        delete: {
+          args: Prisma.MiembroSociedadCientificaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>
+        }
+        update: {
+          args: Prisma.MiembroSociedadCientificaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>
+        }
+        deleteMany: {
+          args: Prisma.MiembroSociedadCientificaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MiembroSociedadCientificaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MiembroSociedadCientificaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>[]
+        }
+        upsert: {
+          args: Prisma.MiembroSociedadCientificaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MiembroSociedadCientificaPayload>
+        }
+        aggregate: {
+          args: Prisma.MiembroSociedadCientificaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMiembroSociedadCientifica>
+        }
+        groupBy: {
+          args: Prisma.MiembroSociedadCientificaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiembroSociedadCientificaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MiembroSociedadCientificaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MiembroSociedadCientificaCountAggregateOutputType> | number
+        }
+      }
+    }
     Autor: {
       payload: Prisma.$AutorPayload<ExtArgs>
       fields: Prisma.AutorFieldRefs
@@ -2778,7 +2853,9 @@ export const ConvenioScalarFieldEnum = {
   id: 'id',
   titulo: 'titulo',
   descripcion: 'descripcion',
-  sector: 'sector'
+  sector: 'sector',
+  link: 'link',
+  imagen: 'imagen'
 } as const
 
 export type ConvenioScalarFieldEnum = (typeof ConvenioScalarFieldEnum)[keyof typeof ConvenioScalarFieldEnum]
@@ -2930,6 +3007,15 @@ export const MatrizCientificaScalarFieldEnum = {
 export type MatrizCientificaScalarFieldEnum = (typeof MatrizCientificaScalarFieldEnum)[keyof typeof MatrizCientificaScalarFieldEnum]
 
 
+export const MiembroSociedadCientificaScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  cargo: 'cargo'
+} as const
+
+export type MiembroSociedadCientificaScalarFieldEnum = (typeof MiembroSociedadCientificaScalarFieldEnum)[keyof typeof MiembroSociedadCientificaScalarFieldEnum]
+
+
 export const AutorScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
@@ -2963,7 +3049,8 @@ export const RevistaScalarFieldEnum = {
   publicacion: 'publicacion',
   autor: 'autor',
   descripcion: 'descripcion',
-  link: 'link'
+  link: 'link',
+  imagen: 'imagen'
 } as const
 
 export type RevistaScalarFieldEnum = (typeof RevistaScalarFieldEnum)[keyof typeof RevistaScalarFieldEnum]
@@ -3307,6 +3394,7 @@ export type GlobalOmitConfig = {
   pasantia?: Prisma.PasantiaOmit
   publicacionesEstudiantiles?: Prisma.PublicacionesEstudiantilesOmit
   matrizCientifica?: Prisma.MatrizCientificaOmit
+  miembroSociedadCientifica?: Prisma.MiembroSociedadCientificaOmit
   autor?: Prisma.AutorOmit
   libro?: Prisma.LibroOmit
   revista?: Prisma.RevistaOmit

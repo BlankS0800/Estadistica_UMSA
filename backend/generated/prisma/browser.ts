@@ -123,6 +123,11 @@ export type PublicacionesEstudiantiles = Prisma.PublicacionesEstudiantilesModel
  */
 export type MatrizCientifica = Prisma.MatrizCientificaModel
 /**
+ * Model MiembroSociedadCientifica
+ * 
+ */
+export type MiembroSociedadCientifica = Prisma.MiembroSociedadCientificaModel
+/**
  * Model Autor
  * 
  */

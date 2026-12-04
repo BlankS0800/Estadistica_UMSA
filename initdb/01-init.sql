@@ -136,7 +136,9 @@ CREATE TABLE public.convenio (
     id integer NOT NULL,
     titulo character varying(255) NOT NULL,
     descripcion text NOT NULL,
-    sector character varying(255) NOT NULL
+    sector character varying(255) NOT NULL,
+    link character varying(500) DEFAULT 'https://drive.google.com/'::character varying NOT NULL,
+    imagen character varying(500)
 );
 
 CREATE SEQUENCE public.convenio_id_seq
@@ -373,6 +375,22 @@ CREATE SEQUENCE public.matriz_cientifica_id_seq
 
 ALTER SEQUENCE public.matriz_cientifica_id_seq OWNED BY public.matriz_cientifica.id;
 
+CREATE TABLE public.miembro_sociedad_cientifica (
+    id integer NOT NULL,
+    nombre character varying(255) NOT NULL,
+    cargo character varying(255) NOT NULL
+);
+
+CREATE SEQUENCE public.miembro_sociedad_cientifica_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+ALTER SEQUENCE public.miembro_sociedad_cientifica_id_seq OWNED BY public.miembro_sociedad_cientifica.id;
+
 CREATE TABLE public.modulo (
     id_modulo integer NOT NULL,
     titulo_modulo character varying(255) NOT NULL,
@@ -496,7 +514,8 @@ CREATE TABLE public.revista (
     publicacion character varying(255),
     autor character varying(255),
     descripcion text,
-    link character varying(500)
+    link character varying(500),
+    imagen character varying(500)
 );
 
 CREATE SEQUENCE public.revista_id_seq
@@ -570,6 +589,8 @@ ALTER TABLE ONLY public.libro ALTER COLUMN id SET DEFAULT nextval('public.libro_
 ALTER TABLE ONLY public.materia_pregrado ALTER COLUMN "Id_materia_act" SET DEFAULT nextval('public."materia_pregrado_Id_materia_act_seq"'::regclass);
 
 ALTER TABLE ONLY public.matriz_cientifica ALTER COLUMN id SET DEFAULT nextval('public.matriz_cientifica_id_seq'::regclass);
+
+ALTER TABLE ONLY public.miembro_sociedad_cientifica ALTER COLUMN id SET DEFAULT nextval('public.miembro_sociedad_cientifica_id_seq'::regclass);
 
 ALTER TABLE ONLY public.modulo ALTER COLUMN id_modulo SET DEFAULT nextval('public.modulo_id_modulo_seq'::regclass);
 
@@ -681,20 +702,20 @@ COPY public.convalida ("Id_materia_act", "Id_materia_antigua", nombre_materia_an
 49	49	Taller de Titulación	EST-389
 \.
 
-COPY public.convenio (id, titulo, descripcion, sector) FROM stdin;
-1	Instituto Nacional de Estadística (INE)	Principal aliado estratégico para la práctica censal y encuestas nacionales de gran escala.	Sector Publico
-2	Gobierno Autónomo de La Paz	Desarrollo de proyectos de planificación regional y análisis demográfico departamental.	Sector Publico
-3	Agencia Nacional de Hidrocarburos (ANH)	Modelado y análisis de datos energéticos para la regulación soberana.	Sector Publico
-4	Ministerio de Trabajo y Empleo	Generación de estadísticas laborales y monitoreo de la seguridad social boliviana.	Sector Publico
-5	Defensa Pública (SEPDEP)	Procesamiento y análisis de datos críticos del sistema judicial nacional.	Sector Publico
-6	Policía Nacional (UNIPOL)	Investigación conjunta en áreas de estadística criminal y seguridad ciudadana.	Sector Publico
-7	Seguro Social Universitario (SSU)	Gestión avanzada de datos de salud hospitalaria y bioestadística aplicada.	Salud y Bienestar
-8	Hospital Central de Tipuani	Implementación de métodos estadísticos en salud pública para áreas rurales.	Salud y Bienestar
-9	Visión Mundial Bolivia	Análisis de impacto en proyectos de desarrollo infantil y vulnerabilidad social.	Org. Internacionales
-10	Plan Internacional INC	Gestión y auditoría de datos para programas de igualdad y derechos humanos.	Org. Internacionales
-11	CIECI Consultora Integral	Investigación privada y analítica avanzada para el sector empresarial.	Consultoria
-12	Acreditación & Certificación	Apoyo técnico en procesos de calidad y auditoría institucional.	Consultoria
-14	prueba convencio	descripcion123	Consultoria
+COPY public.convenio (id, titulo, descripcion, sector, link, imagen) FROM stdin;
+1	Instituto Nacional de Estadística (INE)	Principal aliado estratégico para la práctica censal y encuestas nacionales de gran escala.	Sector Publico	https://drive.google.com/	\N
+2	Gobierno Autónomo de La Paz	Desarrollo de proyectos de planificación regional y análisis demográfico departamental.	Sector Publico	https://drive.google.com/	\N
+3	Agencia Nacional de Hidrocarburos (ANH)	Modelado y análisis de datos energéticos para la regulación soberana.	Sector Publico	https://drive.google.com/	\N
+4	Ministerio de Trabajo y Empleo	Generación de estadísticas laborales y monitoreo de la seguridad social boliviana.	Sector Publico	https://drive.google.com/	\N
+5	Defensa Pública (SEPDEP)	Procesamiento y análisis de datos críticos del sistema judicial nacional.	Sector Publico	https://drive.google.com/	\N
+6	Policía Nacional (UNIPOL)	Investigación conjunta en áreas de estadística criminal y seguridad ciudadana.	Sector Publico	https://drive.google.com/	\N
+7	Seguro Social Universitario (SSU)	Gestión avanzada de datos de salud hospitalaria y bioestadística aplicada.	Salud y Bienestar	https://drive.google.com/	\N
+8	Hospital Central de Tipuani	Implementación de métodos estadísticos en salud pública para áreas rurales.	Salud y Bienestar	https://drive.google.com/	\N
+9	Visión Mundial Bolivia	Análisis de impacto en proyectos de desarrollo infantil y vulnerabilidad social.	Org. Internacionales	https://drive.google.com/	\N
+10	Plan Internacional INC	Gestión y auditoría de datos para programas de igualdad y derechos humanos.	Org. Internacionales	https://drive.google.com/	\N
+11	CIECI Consultora Integral	Investigación privada y analítica avanzada para el sector empresarial.	Consultoria	https://drive.google.com/	\N
+12	Acreditación & Certificación	Apoyo técnico en procesos de calidad y auditoría institucional.	Consultoria	https://drive.google.com/	\N
+14	prueba convencio	descripcion123	Consultoria	https://drive.google.com/	\N
 \.
 
 COPY public.convocatoria ("Id_convocatoria", periodo_convocatoria, desc_convocatoria, ins_preu, ins_psa, fecha_entrega_docs, matriculacion_kardex) FROM stdin;
@@ -736,9 +757,9 @@ COPY public.directivo_estudiante (id, nombre, cargo, area) FROM stdin;
 COPY public.docente (id, nombre, grado_academico, tipo, resumen_cv, correo_institucional, cargo_autoridad, imagen) FROM stdin;
 1	Juan Carlos Flores Lopez	Ph. D.	Titular	Docente titular con experiencia en estadistica y formacion universitaria.	jcflores@fcpn.edu.bo	Director(a) de Carrera	/
 9	Lucy Gabriela Cuarita Ajno	M. Sc.	Interino	Docente con experiencia en estadistica aplicada.	lcuarita@fcpn.edu.bo	Director(a) Academico(a)	/
-2	Ramiro Coa Clemente	M. Sc.	Interino	Docente con experiencia en estadistica aplicada y docencia universitaria.	rcoa@fcpn.edu.bo	Estamendo Docente	/
-3	Nicolas Chavez Quisbert	M. Sc.	Interino	Docente con experiencia en estadistica y participacion academica institucional.	nchaves@fcpn.edu.bo	Estamendo Docente	/
-27	hernan	Lic.	Titular	hoja de vida	correo@correo.com	Estamendo Docente	/
+2	Ramiro Coa Clemente	M. Sc.	Interino	Docente con experiencia en estadistica aplicada y docencia universitaria.	rcoa@fcpn.edu.bo	HCC	/
+3	Nicolas Chavez Quisbert	M. Sc.	Interino	Docente con experiencia en estadistica y participacion academica institucional.	nchaves@fcpn.edu.bo	HCC	/
+27	hernan	Lic.	Titular	hoja de vida	correo@correo.com	HCC	/
 4	Raul Leon Delgado Alvarez	Lic.	Interino	Docente de la Carrera de Estadistica.	correo	\N	/
 5	Nilda Gloria Flores Salinas	Lic.	Interino	Docente con experiencia en formacion estadistica.	nildafloress@hotmail.com	\N	/
 6	Maria de los Angeles Ramos Boutier	Lic.	Interino	Docente de la Carrera de Estadistica.	correo	\N	/
@@ -1032,11 +1053,13 @@ COPY public.publicaciones_estudiantiles (id, titulo, anio, autor, area) FROM std
 4	Clustering de patologías respiratorias en zonas de altitud	2023	Línea Bioestadística	Salud Pública
 \.
 
-COPY public.revista (id, titulo, tipo, publicacion, autor, descripcion, link) FROM stdin;
-1	International Journal of Statistics and Applications	Revista Científica	Scientific & Academic Publishing	Comité Editorial Internacional	Revista científica internacional que publica artículos originales en todas las áreas teóricas y aplicadas de la estadística.	http://www.sapub.org/journal/about.aspx?journalid=1115
-2	Revista Varianza	Revista Científica	IETA - Carrera de Estadística UMSA	Instituto de Estadística Teórica y Aplicada	Revista oficial de investigación de la Carrera de Estadística y el IETA. Publica trabajos teóricos y aplicados con impacto nacional.	https://ojs.umsa.bo/ojs/index.php/varianza
-3	Revista Colombiana de Estadística	Revista Científica	Universidad Nacional de Colombia	Departamento de Estadística UNAL	Publicación científica de referencia en América Latina orientada a la difusión de trabajos teóricos y aplicados de estadística.	https://revistas.unal.edu.co/index.php/estad
-4	Boletín DTIC - Universidad Mayor de San Andrés	Boletín Informativo	Departamento de Tecnologías de Información y Comunicación	DTIC UMSA	Publicaciones oficiales de la UMSA referidas a infraestructura tecnológica, sistemas académicos y de comunicación universitaria.	https://dtic.umsa.bo/
+COPY public.revista (id, titulo, tipo, publicacion, autor, descripcion, link, imagen) FROM stdin;
+1	International Journal of Statistics and Applications	Revista Científica	Scientific & Academic Publishing	Comité Editorial Internacional	Revista científica internacional que publica artículos originales en todas las áreas teóricas y aplicadas de la estadística.	http://www.sapub.org/journal/about.aspx?journalid=1115	/images/recursos/revistas/international_journal_of_statistics_and_applications.jpg
+2	Revista Varianza	Revista Científica	IETA - Carrera de Estadística UMSA	Instituto de Estadística Teórica y Aplicada	Revista oficial de investigación de la Carrera de Estadística y el IETA. Publica trabajos teóricos y aplicados con impacto nacional.	https://ojs.umsa.bo/ojs/index.php/varianza	/images/recursos/revistas/revista_varianza.jpg
+3	Revista Colombiana de Estadística	Revista Científica	Universidad Nacional de Colombia	Departamento de Estadística UNAL	Publicación científica de referencia en América Latina orientada a la difusión de trabajos teóricos y aplicados de estadística.	https://revistas.unal.edu.co/index.php/estad	/images/recursos/revistas/revista_colombiana_de_estadistica_l.jpg
+4	Boletín DTIC - Universidad Mayor de San Andrés	Boletín Informativo	Departamento de Tecnologías de Información y Comunicación	DTIC UMSA	Publicaciones oficiales de la UMSA referidas a infraestructura tecnológica, sistemas académicos y de comunicación universitaria.	https://dtic.umsa.bo/	/images/recursos/revistas/dtic_-_universidad_mayor_de_san_andres.jpg
+5	Journal of Probability and Statistics	Revista Científica	Hindawi	Hindawi Editorial Board	Revista de acceso abierto que publica artículos sobre teoría de probabilidad y métodos estadísticos aplicados a diversos campos científicos.	https://www.hindawi.com/journals/jps/	/images/recursos/revistas/journal_of_probability_and_statistics.jpg
+6	Revista Electrónica de Análisis Estadístico Aplicado (EJAS)	Revista Científica	Eurasian Joint Analysis of Statistics	EJAS Editorial Board	Espacio científico interdisciplinario enfocado en la aplicación de métodos estadísticos en las ciencias sociales y aplicadas.	https://www.ejas.org	/images/recursos/revistas/la_revista_electronica_de_analisis_estadistico_aplicado_ejas.jpg
 \.
 
 COPY public.seccion_pagina (clave_campo, pagina_slug, valor, tipo) FROM stdin;
@@ -2299,7 +2322,7 @@ SELECT pg_catalog.setval('public.programa_id_programa_seq', 5, true);
 
 SELECT pg_catalog.setval('public.publicaciones_estudiantiles_id_seq', 4, true);
 
-SELECT pg_catalog.setval('public.revista_id_seq', 4, true);
+SELECT pg_catalog.setval('public.revista_id_seq', 6, true);
 
 SELECT pg_catalog.setval('public.tesis_id_seq', 4, true);
 
@@ -2365,6 +2388,9 @@ ALTER TABLE ONLY public.materia_pregrado
 
 ALTER TABLE ONLY public.matriz_cientifica
     ADD CONSTRAINT matriz_cientifica_pkey PRIMARY KEY (id);
+
+ALTER TABLE ONLY public.miembro_sociedad_cientifica
+    ADD CONSTRAINT miembro_sociedad_cientifica_pkey PRIMARY KEY (id);
 
 ALTER TABLE ONLY public.modulo
     ADD CONSTRAINT modulo_pkey PRIMARY KEY (id_modulo);

@@ -8,6 +8,7 @@ export interface RevistaDto {
   autor?: string;
   descripcion?: string;
   link?: string;
+  imagen?: string | null;
 }
 
 @Injectable()
@@ -51,15 +52,20 @@ export class RevistaService {
         autor: data.autor,
         descripcion: data.descripcion,
         link: data.link,
+        imagen: data.imagen?.trim() || null,
       },
     });
   }
 
   async update(id: number, data: Partial<RevistaDto>) {
     await this.ensureExists(id);
+    const updateData: Partial<RevistaDto> = { ...data };
+    if (data.imagen !== undefined) {
+      updateData.imagen = data.imagen?.trim() || null;
+    }
     return this.prismaService.revista.update({
       where: { id },
-      data,
+      data: updateData,
     });
   }
 

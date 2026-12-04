@@ -63,7 +63,13 @@ export class PlantelService {
 
     if (tipo !== 'docentes') return data;
 
-    if (data.cargoAutoridad && !['Director(a) de Carrera', 'Director(a) Academico(a)', 'Estamendo Docente'].includes(data.cargoAutoridad)) {
+    const normalizedCargo = data.cargoAutoridad?.trim() || null;
+    if (
+      normalizedCargo &&
+      !['Director(a) de Carrera', 'Director(a) Academico(a)', 'HCC', 'HCF'].includes(
+        normalizedCargo,
+      )
+    ) {
       throw new BadRequestException('El cargo de autoridad no es válido');
     }
 
@@ -79,7 +85,7 @@ export class PlantelService {
       throw new BadRequestException('El resumen del CV no puede superar los 500 caracteres');
     }
 
-    return data;
+    return { ...data, cargoAutoridad: normalizedCargo as unknown as string };
   }
 
   private async executeWrite<T>(operation: () => Promise<T>) {

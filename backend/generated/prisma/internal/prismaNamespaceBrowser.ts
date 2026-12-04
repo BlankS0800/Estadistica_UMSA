@@ -72,6 +72,7 @@ export const ModelName = {
   Pasantia: 'Pasantia',
   PublicacionesEstudiantiles: 'PublicacionesEstudiantiles',
   MatrizCientifica: 'MatrizCientifica',
+  MiembroSociedadCientifica: 'MiembroSociedadCientifica',
   Autor: 'Autor',
   Libro: 'Libro',
   Revista: 'Revista',
@@ -172,7 +173,9 @@ export const ConvenioScalarFieldEnum = {
   id: 'id',
   titulo: 'titulo',
   descripcion: 'descripcion',
-  sector: 'sector'
+  sector: 'sector',
+  link: 'link',
+  imagen: 'imagen'
 } as const
 
 export type ConvenioScalarFieldEnum = (typeof ConvenioScalarFieldEnum)[keyof typeof ConvenioScalarFieldEnum]
@@ -324,6 +327,15 @@ export const MatrizCientificaScalarFieldEnum = {
 export type MatrizCientificaScalarFieldEnum = (typeof MatrizCientificaScalarFieldEnum)[keyof typeof MatrizCientificaScalarFieldEnum]
 
 
+export const MiembroSociedadCientificaScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  cargo: 'cargo'
+} as const
+
+export type MiembroSociedadCientificaScalarFieldEnum = (typeof MiembroSociedadCientificaScalarFieldEnum)[keyof typeof MiembroSociedadCientificaScalarFieldEnum]
+
+
 export const AutorScalarFieldEnum = {
   id: 'id',
   nombre: 'nombre',
@@ -357,7 +369,8 @@ export const RevistaScalarFieldEnum = {
   publicacion: 'publicacion',
   autor: 'autor',
   descripcion: 'descripcion',
-  link: 'link'
+  link: 'link',
+  imagen: 'imagen'
 } as const
 
 export type RevistaScalarFieldEnum = (typeof RevistaScalarFieldEnum)[keyof typeof RevistaScalarFieldEnum]

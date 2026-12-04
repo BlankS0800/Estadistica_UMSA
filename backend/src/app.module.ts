@@ -21,6 +21,7 @@ import { ConvocatoriaAuxiliaturaModule } from './convocatoria-auxiliatura/convoc
 import { PasantiaModule } from './pasantia/pasantia.module';
 import { PublicacionesEstudiantilesModule } from './publicaciones-estudiantiles/publicaciones-estudiantiles.module';
 import { MatrizCientificaModule } from './matriz-cientifica/matriz-cientifica.module';
+import { MiembroSociedadModule } from './miembro-sociedad/miembro-sociedad.module';
 import { AutorModule } from './autor/autor.module';
 import { LibroModule } from './libro/libro.module';
 import { RevistaModule } from './revista/revista.module';
@@ -55,6 +56,7 @@ import { EventoModule } from './evento/evento.module';
     PasantiaModule,
     PublicacionesEstudiantilesModule,
     MatrizCientificaModule,
+    MiembroSociedadModule,
     AutorModule,
     LibroModule,
     RevistaModule,

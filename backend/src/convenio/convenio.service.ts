@@ -14,6 +14,8 @@ export interface ConvenioDto {
   titulo: string;
   descripcion: string;
   sector: string;
+  link?: string;
+  imagen?: string | null;
 }
 
 @Injectable()
@@ -34,12 +36,16 @@ export class ConvenioService {
 
   create(data: ConvenioDto) {
     this.validateSector(data.sector);
+    const link = data.link?.trim() || 'https://drive.google.com/';
+    const imagen = data.imagen?.trim() || null;
     return this.executeWrite(() =>
       this.prismaService.convenio.create({
         data: {
           titulo: data.titulo,
           descripcion: data.descripcion,
           sector: data.sector,
+          link,
+          imagen,
         },
       }),
     );
@@ -50,10 +56,20 @@ export class ConvenioService {
     if (data.sector !== undefined) {
       this.validateSector(data.sector);
     }
+    const updateData: Record<string, unknown> = {};
+    if (data.titulo !== undefined) updateData.titulo = data.titulo;
+    if (data.descripcion !== undefined) updateData.descripcion = data.descripcion;
+    if (data.sector !== undefined) updateData.sector = data.sector;
+    if (data.link !== undefined) {
+      updateData.link = data.link?.trim() || 'https://drive.google.com/';
+    }
+    if (data.imagen !== undefined) {
+      updateData.imagen = data.imagen?.trim() || null;
+    }
     return this.executeWrite(() =>
       this.prismaService.convenio.update({
         where: { id },
-        data,
+        data: updateData,
       }),
     );
   }

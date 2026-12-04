@@ -39,6 +39,8 @@ export type ConvenioMinAggregateOutputType = {
   titulo: string | null
   descripcion: string | null
   sector: string | null
+  link: string | null
+  imagen: string | null
 }
 
 export type ConvenioMaxAggregateOutputType = {
@@ -46,6 +48,8 @@ export type ConvenioMaxAggregateOutputType = {
   titulo: string | null
   descripcion: string | null
   sector: string | null
+  link: string | null
+  imagen: string | null
 }
 
 export type ConvenioCountAggregateOutputType = {
@@ -53,6 +57,8 @@ export type ConvenioCountAggregateOutputType = {
   titulo: number
   descripcion: number
   sector: number
+  link: number
+  imagen: number
   _all: number
 }
 
@@ -70,6 +76,8 @@ export type ConvenioMinAggregateInputType = {
   titulo?: true
   descripcion?: true
   sector?: true
+  link?: true
+  imagen?: true
 }
 
 export type ConvenioMaxAggregateInputType = {
@@ -77,6 +85,8 @@ export type ConvenioMaxAggregateInputType = {
   titulo?: true
   descripcion?: true
   sector?: true
+  link?: true
+  imagen?: true
 }
 
 export type ConvenioCountAggregateInputType = {
@@ -84,6 +94,8 @@ export type ConvenioCountAggregateInputType = {
   titulo?: true
   descripcion?: true
   sector?: true
+  link?: true
+  imagen?: true
   _all?: true
 }
 
@@ -178,6 +190,8 @@ export type ConvenioGroupByOutputType = {
   titulo: string
   descripcion: string
   sector: string
+  link: string
+  imagen: string | null
   _count: ConvenioCountAggregateOutputType | null
   _avg: ConvenioAvgAggregateOutputType | null
   _sum: ConvenioSumAggregateOutputType | null
@@ -208,6 +222,8 @@ export type ConvenioWhereInput = {
   titulo?: Prisma.StringFilter<"Convenio"> | string
   descripcion?: Prisma.StringFilter<"Convenio"> | string
   sector?: Prisma.StringFilter<"Convenio"> | string
+  link?: Prisma.StringFilter<"Convenio"> | string
+  imagen?: Prisma.StringNullableFilter<"Convenio"> | string | null
 }
 
 export type ConvenioOrderByWithRelationInput = {
@@ -215,6 +231,8 @@ export type ConvenioOrderByWithRelationInput = {
   titulo?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   sector?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type ConvenioWhereUniqueInput = Prisma.AtLeast<{
@@ -225,6 +243,8 @@ export type ConvenioWhereUniqueInput = Prisma.AtLeast<{
   titulo?: Prisma.StringFilter<"Convenio"> | string
   descripcion?: Prisma.StringFilter<"Convenio"> | string
   sector?: Prisma.StringFilter<"Convenio"> | string
+  link?: Prisma.StringFilter<"Convenio"> | string
+  imagen?: Prisma.StringNullableFilter<"Convenio"> | string | null
 }, "id">
 
 export type ConvenioOrderByWithAggregationInput = {
@@ -232,6 +252,8 @@ export type ConvenioOrderByWithAggregationInput = {
   titulo?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   sector?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ConvenioCountOrderByAggregateInput
   _avg?: Prisma.ConvenioAvgOrderByAggregateInput
   _max?: Prisma.ConvenioMaxOrderByAggregateInput
@@ -247,12 +269,16 @@ export type ConvenioScalarWhereWithAggregatesInput = {
   titulo?: Prisma.StringWithAggregatesFilter<"Convenio"> | string
   descripcion?: Prisma.StringWithAggregatesFilter<"Convenio"> | string
   sector?: Prisma.StringWithAggregatesFilter<"Convenio"> | string
+  link?: Prisma.StringWithAggregatesFilter<"Convenio"> | string
+  imagen?: Prisma.StringNullableWithAggregatesFilter<"Convenio"> | string | null
 }
 
 export type ConvenioCreateInput = {
   titulo: string
   descripcion: string
   sector: string
+  link?: string
+  imagen?: string | null
 }
 
 export type ConvenioUncheckedCreateInput = {
@@ -260,12 +286,16 @@ export type ConvenioUncheckedCreateInput = {
   titulo: string
   descripcion: string
   sector: string
+  link?: string
+  imagen?: string | null
 }
 
 export type ConvenioUpdateInput = {
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.StringFieldUpdateOperationsInput | string
   sector?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConvenioUncheckedUpdateInput = {
@@ -273,6 +303,8 @@ export type ConvenioUncheckedUpdateInput = {
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.StringFieldUpdateOperationsInput | string
   sector?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConvenioCreateManyInput = {
@@ -280,12 +312,16 @@ export type ConvenioCreateManyInput = {
   titulo: string
   descripcion: string
   sector: string
+  link?: string
+  imagen?: string | null
 }
 
 export type ConvenioUpdateManyMutationInput = {
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.StringFieldUpdateOperationsInput | string
   sector?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConvenioUncheckedUpdateManyInput = {
@@ -293,6 +329,8 @@ export type ConvenioUncheckedUpdateManyInput = {
   titulo?: Prisma.StringFieldUpdateOperationsInput | string
   descripcion?: Prisma.StringFieldUpdateOperationsInput | string
   sector?: Prisma.StringFieldUpdateOperationsInput | string
+  link?: Prisma.StringFieldUpdateOperationsInput | string
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ConvenioCountOrderByAggregateInput = {
@@ -300,6 +338,8 @@ export type ConvenioCountOrderByAggregateInput = {
   titulo?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   sector?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrder
 }
 
 export type ConvenioAvgOrderByAggregateInput = {
@@ -311,6 +351,8 @@ export type ConvenioMaxOrderByAggregateInput = {
   titulo?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   sector?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrder
 }
 
 export type ConvenioMinOrderByAggregateInput = {
@@ -318,6 +360,8 @@ export type ConvenioMinOrderByAggregateInput = {
   titulo?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   sector?: Prisma.SortOrder
+  link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrder
 }
 
 export type ConvenioSumOrderByAggregateInput = {
@@ -331,6 +375,8 @@ export type ConvenioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   titulo?: boolean
   descripcion?: boolean
   sector?: boolean
+  link?: boolean
+  imagen?: boolean
 }, ExtArgs["result"]["convenio"]>
 
 export type ConvenioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -338,6 +384,8 @@ export type ConvenioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   titulo?: boolean
   descripcion?: boolean
   sector?: boolean
+  link?: boolean
+  imagen?: boolean
 }, ExtArgs["result"]["convenio"]>
 
 export type ConvenioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -345,6 +393,8 @@ export type ConvenioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   titulo?: boolean
   descripcion?: boolean
   sector?: boolean
+  link?: boolean
+  imagen?: boolean
 }, ExtArgs["result"]["convenio"]>
 
 export type ConvenioSelectScalar = {
@@ -352,9 +402,11 @@ export type ConvenioSelectScalar = {
   titulo?: boolean
   descripcion?: boolean
   sector?: boolean
+  link?: boolean
+  imagen?: boolean
 }
 
-export type ConvenioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titulo" | "descripcion" | "sector", ExtArgs["result"]["convenio"]>
+export type ConvenioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titulo" | "descripcion" | "sector" | "link" | "imagen", ExtArgs["result"]["convenio"]>
 
 export type $ConvenioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Convenio"
@@ -364,6 +416,8 @@ export type $ConvenioPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     titulo: string
     descripcion: string
     sector: string
+    link: string
+    imagen: string | null
   }, ExtArgs["result"]["convenio"]>
   composites: {}
 }
@@ -791,6 +845,8 @@ export interface ConvenioFieldRefs {
   readonly titulo: Prisma.FieldRef<"Convenio", 'String'>
   readonly descripcion: Prisma.FieldRef<"Convenio", 'String'>
   readonly sector: Prisma.FieldRef<"Convenio", 'String'>
+  readonly link: Prisma.FieldRef<"Convenio", 'String'>
+  readonly imagen: Prisma.FieldRef<"Convenio", 'String'>
 }
     
 

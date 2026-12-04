@@ -178,4 +178,185 @@ export const DEFAULT_SECCIONES_PAGINA: SeccionPaginaData[] = [
       'Modelos lineales, procesos estocásticos, estadística computacional, métodos multivariados, diseño experimental, minería de datos y taller de titulación profesional.',
     tipo: 'texto',
   },
+
+  // ── /institucional/reglamentos · Enlaces editables de Marco Normativo ────
+  {
+    claveCampo: 'reglamentos_marco_01_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_marco_02_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_marco_03_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_marco_04_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+
+  // ── /institucional/reglamentos · Enlaces editables de Reglamentos Internos
+  {
+    claveCampo: 'reglamentos_interno_academica_item_01_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_academica_item_02_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_academica_item_03_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_academica_item_04_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_graduacion_item_01_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_graduacion_item_02_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_graduacion_item_03_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_graduacion_item_04_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_investigacion_item_01_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_investigacion_item_02_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_investigacion_item_03_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'reglamentos_interno_investigacion_item_04_url',
+    paginaSlug: '/institucional/reglamentos',
+    valor: 'https://drive.google.com/',
+    tipo: 'texto',
+  },
+
+  // ── /pregrado/calendario-academico · Documento / Imagen única ────────────
+  {
+    claveCampo: 'calendario_hero_badge',
+    paginaSlug: '/pregrado/calendario-academico',
+    valor: 'Cronograma principal',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'calendario_hero_titulo',
+    paginaSlug: '/pregrado/calendario-academico',
+    valor: 'Calendario Académico',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'calendario_hero_subtitulo',
+    paginaSlug: '/pregrado/calendario-academico',
+    valor:
+      'Consulta el calendario académico oficial de la Carrera de Estadística y descárgalo.',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'calendario_documento_archivo',
+    paginaSlug: '/pregrado/calendario-academico',
+    valor: '',
+    tipo: 'archivo',
+  },
+  {
+    claveCampo: 'calendario_descarga_cta_texto',
+    paginaSlug: '/pregrado/calendario-academico',
+    valor: 'Descargar calendario',
+    tipo: 'texto',
+  },
+
+  // ── /institucional/autoridades · Honorable Consejo Facultativo (HCF) ─────
+  {
+    claveCampo: 'autoridades_hcf_titulo',
+    paginaSlug: '/institucional/autoridades',
+    valor: 'Honorable Consejo Facultativo (HCF)',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'autoridades_hcf_subtitulo',
+    paginaSlug: '/institucional/autoridades',
+    valor: 'Órgano de Cogobierno Facultativo',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'autoridades_hcf_descripcion',
+    paginaSlug: '/institucional/autoridades',
+    valor:
+      'Representantes docentes de la Carrera de Estadística ante el Honorable Consejo Facultativo de la FCPN.',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'autoridades_hcf_docente_titulo',
+    paginaSlug: '/institucional/autoridades',
+    valor: 'Estamento Docente',
+    tipo: 'texto',
+  },
+
+  // ── /estudiantes/sociedad-cientifica · Encabezado de Miembros ────────────
+  {
+    claveCampo: 'est_sociedad_miembros_etiqueta',
+    paginaSlug: '/estudiantes/sociedad-cientifica',
+    valor: 'Equipo Científico',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'est_sociedad_miembros_titulo',
+    paginaSlug: '/estudiantes/sociedad-cientifica',
+    valor: 'Miembros de la Sociedad Científica',
+    tipo: 'texto',
+  },
+  {
+    claveCampo: 'est_sociedad_miembros_descripcion',
+    paginaSlug: '/estudiantes/sociedad-cientifica',
+    valor:
+      'Estudiantes e investigadores que integran actualmente la Sociedad Científica de Estudiantes de Estadística.',
+    tipo: 'texto',
+  },
 ];

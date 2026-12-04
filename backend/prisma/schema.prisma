@@ -70,10 +70,12 @@ model EstudianteAutoridad {
 }
 
 model Convenio {
-  id          Int    @id @default(autoincrement())
-  titulo      String @db.VarChar(255)
-  descripcion String @db.Text
-  sector      String @db.VarChar(255)
+  id          Int     @id @default(autoincrement())
+  titulo      String  @db.VarChar(255)
+  descripcion String  @db.Text
+  sector      String  @db.VarChar(255)
+  link        String  @default("https://drive.google.com/") @db.VarChar(500)
+  imagen      String? @db.VarChar(500)
 
   @@map("convenio")
 }
@@ -229,6 +231,14 @@ model MatrizCientifica {
   @@map("matriz_cientifica")
 }
 
+model MiembroSociedadCientifica {
+  id     Int    @id @default(autoincrement()) @map("id")
+  nombre String @map("nombre") @db.VarChar(255)
+  cargo  String @map("cargo") @db.VarChar(255)
+
+  @@map("miembro_sociedad_cientifica")
+}
+
 model Autor {
   id        Int      @id @default(autoincrement()) @map("id")
   nombre    String?  @map("nombre") @db.VarChar(255)
@@ -263,6 +273,7 @@ model Revista {
   autor       String? @map("autor") @db.VarChar(255)
   descripcion String? @map("descripcion") @db.Text
   link        String? @map("link") @db.VarChar(500)
+  imagen      String? @map("imagen") @db.VarChar(500)
 
   @@map("revista")
 }

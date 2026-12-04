@@ -42,6 +42,7 @@ export type RevistaMinAggregateOutputType = {
   autor: string | null
   descripcion: string | null
   link: string | null
+  imagen: string | null
 }
 
 export type RevistaMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type RevistaMaxAggregateOutputType = {
   autor: string | null
   descripcion: string | null
   link: string | null
+  imagen: string | null
 }
 
 export type RevistaCountAggregateOutputType = {
@@ -62,6 +64,7 @@ export type RevistaCountAggregateOutputType = {
   autor: number
   descripcion: number
   link: number
+  imagen: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type RevistaMinAggregateInputType = {
   autor?: true
   descripcion?: true
   link?: true
+  imagen?: true
 }
 
 export type RevistaMaxAggregateInputType = {
@@ -92,6 +96,7 @@ export type RevistaMaxAggregateInputType = {
   autor?: true
   descripcion?: true
   link?: true
+  imagen?: true
 }
 
 export type RevistaCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type RevistaCountAggregateInputType = {
   autor?: true
   descripcion?: true
   link?: true
+  imagen?: true
   _all?: true
 }
 
@@ -199,6 +205,7 @@ export type RevistaGroupByOutputType = {
   autor: string | null
   descripcion: string | null
   link: string | null
+  imagen: string | null
   _count: RevistaCountAggregateOutputType | null
   _avg: RevistaAvgAggregateOutputType | null
   _sum: RevistaSumAggregateOutputType | null
@@ -232,6 +239,7 @@ export type RevistaWhereInput = {
   autor?: Prisma.StringNullableFilter<"Revista"> | string | null
   descripcion?: Prisma.StringNullableFilter<"Revista"> | string | null
   link?: Prisma.StringNullableFilter<"Revista"> | string | null
+  imagen?: Prisma.StringNullableFilter<"Revista"> | string | null
 }
 
 export type RevistaOrderByWithRelationInput = {
@@ -242,6 +250,7 @@ export type RevistaOrderByWithRelationInput = {
   autor?: Prisma.SortOrderInput | Prisma.SortOrder
   descripcion?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagen?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type RevistaWhereUniqueInput = Prisma.AtLeast<{
@@ -255,6 +264,7 @@ export type RevistaWhereUniqueInput = Prisma.AtLeast<{
   autor?: Prisma.StringNullableFilter<"Revista"> | string | null
   descripcion?: Prisma.StringNullableFilter<"Revista"> | string | null
   link?: Prisma.StringNullableFilter<"Revista"> | string | null
+  imagen?: Prisma.StringNullableFilter<"Revista"> | string | null
 }, "id">
 
 export type RevistaOrderByWithAggregationInput = {
@@ -265,6 +275,7 @@ export type RevistaOrderByWithAggregationInput = {
   autor?: Prisma.SortOrderInput | Prisma.SortOrder
   descripcion?: Prisma.SortOrderInput | Prisma.SortOrder
   link?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagen?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.RevistaCountOrderByAggregateInput
   _avg?: Prisma.RevistaAvgOrderByAggregateInput
   _max?: Prisma.RevistaMaxOrderByAggregateInput
@@ -283,6 +294,7 @@ export type RevistaScalarWhereWithAggregatesInput = {
   autor?: Prisma.StringNullableWithAggregatesFilter<"Revista"> | string | null
   descripcion?: Prisma.StringNullableWithAggregatesFilter<"Revista"> | string | null
   link?: Prisma.StringNullableWithAggregatesFilter<"Revista"> | string | null
+  imagen?: Prisma.StringNullableWithAggregatesFilter<"Revista"> | string | null
 }
 
 export type RevistaCreateInput = {
@@ -292,6 +304,7 @@ export type RevistaCreateInput = {
   autor?: string | null
   descripcion?: string | null
   link?: string | null
+  imagen?: string | null
 }
 
 export type RevistaUncheckedCreateInput = {
@@ -302,6 +315,7 @@ export type RevistaUncheckedCreateInput = {
   autor?: string | null
   descripcion?: string | null
   link?: string | null
+  imagen?: string | null
 }
 
 export type RevistaUpdateInput = {
@@ -311,6 +325,7 @@ export type RevistaUpdateInput = {
   autor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RevistaUncheckedUpdateInput = {
@@ -321,6 +336,7 @@ export type RevistaUncheckedUpdateInput = {
   autor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RevistaCreateManyInput = {
@@ -331,6 +347,7 @@ export type RevistaCreateManyInput = {
   autor?: string | null
   descripcion?: string | null
   link?: string | null
+  imagen?: string | null
 }
 
 export type RevistaUpdateManyMutationInput = {
@@ -340,6 +357,7 @@ export type RevistaUpdateManyMutationInput = {
   autor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RevistaUncheckedUpdateManyInput = {
@@ -350,6 +368,7 @@ export type RevistaUncheckedUpdateManyInput = {
   autor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   descripcion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   link?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagen?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type RevistaCountOrderByAggregateInput = {
@@ -360,6 +379,7 @@ export type RevistaCountOrderByAggregateInput = {
   autor?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrder
 }
 
 export type RevistaAvgOrderByAggregateInput = {
@@ -374,6 +394,7 @@ export type RevistaMaxOrderByAggregateInput = {
   autor?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrder
 }
 
 export type RevistaMinOrderByAggregateInput = {
@@ -384,6 +405,7 @@ export type RevistaMinOrderByAggregateInput = {
   autor?: Prisma.SortOrder
   descripcion?: Prisma.SortOrder
   link?: Prisma.SortOrder
+  imagen?: Prisma.SortOrder
 }
 
 export type RevistaSumOrderByAggregateInput = {
@@ -400,6 +422,7 @@ export type RevistaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   autor?: boolean
   descripcion?: boolean
   link?: boolean
+  imagen?: boolean
 }, ExtArgs["result"]["revista"]>
 
 export type RevistaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -410,6 +433,7 @@ export type RevistaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   autor?: boolean
   descripcion?: boolean
   link?: boolean
+  imagen?: boolean
 }, ExtArgs["result"]["revista"]>
 
 export type RevistaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -420,6 +444,7 @@ export type RevistaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   autor?: boolean
   descripcion?: boolean
   link?: boolean
+  imagen?: boolean
 }, ExtArgs["result"]["revista"]>
 
 export type RevistaSelectScalar = {
@@ -430,9 +455,10 @@ export type RevistaSelectScalar = {
   autor?: boolean
   descripcion?: boolean
   link?: boolean
+  imagen?: boolean
 }
 
-export type RevistaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titulo" | "tipo" | "publicacion" | "autor" | "descripcion" | "link", ExtArgs["result"]["revista"]>
+export type RevistaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titulo" | "tipo" | "publicacion" | "autor" | "descripcion" | "link" | "imagen", ExtArgs["result"]["revista"]>
 
 export type $RevistaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Revista"
@@ -445,6 +471,7 @@ export type $RevistaPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     autor: string | null
     descripcion: string | null
     link: string | null
+    imagen: string | null
   }, ExtArgs["result"]["revista"]>
   composites: {}
 }
@@ -875,6 +902,7 @@ export interface RevistaFieldRefs {
   readonly autor: Prisma.FieldRef<"Revista", 'String'>
   readonly descripcion: Prisma.FieldRef<"Revista", 'String'>
   readonly link: Prisma.FieldRef<"Revista", 'String'>
+  readonly imagen: Prisma.FieldRef<"Revista", 'String'>
 }
     
 
