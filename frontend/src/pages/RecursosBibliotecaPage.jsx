@@ -1,7 +1,14 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
+import { ExternalLink, Library } from 'lucide-react';
 
-import { AUTORES, LIBROS, ALPHABET, loadBibliotecaPageData } from '../services/recursosBibliotecaData';
+import {
+  AUTORES,
+  LIBROS,
+  ALPHABET,
+  UMSA_LIBRARY_MORE_URL,
+  loadBibliotecaPageData,
+} from '../services/recursosBibliotecaData';
 
 import LibraryHeroSection from '../components/organisms/resources/LibraryHeroSection';
 import LibraryToggleSearch from '../components/molecules/resources/LibraryToggleSearch';
@@ -75,13 +82,22 @@ export default function RecursosBibliotecaPage() {
   const filteredBooks = useMemo(() => {
     let result = books;
     if (debouncedSearchQuery) {
-      result = result.filter(l =>
-        l.titulo.toLowerCase().includes(debouncedSearchQuery.toLowerCase()) ||
-        l.categoria.toLowerCase().includes(debouncedSearchQuery.toLowerCase())
+      const q = debouncedSearchQuery.toLowerCase();
+      result = result.filter(
+        (l) =>
+          (l.titulo || '').toLowerCase().includes(q) ||
+          (l.categoria || '').toLowerCase().includes(q) ||
+          (l.temas || '').toLowerCase().includes(q) ||
+          (l.autor || '').toLowerCase().includes(q),
       );
     }
     if (selectedCategory) {
-      result = result.filter(l => l.categoria === selectedCategory);
+      const cat = selectedCategory.toLowerCase();
+      result = result.filter(
+        (l) =>
+          (l.categoria || '').toLowerCase().includes(cat) ||
+          (l.temas || '').toLowerCase().includes(cat),
+      );
     }
     return result;
   }, [books, debouncedSearchQuery, selectedCategory]);
@@ -151,6 +167,30 @@ export default function RecursosBibliotecaPage() {
             />
           )}
         </AnimatePresence>
+
+        {/* Botón para buscar más libros en el Catálogo KOHA de la Biblioteca UMSA */}
+        <section className="mt-16 rounded-[2.5rem] border border-slate-200 bg-white p-8 text-center shadow-lg md:p-12">
+          <div className="mx-auto flex max-w-2xl flex-col items-center">
+            <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#001d3d] text-white shadow-md">
+              <Library size={28} aria-hidden="true" />
+            </div>
+            <h3 className="text-2xl font-black uppercase tracking-tighter text-[#001d3d] md:text-3xl">
+              ¿Buscas más libros?
+            </h3>
+            <p className="mt-3 text-sm font-medium italic leading-relaxed text-slate-500 md:text-base">
+              Explora el catálogo completo de la Biblioteca de la Carrera de Estadística en el sistema oficial de Bibliotecas UMSA.
+            </p>
+            <a
+              href={UMSA_LIBRARY_MORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-[#ea580c] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl transition-colors hover:bg-[#001d3d] sm:text-sm"
+            >
+              <span>Buscar más libros en Biblioteca UMSA</span>
+              <ExternalLink size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
       </main>
 
       {/* ================================================================= */}

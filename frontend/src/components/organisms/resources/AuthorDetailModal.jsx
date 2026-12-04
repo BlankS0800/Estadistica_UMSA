@@ -75,14 +75,17 @@ export default function AuthorDetailModal({ selectedAuthorDetail, setSelectedAut
                   </div>
                  <div className="flex-1 min-w-0 flex flex-col justify-center">
                     <h4 className="text-xl md:text-2xl font-black text-[#001d3d] uppercase leading-tight mb-3 group-hover:text-[#ea580c] transition-colors">{libro.titulo}</h4>
-                    <p className="text-sm text-slate-600 font-medium mb-5">Editor: {libro.editor} <span className="font-bold text-[#ea580c]">({libro.fecha})</span></p>
+                    <p className="text-sm text-slate-600 font-medium mb-5">
+                      Editor: {libro.editor}
+                      {libro.fecha && <span className="font-bold text-[#ea580c]"> ({libro.fecha})</span>}
+                    </p>
                     <div className="flex flex-wrap items-center gap-3">
 
                       <span className="bg-[#001d3d]/5 border border-[#001d3d]/10 text-[#001d3d] px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest shadow-sm">Dewey: {libro.codigo}</span>
                     </div>
                  </div>
                  <div className="md:self-center mt-5 md:mt-0 shrink-0">
-                   <a href={buildLibraryUrl(libro.titulo)} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto bg-slate-50 hover:bg-[#ea580c] border border-slate-200 hover:border-transparent text-[#001d3d] hover:text-white px-8 py-5 rounded-2xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all shadow-md hover:shadow-xl">
+                   <a href={libro.link || buildLibraryUrl(libro.titulo)} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto bg-slate-50 hover:bg-[#ea580c] border border-slate-200 hover:border-transparent text-[#001d3d] hover:text-white px-8 py-5 rounded-2xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all shadow-md hover:shadow-xl">
                      <Library size={20}/> Buscar (Catálogo)
                    </a>
                  </div>

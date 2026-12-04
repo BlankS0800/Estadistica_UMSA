@@ -1,5 +1,6 @@
 import { httpClient } from '../api/httpClient';
 import { seccionPaginaApi } from './seccionPaginaService';
+import { resolveMediaUrl } from './carouselUtils';
 
 export const documentosData = {
   hero: {
@@ -78,8 +79,8 @@ function buildSectionMap(sections) {
 export async function loadDocumentosPageData() {
   try {
     const [sections, dbDocumentos] = await Promise.all([
-      seccionPaginaApi.list({ paginaSlug: '/recursos/documentos' }).catch(() => []),
-      httpClient.get('/documento-digital').catch(() => []),
+      seccionPaginaApi.list('/recursos/documentos').catch(() => []),
+      httpClient('/documento-digital').catch(() => []),
     ]);
 
     const secMap = buildSectionMap(sections);
@@ -110,15 +111,19 @@ export async function loadDocumentosPageData() {
 
     let mappedDocumentos = documentosData.documentos;
     if (Array.isArray(dbDocumentos) && dbDocumentos.length > 0) {
-      const dbAdapted = dbDocumentos.map((d) => ({
-        id: d.id ? `doc-db-${d.id}` : `doc-${Math.random()}`,
-        titulo: d.titulo,
-        categoria: d.tipo || 'Formularios y Trámites',
-        formato: d.link_descarga?.includes('drive.google.com/drive/folders') ? 'gdrive' : 'pdf',
-        peso: d.peso || '1.0 MB',
-        ultimaActualizacion: d.fecha_actualizacion ? String(d.fecha_actualizacion).split('T')[0] : '2026-02-15',
-        urlArchivo: d.link_descarga || '#',
-      }));
+      const dbAdapted = dbDocumentos.map((d) => {
+        const rawUrl = d.linkDescarga || d.link_descarga || '';
+        const fecha = d.fechaActualizacion || d.fecha_actualizacion;
+        return {
+          id: d.id ? `doc-db-${d.id}` : `doc-${Math.random()}`,
+          titulo: d.titulo,
+          categoria: d.tipo || 'Formularios y Trámites',
+          formato: rawUrl.includes('drive.google.com/drive/folders') ? 'gdrive' : 'pdf',
+          peso: d.peso || '1.0 MB',
+          ultimaActualizacion: fecha ? String(fecha).split('T')[0] : '2026-02-15',
+          urlArchivo: resolveMediaUrl(rawUrl) || '#',
+        };
+      });
       mappedDocumentos = [...dbAdapted, ...documentosData.documentos];
     }
 

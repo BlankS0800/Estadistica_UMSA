@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, FileBadge, Search, ShieldAlert } from 'lucide-react';
 import PublicationBadge from '../../molecules/resources/PublicationBadge';
 
-export default function RevistasPublicationsGrid({ publications, activeFilter }) {
+export default function RevistasPublicationsGrid({ publications }) {
   return (
     <>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -85,7 +85,7 @@ export default function RevistasPublicationsGrid({ publications, activeFilter })
             <Search size={40} className="text-slate-400" />
           </div>
           <h3 className="text-2xl font-black text-[#001d3d] uppercase tracking-tighter mb-2">No se encontraron publicaciones</h3>
-          <p className="text-base text-slate-500 font-medium italic">Intenta seleccionando otra categoría en los filtros.</p>
+          <p className="text-base text-slate-500 font-medium italic">Aún no hay revistas registradas en el catálogo.</p>
         </div>
       )}
     </>

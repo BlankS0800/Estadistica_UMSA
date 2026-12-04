@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
-import { tesisData, loadTesisPageData } from '../services/recursosTesisData';
+import { ExternalLink, GraduationCap, SlidersHorizontal } from 'lucide-react';
+import {
+  tesisData,
+  loadTesisPageData,
+  UMSA_CYBER_TESIS_URL,
+} from '../services/recursosTesisData';
 import TesisHeroSection from '../components/organisms/resources/TesisHeroSection';
 import TesisTabs from '../components/organisms/resources/TesisTabs';
 import TesisFiltersSidebar from '../components/organisms/resources/TesisFiltersSidebar';
@@ -210,6 +214,30 @@ export default function RecursosTesisPage() {
           ) : (
             <TesisThesisList theses={filteredTheses} onSelectTesis={setSelectedTesis} />
           )}
+
+          {/* Botón para buscar más tesis en Cyber-Tesis UMSA */}
+          <div className="mt-12 rounded-[2.5rem] border border-slate-200 bg-white p-8 text-center shadow-lg md:p-10">
+            <div className="mx-auto flex max-w-2xl flex-col items-center">
+              <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-[#001d3d] text-white shadow-md">
+                <GraduationCap size={28} aria-hidden="true" />
+              </div>
+              <h3 className="text-2xl font-black uppercase tracking-tighter text-[#001d3d] md:text-3xl">
+                ¿Buscas más tesis?
+              </h3>
+              <p className="mt-3 text-sm font-medium italic leading-relaxed text-slate-500 md:text-base">
+                Consulta el repositorio completo de Cyber-Tesis y trabajos de grado en el portal oficial de la Carrera de Estadística UMSA.
+              </p>
+              <a
+                href={UMSA_CYBER_TESIS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-[#ea580c] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl transition-colors hover:bg-[#001d3d] sm:text-sm"
+              >
+                <span>Ver más tesis en Cyber-Tesis UMSA</span>
+                <ExternalLink size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </section>
       </main>
 

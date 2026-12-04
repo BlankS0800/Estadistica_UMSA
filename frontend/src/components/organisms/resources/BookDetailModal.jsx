@@ -36,7 +36,7 @@ export default function BookDetailModal({ selectedBookDetail, setSelectedBookDet
             </div>
            
            <a 
-             href={buildLibraryUrl(selectedBookDetail.libro.titulo)} target="_blank" rel="noopener noreferrer"
+             href={selectedBookDetail.libro.link || buildLibraryUrl(selectedBookDetail.libro.titulo)} target="_blank" rel="noopener noreferrer"
              className="w-full max-w-[280px] bg-[#ea580c] text-white py-5 rounded-2xl font-black text-sm uppercase tracking-widest flex items-center justify-center gap-3 hover:bg-[#c24100] transition-colors shadow-lg relative z-10"
            >
              <Library size={20}/> Ver en Biblioteca Central
@@ -65,7 +65,12 @@ export default function BookDetailModal({ selectedBookDetail, setSelectedBookDet
            <div className="space-y-6 relative z-10">
               <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1.5 sm:gap-4 text-base border-b border-slate-100 pb-5">
                  <span className="font-black text-slate-400 uppercase tracking-[0.2em] text-xs mt-1">Editor</span>
-                 <span className="font-bold text-slate-700">{selectedBookDetail.libro.editor} <span className="text-[#ea580c]">({selectedBookDetail.libro.fecha})</span></span>
+                 <span className="font-bold text-slate-700">
+                   {selectedBookDetail.libro.editor}
+                   {selectedBookDetail.libro.fecha && (
+                     <span className="text-[#ea580c]"> ({selectedBookDetail.libro.fecha})</span>
+                   )}
+                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1.5 sm:gap-4 text-base border-b border-slate-100 pb-5 items-start sm:items-center">

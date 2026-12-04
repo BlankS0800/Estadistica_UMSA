@@ -1,5 +1,6 @@
 import { httpClient } from '../api/httpClient';
 import { seccionPaginaApi } from './seccionPaginaService';
+import { resolveMediaUrl } from './carouselUtils';
 
 export const bancoDatosData = {
   hero: {
@@ -382,9 +383,9 @@ function buildSectionMap(sections) {
 export async function loadBancoDatosPageData() {
   try {
     const [sections, dbBancos, dbArchivos] = await Promise.all([
-      seccionPaginaApi.list({ paginaSlug: '/recursos/banco-datos' }).catch(() => []),
-      httpClient.get('/banco-datos').catch(() => []),
-      httpClient.get('/datos-archivo').catch(() => []),
+      seccionPaginaApi.list('/recursos/banco-datos').catch(() => []),
+      httpClient('/banco-datos').catch(() => []),
+      httpClient('/datos-archivo').catch(() => []),
     ]);
 
     const secMap = buildSectionMap(sections);
@@ -416,10 +417,10 @@ export async function loadBancoDatosPageData() {
       const archivosList = Array.isArray(dbArchivos) ? dbArchivos : [];
 
       const dbAdapted = dbBancos.map((b) => {
-        // Find associated archivos (either from nested relation or matched by id_banco_datos)
-        const myArchivos = b.datos_archivo && b.datos_archivo.length > 0
-          ? b.datos_archivo
-          : archivosList.filter((a) => a.id_banco_datos === b.id);
+        const myArchivos =
+          (Array.isArray(b.archivos) && b.archivos.length > 0 && b.archivos) ||
+          (Array.isArray(b.datos_archivo) && b.datos_archivo.length > 0 && b.datos_archivo) ||
+          archivosList.filter((a) => (a.idBancoDatos ?? a.id_banco_datos) === b.id);
 
         const formatos = Array.from(new Set(myArchivos.map((a) => a.formato || 'CSV')));
         if (formatos.length === 0) formatos.push('CSV');
@@ -440,7 +441,7 @@ export async function loadBancoDatosPageData() {
             nombre: a.titulo,
             formato: a.formato || 'CSV',
             tamano: a.peso || 'N/A',
-            url: a.link_descarga || '#',
+            url: resolveMediaUrl(a.linkDescarga || a.link_descarga || '') || '#',
           })),
         };
       });

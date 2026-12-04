@@ -3,6 +3,20 @@ import { ChevronRight, GraduationCap, User, Users } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function TesisThesisList({ theses, onSelectTesis }) {
+  if (!theses || theses.length === 0) {
+    return (
+      <div className="rounded-[3rem] border-2 border-dashed border-slate-200 bg-white py-20 px-8 text-center shadow-sm">
+        <GraduationCap size={48} className="mx-auto mb-4 text-slate-300" aria-hidden="true" />
+        <h3 className="text-2xl font-black uppercase tracking-tighter text-[#001d3d]">
+          No se encontraron trabajos de grado
+        </h3>
+        <p className="mx-auto mt-2 max-w-md text-sm font-medium italic text-slate-500">
+          No hay coincidencias en los registros actuales del portal. Puedes explorar el repositorio completo en Cyber-Tesis UMSA más abajo.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-8 w-full">
       {theses.map((tesis) => (
