@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import InstitutionalBackdrop from '../components/atoms/layout/InstitutionalBackdrop'
 import AuthoritiesDirectionSection from '../components/organisms/institutional/AuthoritiesDirectionSection'
 import AuthoritiesHccSection from '../components/organisms/institutional/AuthoritiesHccSection'
+import AuthoritiesHcfSection from '../components/organisms/institutional/AuthoritiesHcfSection'
 import AuthoritiesHeroSection from '../components/organisms/institutional/AuthoritiesHeroSection'
 import AuthoritiesStructureSection from '../components/organisms/institutional/AuthoritiesStructureSection'
 import {
@@ -61,6 +62,12 @@ function AuthoritiesPage() {
             meta={authorityData.hccMeta}
             teachers={authorityData.hccTeachers}
             students={authorityData.hccStudents}
+          />
+        </div>
+        <div className="render-optimized">
+          <AuthoritiesHcfSection
+            meta={authorityData.hcfMeta}
+            teachers={authorityData.hcfTeachers}
           />
         </div>
         <div className="render-optimized">

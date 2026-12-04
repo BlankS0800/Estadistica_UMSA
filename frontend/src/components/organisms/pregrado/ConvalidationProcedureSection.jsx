@@ -13,15 +13,15 @@ function ConvalidationProcedureSection({ section, visuals }) {
 
       <div className="relative z-10 flex flex-col gap-16 md:flex-row">
         <div className="md:w-1/3">
-          <div className="mb-4 flex items-center gap-3">
-            {ProcessIcon && <ProcessIcon size={16} className="text-[#ea580c]" />}
-            <span className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.4em] text-[#ea580c]">{section.tag}</span>
+          <div className="mb-3 flex items-center gap-2.5">
+            {ProcessIcon && <ProcessIcon size={15} className="shrink-0 text-[#ea580c]" aria-hidden="true" />}
+            <span className="text-xs font-black uppercase tracking-[0.3em] text-[#ea580c]">{section.tag}</span>
           </div>
-          <h3 className="mb-6 text-4xl font-black uppercase tracking-tighter text-[#001d3d]">
+          <h3 className="mb-5 text-2xl font-black uppercase leading-tight tracking-tighter text-[#001d3d] sm:text-3xl">
             {section.title[0]} <br />
-            <span className="font-serif text-slate-400 italic lowercase">{section.title[1]}</span>
+            <span className="font-serif text-xl italic lowercase text-slate-400 sm:text-2xl">{section.title[1]}</span>
           </h3>
-          <p className="mb-8 border-l-4 border-[#ea580c] pl-4 text-base font-medium italic leading-relaxed text-slate-500">{section.description}</p>
+          <p className="mb-8 border-l-4 border-[#ea580c] pl-4 text-sm font-medium italic leading-relaxed text-slate-500 md:text-base">{section.description}</p>
         </div>
 
         <div className="md:w-2/3">

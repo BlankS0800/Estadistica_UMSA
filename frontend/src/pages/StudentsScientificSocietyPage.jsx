@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import InstitutionalBackdrop from '../components/atoms/layout/InstitutionalBackdrop'
 import StudentsScientificBenefitsSection from '../components/organisms/students/StudentsScientificBenefitsSection'
 import StudentsScientificHeroSection from '../components/organisms/students/StudentsScientificHeroSection'
+import StudentsScientificMembersSection from '../components/organisms/students/StudentsScientificMembersSection'
 import StudentsScientificResearchSection from '../components/organisms/students/StudentsScientificResearchSection'
 import {
   admissionSteps as defaultAdmissionSteps,
   benefits as defaultBenefits,
+  membersMetaDefault,
   researchLines as defaultResearchLines,
   studentsScientificHero as defaultStudentsScientificHero,
   studyNodes as defaultStudyNodes,
@@ -19,6 +21,8 @@ function StudentsScientificSocietyPage() {
     studyNodes: defaultStudyNodes,
     benefits: defaultBenefits,
     admissionSteps: defaultAdmissionSteps,
+    membersMeta: membersMetaDefault,
+    members: [],
   })
 
   useEffect(() => {
@@ -41,6 +45,7 @@ function StudentsScientificSocietyPage() {
         <StudentsScientificHeroSection hero={data.hero} />
         <StudentsScientificResearchSection researchLines={data.researchLines} studyNodes={data.studyNodes} />
         <StudentsScientificBenefitsSection benefits={data.benefits} admissionSteps={data.admissionSteps} />
+        <StudentsScientificMembersSection meta={data.membersMeta} members={data.members} />
       </div>
     </div>
   )

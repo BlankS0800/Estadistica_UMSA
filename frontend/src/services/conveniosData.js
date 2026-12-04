@@ -1,6 +1,7 @@
 import { Briefcase, Globe, HeartPulse, Handshake, Landmark, PieChart, Target, Building2 } from 'lucide-react'
 import { httpClient } from '../api/httpClient'
 import { seccionPaginaApi } from './seccionPaginaService'
+import { resolveMediaUrl } from './carouselUtils'
 
 export const conveniosHero = {
   eyebrow: 'Alianzas Estratégicas',
@@ -199,23 +200,35 @@ export async function getConveniosData() {
     conveniosResult.status === 'fulfilled' ? getRecords(conveniosResult.value) : []
 
   const dynamicSectors = sectorsFallback.map((sec) => {
-    if (rawConvenios.length > 0) {
+    if (conveniosResult.status === 'fulfilled') {
       const itemsForSector = rawConvenios
         .filter((c) => c.sector === sec.sectorDb)
         .map((c) => ({
+          id: c.id,
           name: c.titulo,
           desc: c.descripcion,
+          link: c.link?.trim() || 'https://drive.google.com/',
+          imagen: c.imagen ? resolveMediaUrl(c.imagen) : '',
         }))
       return {
         ...sec,
-        items: itemsForSector.length > 0 ? itemsForSector : sec.items,
+        items: itemsForSector,
       }
     }
-    return sec
+    return {
+      ...sec,
+      items: sec.items.map((item) => ({
+        ...item,
+        link: item.link || 'https://drive.google.com/',
+        imagen: item.imagen || '',
+      })),
+    }
   })
 
   const totalConveniosCount =
-    rawConvenios.length > 0 ? rawConvenios.length : conveniosDataFallback.totalConveniosCount
+    conveniosResult.status === 'fulfilled'
+      ? rawConvenios.length
+      : conveniosDataFallback.totalConveniosCount
 
   return {
     conveniosHero: dynamicHero,

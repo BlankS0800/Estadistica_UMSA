@@ -214,13 +214,21 @@ export const societyUi = {
   downloadIcon: Layers,
 }
 
+export const membersMetaDefault = {
+  eyebrow: 'Equipo Científico',
+  title: 'Miembros de la Sociedad Científica',
+  description:
+    'Estudiantes e investigadores que integran actualmente la Sociedad Científica de Estudiantes de Estadística.',
+}
+
 export async function loadStudentsScientificSocietyData() {
   try {
-    const [sectionsA, sectionsB, pubRes, matRes] = await Promise.all([
+    const [sectionsA, sectionsB, pubRes, matRes, membersRes] = await Promise.all([
       seccionPaginaApi.list('/estudiantes/sociedad-cientifica').catch(() => []),
       seccionPaginaApi.list('/estudiantes/sociedades-cientificas').catch(() => []),
       httpClient('/publicaciones-estudiantiles').catch(() => []),
       httpClient('/matriz-cientifica').catch(() => []),
+      httpClient('/miembro-sociedad').catch(() => []),
     ])
 
     const allSections = [...(Array.isArray(sectionsA) ? sectionsA : []), ...(Array.isArray(sectionsB) ? sectionsB : [])]
@@ -228,6 +236,11 @@ export async function loadStudentsScientificSocietyData() {
 
     const rawPubs = Array.isArray(pubRes) ? pubRes : Array.isArray(pubRes?.data) ? pubRes.data : []
     const rawMats = Array.isArray(matRes) ? matRes : Array.isArray(matRes?.data) ? matRes.data : []
+    const rawMembers = Array.isArray(membersRes)
+      ? membersRes
+      : Array.isArray(membersRes?.data)
+      ? membersRes.data
+      : []
 
     // 1. Hero
     const dynamicHero = {
@@ -313,6 +326,18 @@ export async function loadStudentsScientificSocietyData() {
       }
     })
 
+    const dynamicMembersMeta = {
+      eyebrow: secMap.get('est_sociedad_miembros_etiqueta') || membersMetaDefault.eyebrow,
+      title: secMap.get('est_sociedad_miembros_titulo') || membersMetaDefault.title,
+      description: secMap.get('est_sociedad_miembros_descripcion') || membersMetaDefault.description,
+    }
+
+    const dynamicMembers = rawMembers.map((m) => ({
+      id: m.id,
+      nombre: m.nombre || '',
+      cargo: m.cargo || '',
+    }))
+
     return {
       hero: dynamicHero,
       researchLines: dynamicLines,
@@ -324,6 +349,8 @@ export async function loadStudentsScientificSocietyData() {
       societyTestimonials: dynamicTestimonials,
       societyMapNodes,
       societyUi,
+      membersMeta: dynamicMembersMeta,
+      members: dynamicMembers,
     }
   } catch (err) {
     console.error('Error cargando datos dinámicos de Sociedad Científica:', err)
@@ -338,6 +365,8 @@ export async function loadStudentsScientificSocietyData() {
       societyTestimonials,
       societyMapNodes,
       societyUi,
+      membersMeta: membersMetaDefault,
+      members: [],
     }
   }
 }

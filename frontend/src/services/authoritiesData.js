@@ -44,6 +44,15 @@ export const hccMeta = {
   studentIcon: Users,
 }
 
+export const hcfMeta = {
+  title: 'Honorable Consejo Facultativo (HCF)',
+  subtitle: 'Órgano de Cogobierno Facultativo',
+  description:
+    'Representantes docentes de la Carrera de Estadística ante el Honorable Consejo Facultativo de la FCPN.',
+  teacherTitle: 'Estamento Docente',
+  teacherIcon: Gavel,
+}
+
 export const orgStructure = {
   title: 'Arquitectura de Gestión',
   subtitle: 'Organigrama Funcional',
@@ -63,9 +72,11 @@ export const orgStructure = {
 export const authoritiesDataFallback = {
   authoritiesHero,
   hccMeta,
+  hcfMeta,
   orgStructure,
   directionData: [],
   hccTeachers: [],
+  hcfTeachers: [],
   hccStudents: hccStudentsFallback,
 }
 
@@ -94,13 +105,14 @@ const getValue = (record, camelCaseKey, snakeCaseKey, fallback = '') =>
 const normalizeRole = (role) => role.trim().toLowerCase().replace(/\s+/g, ' ')
 
 const mapAuthority = (record, role, index, defaultImage = authoritiesHero.imageUrl) => ({
+  id: record.id,
   name: `${getValue(record, 'gradoAcademico', 'grado_academico')} ${getValue(record, 'nombre', 'nombre')}`.trim(),
   role,
   email: getValue(record, 'correoInstitucional', 'correo_institucional'),
   stats: { s: 'autoridad', v: String(index + 1).padStart(2, '0') },
   img: (() => {
     const image = getValue(record, 'imagen', 'imagen', '')
-    return image && image !== '/' ? image : defaultImage
+    return image && image !== '/' ? resolveMediaUrl(image) : resolveMediaUrl(defaultImage)
   })(),
   color: role === 'Director(a) de Carrera' ? '#c2410c' : '#00447e',
 })
@@ -113,7 +125,7 @@ const mapStudentAuthority = (record, defaultImage = authoritiesHero.imageUrl) =>
     name: getValue(record, 'nombre', 'nombre'),
     role: getValue(record, 'cargo', 'cargo', 'Delegada Estudiantil'),
     email: '',
-    img: image && image !== '/' ? image : defaultImage,
+    img: image && image !== '/' ? resolveMediaUrl(image) : resolveMediaUrl(defaultImage),
   }
 }
 
@@ -155,6 +167,14 @@ export async function getAuthoritiesData() {
     description: val('autoridades_hcc_descripcion', hccMeta.description),
     teacherTitle: val('autoridades_hcc_docente_titulo', hccMeta.teacherTitle),
     studentTitle: val('autoridades_hcc_estudiante_titulo', hccMeta.studentTitle),
+  }
+
+  const dynamicHcfMeta = {
+    ...hcfMeta,
+    title: val('autoridades_hcf_titulo', hcfMeta.title),
+    subtitle: val('autoridades_hcf_subtitulo', hcfMeta.subtitle),
+    description: val('autoridades_hcf_descripcion', hcfMeta.description),
+    teacherTitle: val('autoridades_hcf_docente_titulo', hcfMeta.teacherTitle),
   }
 
   const dynamicOrgStructure = {
@@ -201,6 +221,8 @@ export async function getAuthoritiesData() {
     return [
       'director(a) de carrera',
       'director(a) academico(a)',
+      'hcc',
+      'hcf',
       'estamento docente',
       'estamendo docente',
     ].includes(role)
@@ -219,18 +241,27 @@ export async function getAuthoritiesData() {
 
   const hccTeachers = authorityRecords
     .filter((record) =>
-      ['estamento docente', 'estamendo docente'].includes(
+      ['hcc', 'estamento docente', 'estamendo docente'].includes(
         normalizeRole(getValue(record, 'cargoAutoridad', 'cargo_autoridad')),
       ),
+    )
+    .map((record, index) => mapAuthority(record, 'Estamento Docente', index, dynamicHero.imageUrl))
+
+  const hcfTeachers = authorityRecords
+    .filter(
+      (record) =>
+        normalizeRole(getValue(record, 'cargoAutoridad', 'cargo_autoridad')) === 'hcf',
     )
     .map((record, index) => mapAuthority(record, 'Estamento Docente', index, dynamicHero.imageUrl))
 
   return {
     authoritiesHero: dynamicHero,
     hccMeta: dynamicHccMeta,
+    hcfMeta: dynamicHcfMeta,
     orgStructure: dynamicOrgStructure,
     directionData,
     hccTeachers,
+    hcfTeachers,
     hccStudents:
       studentRecords.length > 0
         ? studentRecords.map((s) => mapStudentAuthority(s, dynamicHero.imageUrl))

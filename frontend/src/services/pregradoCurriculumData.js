@@ -27,6 +27,7 @@ import {
 
 import { httpClient } from '../api/httpClient'
 import { seccionPaginaApi } from './seccionPaginaService'
+import { resolveMediaUrl } from './carouselUtils'
 
 function buildSectionMap(sections) {
   const map = {}
@@ -345,23 +346,12 @@ export const electivesMeta = {
 
 export const curriculumCalendarMeta = {
   tag: 'Cronograma principal',
-  title: 'Calendario Académico II/2026',
-  sub: 'Fechas oficiales para mesa de examen, desarrollo del curso regular y cierre académico de gestión.',
-  resolution: 'Resolución FCPN.CE.DA.COM N° 06/2026',
-  term: 'II/2026',
-  termLabel: 'Semestre regular',
-  noticeTitle: 'Comunicado Institucional',
-  noticeText:
-    'La Dirección Académica de la Carrera de Estadística pone en conocimiento de docentes y estudiantes el cronograma de actividades correspondiente a la gestión II/2026, en cumplimiento del calendario académico facultativo y disposiciones internas vigentes.',
-  noticeIcon: CalendarClock,
-  seal: { symbol: 'T', label: 'Timeline', value: 'Acad' },
-  examSession: { title: 'Primera Mesa de Examen 2026', icon: Timer },
-  downloadCard: {
-    title: 'Documento Oficial',
-    caption: 'Descarga el PDF sellado por Dirección Académica.',
-    ctaLabel: 'PDF 06/2026',
-    icon: FileText,
-  },
+  title: 'Calendario Académico',
+  sub: 'Consulta el calendario académico oficial de la Carrera de Estadística y descárgalo.',
+  fileUrl: '',
+  fileAlt: 'Calendario Académico oficial de la Carrera de Estadística',
+  emptyText: 'El calendario académico aún no ha sido publicado.',
+  downloadLabel: 'Descargar calendario',
 }
 
 export const examSessionData = [
@@ -422,68 +412,28 @@ export async function loadCalendarPageData() {
     const sections = await seccionPaginaApi.list('/pregrado/calendario-academico').catch(() => [])
     const secMap = buildSectionMap(sections)
 
+    const rawCta = secMap.get('calendario_descarga_cta_texto')?.trim() || ''
+    const cleanCta =
+      !rawCta || /06\/2026/i.test(rawCta)
+        ? curriculumCalendarMeta.downloadLabel
+        : rawCta
+
     const calendarMeta = {
       ...curriculumCalendarMeta,
       tag: secMap.get('calendario_hero_badge') || curriculumCalendarMeta.tag,
       title: secMap.get('calendario_hero_titulo') || curriculumCalendarMeta.title,
       sub: secMap.get('calendario_hero_subtitulo') || curriculumCalendarMeta.sub,
-      noticeText: secMap.get('calendario_comunicado_texto') || secMap.get('calendario_hero_descripcion') || curriculumCalendarMeta.noticeText,
-      noticeTitle: secMap.get('calendario_comunicado_titulo') || curriculumCalendarMeta.noticeTitle,
-      resolution: secMap.get('calendario_hero_resolucion') || curriculumCalendarMeta.resolution,
-      term: secMap.get('calendario_hero_gestion') || curriculumCalendarMeta.term,
-      downloadCard: {
-        ...curriculumCalendarMeta.downloadCard,
-        title: secMap.get('calendario_descarga_titulo') || curriculumCalendarMeta.downloadCard.title,
-        caption: secMap.get('calendario_descarga_subtitulo') || curriculumCalendarMeta.downloadCard.caption,
-        ctaLabel: secMap.get('calendario_descarga_cta_texto') || curriculumCalendarMeta.downloadCard.ctaLabel,
-      },
-      examSession: {
-        ...curriculumCalendarMeta.examSession,
-        title: secMap.get('calendario_mesa_titulo') || curriculumCalendarMeta.examSession.title,
-      },
-    }
-
-    const dynamicExamSessions = examSessionData.map((item, idx) => {
-      const num = String(idx + 1).padStart(2, '0')
-      const ev = secMap.get(`calendario_mesa_${num}_evento`)
-      const fe = secMap.get(`calendario_mesa_${num}_fecha`)
-      return {
-        ...item,
-        event: ev || item.event,
-        date: fe || item.date,
-      }
-    })
-
-    const dynamicRegularCourses = regularCourseData.map((item, idx) => {
-      const num = String(idx + 1).padStart(2, '0')
-      const ev = secMap.get(`calendario_regular_${num}_evento`)
-      const fe = secMap.get(`calendario_regular_${num}_fecha`)
-      return {
-        ...item,
-        event: ev || item.event,
-        date: fe || item.date,
-      }
-    })
-
-    const dynamicSpecialNote = {
-      ...specialEnrollmentNote,
-      title: secMap.get('calendario_nota_titulo') || specialEnrollmentNote.title,
-      description: secMap.get('calendario_nota_descripcion') || specialEnrollmentNote.description,
+      fileUrl: resolveMediaUrl(secMap.get('calendario_documento_archivo') || ''),
+      downloadLabel: cleanCta,
     }
 
     return {
       calendarMeta,
-      examSessionData: dynamicExamSessions,
-      regularCourseData: dynamicRegularCourses,
-      specialEnrollmentNote: dynamicSpecialNote,
     }
   } catch (err) {
     console.error('Error cargando calendario dinámico:', err)
     return {
       calendarMeta: curriculumCalendarMeta,
-      examSessionData,
-      regularCourseData,
-      specialEnrollmentNote,
     }
   }
 }

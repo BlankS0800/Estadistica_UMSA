@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Handshake, Landmark, Zap } from 'lucide-react'
+import { ExternalLink, Handshake, Landmark, Zap } from 'lucide-react'
 import InstitutionalBackdrop from '../components/atoms/layout/InstitutionalBackdrop'
 import StatisticalSeal from '../components/atoms/data/StatisticalSeal'
 import {
   conveniosDataFallback,
   getConveniosData,
 } from '../services/conveniosData'
+
+const SAFE_URL = /^(https?:\/\/|\/(?!\/)|mailto:)/i
+
+const getSafeHref = (url) => {
+  const trimmed = typeof url === 'string' ? url.trim() : ''
+  return SAFE_URL.test(trimmed) ? trimmed : 'https://drive.google.com/'
+}
 
 function ConveniosPage() {
   const [activeTab, setActiveTab] = useState('publico')
@@ -123,19 +130,39 @@ function ConveniosPage() {
             ) : (
               <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 transition-opacity duration-300">
                 {activeSector.items.map((item, index) => (
-                  <article key={`${item.name}-${index}`} className="group relative overflow-hidden rounded-[3.5rem] border border-slate-100 bg-[#f8fafc] p-10 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-2xl">
+                  <a
+                    key={item.id ?? `${item.name}-${index}`}
+                    href={getSafeHref(item.link)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative flex flex-col overflow-hidden rounded-[3.5rem] border border-slate-100 bg-[#f8fafc] p-10 transition-[background-color,box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-[#00447e]/30 hover:bg-white hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00447e]"
+                  >
                     <div className="absolute right-8 top-6 font-mono text-[10px] font-black uppercase tracking-widest text-slate-200 transition-colors group-hover:text-[#c2410c]">
                       {index + 1}/{activeSector.items.length}
                     </div>
-                    <div className="mb-8 flex size-16 items-center justify-center rounded-2xl border border-slate-100 bg-white text-[#00447e] shadow-sm transition-colors group-hover:bg-[#00447e] group-hover:text-white">
-                      <Landmark size={28} />
+                    <div className="mb-8 flex size-20 items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-white text-[#00447e] shadow-sm transition-colors group-hover:border-[#00447e]/20">
+                      {item.imagen ? (
+                        <img
+                          src={item.imagen}
+                          alt={`Logo de ${item.name}`}
+                          className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <Landmark size={28} className="transition-colors group-hover:text-[#c2410c]" aria-hidden="true" />
+                      )}
                     </div>
-                    <h3 className="mb-4 text-xl font-black uppercase leading-tight tracking-tighter text-[#002a52]">{item.name}</h3>
-                    <p className="mb-10 text-sm font-medium leading-relaxed italic text-slate-500">{item.desc}</p>
-                    <div className="flex items-center gap-3 border-t border-slate-100 pt-6 text-[9px] font-black uppercase tracking-widest text-[#c2410c]">
-                      <Handshake size={14} /> Carácter Académico
+                    <h3 className="mb-4 text-xl font-black uppercase leading-tight tracking-tighter text-[#002a52] transition-colors group-hover:text-[#00447e]">{item.name}</h3>
+                    <p className="mb-10 flex-1 text-sm font-medium leading-relaxed italic text-slate-500">{item.desc}</p>
+                    <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-6 text-[9px] font-black uppercase tracking-widest text-[#c2410c]">
+                      <span className="inline-flex items-center gap-2">
+                        <Handshake size={14} aria-hidden="true" /> Carácter Académico
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[#00447e] transition-colors group-hover:text-[#c2410c]">
+                        Ver convenio <ExternalLink size={13} aria-hidden="true" />
+                      </span>
                     </div>
-                  </article>
+                  </a>
                 ))}
               </div>
             )}

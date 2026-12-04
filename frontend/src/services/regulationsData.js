@@ -24,12 +24,15 @@ export const regulationsHero = {
   imageUrl: '/images/institucional/reglamentos_hero.jpeg',
 }
 
+const DEFAULT_DOC_URL = 'https://drive.google.com/'
+
 export const universityFramework = [
   {
     art: 'Art. 1',
     title: 'Nacional (CEUB)',
     sub: 'Estatuto Orgánico de la Universidad Boliviana',
     desc: 'Base legal de la autonomía y del sistema universitario en Bolivia.',
+    url: DEFAULT_DOC_URL,
     icon: Globe,
   },
   {
@@ -37,6 +40,7 @@ export const universityFramework = [
     title: 'Estudiantil',
     sub: 'Régimen Estudiantil de la Universidad Boliviana',
     desc: 'Derechos, deberes, becas y procesos disciplinarios del estudiante.',
+    url: DEFAULT_DOC_URL,
     icon: GraduationCap,
   },
   {
@@ -44,6 +48,7 @@ export const universityFramework = [
     title: 'Docente',
     sub: 'Régimen Académico Docente',
     desc: 'Normativa sobre la carrera docente, escalafón y evaluación continua.',
+    url: DEFAULT_DOC_URL,
     icon: Users,
   },
   {
@@ -51,6 +56,7 @@ export const universityFramework = [
     title: 'Institucional',
     sub: 'Estatuto Orgánico de la UMSA',
     desc: 'Norma matriz propia de la Universidad Mayor de San Andrés.',
+    url: DEFAULT_DOC_URL,
     icon: Landmark,
   },
 ]
@@ -65,18 +71,22 @@ export const internalRegulations = [
       {
         name: 'Reglamento de Convalidación',
         desc: 'Requisitos técnicos para traspasos y validación de materias aprobadas.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Mesa de Examen',
         desc: 'Normas para solicitar exámenes de última instancia y evaluación extraordinaria.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Evaluación del Aprendizaje',
         desc: 'Criterios de calificación, asistencia y aprobación por competencias.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Reglamento Interno de la Carrera',
         desc: 'Normas de convivencia y organización interna del estamento.',
+        url: DEFAULT_DOC_URL,
       },
     ],
   },
@@ -89,18 +99,22 @@ export const internalRegulations = [
       {
         name: 'Guía Metodológica General',
         desc: 'Estándares oficiales de formato y redacción para trabajos finales de grado.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Reglamento de Tesis de Grado',
         desc: 'Protocolo para investigaciones de aporte científico y defensa.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Reglamento de Trabajo Dirigido',
         desc: 'Normativa para pasantías con convenio e impacto institucional.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Reglamento de Proyecto de Grado',
         desc: 'Guía para resolver problemas prácticos en el entorno laboral.',
+        url: DEFAULT_DOC_URL,
       },
     ],
   },
@@ -113,18 +127,22 @@ export const internalRegulations = [
       {
         name: 'Reglamento Interno IETA',
         desc: 'Normas que rigen el funcionamiento del Instituto de Estadística Teórica y Aplicada.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Congreso Interno',
         desc: 'Resoluciones y actas de las máximas instancias de decisión científica.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Publicaciones y Repositorio',
         desc: 'Lineamientos para gestión editorial, citación y acceso abierto.',
+        url: DEFAULT_DOC_URL,
       },
       {
         name: 'Comités Técnicos',
         desc: 'Criterios de conformación y seguimiento de comités de evaluación.',
+        url: DEFAULT_DOC_URL,
       },
     ],
   },
@@ -224,7 +242,7 @@ export async function getRegulationsData() {
       title: val(`reglamentos_marco_${num}_titulo`, law.title),
       sub: val(`reglamentos_marco_${num}_subtitulo`, law.sub),
       desc: val(`reglamentos_marco_${num}_descripcion`, law.desc),
-      url: val(`reglamentos_marco_${num}_url`, ''),
+      url: val(`reglamentos_marco_${num}_url`, DEFAULT_DOC_URL)?.trim() || DEFAULT_DOC_URL,
     }
   })
 
@@ -236,7 +254,9 @@ export async function getRegulationsData() {
       return {
         name: val(`reglamentos_interno_${catKey}_item_${num}_nombre`, it.name),
         desc: val(`reglamentos_interno_${catKey}_item_${num}_descripcion`, it.desc),
-        url: val(`reglamentos_interno_${catKey}_item_${num}_url`, ''),
+        url:
+          val(`reglamentos_interno_${catKey}_item_${num}_url`, DEFAULT_DOC_URL)?.trim() ||
+          DEFAULT_DOC_URL,
       }
     })
     return {

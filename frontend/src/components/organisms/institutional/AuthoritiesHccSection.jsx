@@ -29,7 +29,7 @@ const AuthoritiesHccSection = ({ meta, teachers, students }) => (
 
           <div className="space-y-4">
             {teachers.map((member, index) => (
-              <HccMemberCard key={member.email} member={member} index={index} variant="teacher" />
+              <HccMemberCard key={member.id ?? `${member.name}-${index}`} member={member} index={index} variant="teacher" />
             ))}
           </div>
         </div>
@@ -42,7 +42,7 @@ const AuthoritiesHccSection = ({ meta, teachers, students }) => (
 
           <div className="space-y-4">
             {students.map((member, index) => (
-              <HccMemberCard key={member.email} member={member} index={index} variant="student" />
+              <HccMemberCard key={member.id ?? `${member.name}-${index}`} member={member} index={index} variant="student" />
             ))}
           </div>
         </div>
