@@ -203,9 +203,9 @@ function StaffPage() {
           {activeTab === 'docentes' && (
             <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
               {filteredTeachers.map((doc) => (
-                <article key={doc.id || doc.email} className="group relative flex flex-col overflow-hidden rounded-[3.5rem] border border-slate-100 bg-[#f8fafc] p-8 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-2xl sm:p-10">
-                  <div className="mb-8 flex items-center gap-5">
-                    <div className="size-24 shrink-0 overflow-hidden rounded-3xl border-2 border-white bg-white shadow-md transition-colors group-hover:ring-2 group-hover:ring-[#c2410c] sm:size-28">
+                <article key={doc.id || doc.email} className="group relative flex flex-col overflow-hidden rounded-[3.5rem] border border-slate-100 bg-[#f8fafc] p-8 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-2xl">
+                  <div className="mb-8 flex items-center gap-6">
+                    <div className="size-32 shrink-0 overflow-hidden rounded-3xl border-2 border-white bg-white shadow-lg transition-colors group-hover:ring-2 group-hover:ring-[#c2410c] sm:size-40">
                       <img
                         src={getStaffImage(doc.photo)}
                         alt={`Foto de ${doc.name}`}
@@ -213,7 +213,7 @@ function StaffPage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="mb-1.5 text-lg font-black uppercase leading-tight tracking-tighter text-[#002a52] sm:text-xl">
+                      <h3 className="mb-2 text-lg font-black uppercase leading-tight tracking-tighter text-[#002a52] sm:text-xl">
                         {doc.degree} {doc.name}
                       </h3>
                       <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#c2410c]">{doc.role}</p>
