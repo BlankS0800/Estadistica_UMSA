@@ -203,26 +203,29 @@ function StaffPage() {
           {activeTab === 'docentes' && (
             <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
               {filteredTeachers.map((doc) => (
-                <article key={doc.id || doc.email} className="group relative overflow-hidden rounded-[3.5rem] border border-slate-100 bg-[#f8fafc] p-10 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-2xl">
-                  <div className="absolute right-8 top-6 font-mono text-[9px] font-black uppercase tracking-widest text-slate-200 transition-colors group-hover:text-[#c2410c]">r = 0.92</div>
-                  <div className="mb-8 size-14 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-colors group-hover:ring-2 group-hover:ring-[#c2410c]">
-                    <img
-                      src={getStaffImage(doc.photo)}
-                      alt={`Foto de ${doc.name}`}
-                      className="h-full w-full object-cover"
-                    />
+                <article key={doc.id || doc.email} className="group relative flex flex-col overflow-hidden rounded-[3.5rem] border border-slate-100 bg-[#f8fafc] p-8 transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-2xl sm:p-10">
+                  <div className="mb-8 flex items-center gap-5">
+                    <div className="size-24 shrink-0 overflow-hidden rounded-3xl border-2 border-white bg-white shadow-md transition-colors group-hover:ring-2 group-hover:ring-[#c2410c] sm:size-28">
+                      <img
+                        src={getStaffImage(doc.photo)}
+                        alt={`Foto de ${doc.name}`}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="mb-1.5 text-lg font-black uppercase leading-tight tracking-tighter text-[#002a52] sm:text-xl">
+                        {doc.degree} {doc.name}
+                      </h3>
+                      <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#c2410c]">{doc.role}</p>
+                    </div>
                   </div>
-                  <h3 className="mb-1 text-xl font-black uppercase leading-tight tracking-tighter text-[#002a52]">{doc.degree} {doc.name}</h3>
-                  <p className="mb-8 text-[10px] font-black uppercase tracking-[0.3em] text-[#c2410c]">{doc.role}</p>
                   {doc.summary && (
-                    <div className="mb-10 space-y-3">
+                    <div className="mb-8 flex-1 space-y-3">
                       <p className="border-b border-slate-100 pb-2 text-[9px] font-black uppercase tracking-widest text-slate-400">Resumen profesional:</p>
-                      <div className="flex flex-wrap gap-2">
-                        <p className="text-xs leading-relaxed text-slate-500">{doc.summary}</p>
-                      </div>
+                      <p className="text-xs leading-relaxed text-slate-500">{doc.summary}</p>
                     </div>
                   )}
-                  <a href={doc.email ? `mailto:${doc.email}` : undefined} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#00447e]/5 py-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#00447e] transition-all hover:bg-[#00447e] hover:text-white">
+                  <a href={doc.email ? `mailto:${doc.email}` : undefined} className="mt-auto flex w-full items-center justify-center gap-2 rounded-2xl bg-[#00447e]/5 py-3 text-[9px] font-black uppercase tracking-[0.2em] text-[#00447e] transition-all hover:bg-[#00447e] hover:text-white">
                     <Mail size={14} /> Enviar Correo
                   </a>
                 </article>
