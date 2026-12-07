@@ -1,4 +1,4 @@
-import { Briefcase, Gavel, GraduationCap, Scale, UserCheck, Users, Zap } from 'lucide-react'
+import { Gavel, Users } from 'lucide-react'
 import { httpClient } from '../api/httpClient'
 import { seccionPaginaApi } from './seccionPaginaService'
 import { parseCarouselItems, resolveMediaUrl } from './carouselUtils'
@@ -56,17 +56,8 @@ export const hcfMeta = {
 export const orgStructure = {
   title: 'Arquitectura de Gestión',
   subtitle: 'Organigrama Funcional',
+  description: '',
   imageUrl: '',
-  top: { title: 'Dirección de Carrera', level: 'Nivel Ejecutivo' },
-  middle: [
-    { title: 'Honorable Consejo (HCC)', subtitle: 'Cogobierno Docente - Estudiantil', tag: 'Normativo', icon: Scale },
-    { title: 'Gestión de Calidad', subtitle: 'Coordinación Curricular', tag: 'Académico', icon: Briefcase },
-  ],
-  bottom: [
-    { title: 'Kardex Académico', icon: UserCheck },
-    { title: 'Secretaría de Dirección', icon: GraduationCap },
-    { title: 'Soporte Técnico', icon: Zap },
-  ],
 }
 
 export const authoritiesDataFallback = {
@@ -179,41 +170,10 @@ export async function getAuthoritiesData() {
 
   const dynamicOrgStructure = {
     ...orgStructure,
-    title: val('autoridades_estructura_titulo', orgStructure.title),
-    subtitle: val('autoridades_estructura_subtitulo', orgStructure.subtitle),
-    imageUrl: resolveMediaUrl(val('autoridades_organigrama', '')),
-    top: {
-      level: val('autoridades_estructura_top_nivel', orgStructure.top.level),
-      title: val('autoridades_estructura_top_titulo', orgStructure.top.title),
-    },
-    middle: [
-      {
-        ...orgStructure.middle[0],
-        tag: val('autoridades_estructura_medio_01_etiqueta', orgStructure.middle[0].tag),
-        title: val('autoridades_estructura_medio_01_titulo', orgStructure.middle[0].title),
-        subtitle: val('autoridades_estructura_medio_01_subtitulo', orgStructure.middle[0].subtitle),
-      },
-      {
-        ...orgStructure.middle[1],
-        tag: val('autoridades_estructura_medio_02_etiqueta', orgStructure.middle[1].tag),
-        title: val('autoridades_estructura_medio_02_titulo', orgStructure.middle[1].title),
-        subtitle: val('autoridades_estructura_medio_02_subtitulo', orgStructure.middle[1].subtitle),
-      },
-    ],
-    bottom: [
-      {
-        ...orgStructure.bottom[0],
-        title: val('autoridades_estructura_base_01_titulo', orgStructure.bottom[0].title),
-      },
-      {
-        ...orgStructure.bottom[1],
-        title: val('autoridades_estructura_base_02_titulo', orgStructure.bottom[1].title),
-      },
-      {
-        ...orgStructure.bottom[2],
-        title: val('autoridades_estructura_base_03_titulo', orgStructure.bottom[2].title),
-      },
-    ],
+    subtitle: val('autoridades_organigrama_etiqueta', orgStructure.subtitle),
+    title: val('autoridades_organigrama_titulo', orgStructure.title),
+    description: val('autoridades_organigrama_descripcion', orgStructure.description),
+    imageUrl: resolveMediaUrl(val('autoridades_organigrama_imagen', '')),
   }
 
   const authorityRecords = records.filter((record) => {

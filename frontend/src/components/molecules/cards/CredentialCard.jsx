@@ -2,6 +2,17 @@ import { ArrowRight } from 'lucide-react'
 import { GaussianCurve, MiniBarChart, TrendLineChart } from '../../atoms/data/StatisticalCharts'
 import StatisticalOverlay from '../../atoms/data/StatisticalOverlay'
 
+// Devuelve una URL segura: antepone https:// si falta el protocolo y rechaza esquemas peligrosos.
+const normalizeUrl = (raw) => {
+  const url = typeof raw === 'string' ? raw.trim() : ''
+  if (!url) return ''
+  if (/^(https?:\/\/|mailto:)/i.test(url) || /^\/(?![/\\])/.test(url)) return url
+  if (/^[a-z][a-z0-9+.-]*:(?!\d+(\/|$))/i.test(url)) return ''
+  return `https://${url.replace(/^[/\\]+/, '')}`
+}
+const actionClassName =
+  'group/btn flex items-center gap-3 text-xs font-black uppercase tracking-widest text-[#00447e] transition-[gap] duration-300 hover:gap-5 motion-reduce:transition-none'
+
 const chartByIndex = {
   0: GaussianCurve,
   1: MiniBarChart,
@@ -10,6 +21,13 @@ const chartByIndex = {
 
 const CredentialCard = ({ card, index }) => {
   const Chart = chartByIndex[index % 3]
+  const actionUrl = normalizeUrl(card.url)
+  const actionContent = (
+    <>
+      {card.cta}
+      <ArrowRight size={14} className="text-[#c2410c]" />
+    </>
+  )
 
   return (
     <article className="group relative overflow-hidden rounded-[3rem] border border-slate-200 bg-[#f8fafc] p-10 transition-[background-color,box-shadow,border-color] duration-300 motion-reduce:transition-none hover:bg-white hover:shadow-2xl">
@@ -27,10 +45,15 @@ const CredentialCard = ({ card, index }) => {
 
         <p className="mb-10 text-sm font-medium leading-relaxed text-slate-500">{card.desc}</p>
 
-        <button type="button" className="group/btn flex items-center gap-3 text-xs font-black uppercase tracking-widest text-[#00447e] transition-[gap] duration-300 hover:gap-5 motion-reduce:transition-none">
-          {card.cta}
-          <ArrowRight size={14} className="text-[#c2410c]" />
-        </button>
+        {actionUrl ? (
+          <a href={actionUrl} target="_blank" rel="noopener noreferrer" className={`${actionClassName} w-fit`}>
+            {actionContent}
+          </a>
+        ) : (
+          <button type="button" className={actionClassName}>
+            {actionContent}
+          </button>
+        )}
       </div>
     </article>
   )

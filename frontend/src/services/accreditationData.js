@@ -1,11 +1,9 @@
 import {
   Award,
   Briefcase,
-  CheckCircle2,
   Globe,
   PieChart,
   ShieldCheck,
-  Star,
   Users,
   Zap,
 } from 'lucide-react'
@@ -80,22 +78,11 @@ export const impactCards = [
   },
 ]
 
-export const accreditationCta = {
-  title: 'Declaración de Calidad',
-  label: 'Comprometidos con la Excelencia',
-  icon: Star,
-  links: [
-    { href: '/institucional/acerca', label: 'Volver a Acerca', icon: CheckCircle2 },
-    { href: '/institucional/autoridades', label: 'Ver Autoridades', icon: Users },
-  ],
-}
-
 export const accreditationDataFallback = {
   accreditationHero,
   credentials,
   impactHighlights,
   impactCards,
-  accreditationCta,
 }
 
 const ACCREDITATION_PAGE_SLUG = '/institucional/acreditacion'
@@ -138,6 +125,7 @@ const getAccreditationDataFromRecords = (records) => {
         org: value(`acreditacion_credencial_${number}_organizacion`, card.org),
         desc: value(`acreditacion_credencial_${number}_descripcion`, card.desc),
         cta: value(`acreditacion_credencial_${number}_cta`, card.cta),
+        url: value(`acreditacion_credencial_${number}_cta_url`, '').trim(),
         stats: {
           ...card.stats,
           label: value(`acreditacion_credencial_${number}_estadistica`, card.stats.label),
@@ -163,19 +151,6 @@ const getAccreditationDataFromRecords = (records) => {
         d: value(`acreditacion_impacto_card_${number}_descripcion`, item.d),
       }
     }),
-    accreditationCta: {
-      ...accreditationCta,
-      title: value('acreditacion_cta_titulo', accreditationCta.title),
-      label: value('acreditacion_cta_etiqueta', accreditationCta.label),
-      links: accreditationCta.links.map((link, index) => {
-        const number = String(index + 1).padStart(2, '0')
-        return {
-          ...link,
-          href: value(`acreditacion_cta_enlace_${number}_url`, link.href),
-          label: value(`acreditacion_cta_enlace_${number}_texto`, link.label),
-        }
-      }),
-    },
   }
 }
 

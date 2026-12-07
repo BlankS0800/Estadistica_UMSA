@@ -1,14 +1,11 @@
 import {
   Award,
-  CheckCircle2,
   Eye,
   FlaskConical,
   Globe,
   GraduationCap,
   History,
-  Landmark,
   Microscope,
-  ShieldCheck,
   Target,
   Users,
 } from 'lucide-react'
@@ -131,23 +128,6 @@ export const objectivesHeader = {
   title: 'Fines institucionales',
 }
 
-export const ietaSummary = {
-  title: 'Instituto IETA',
-  text: 'El Instituto de Estadística Teórica y Aplicada tiene la finalidad de desarrollar investigación científica y contribuir al avance en diferentes campos donde la estadística es transversal.',
-  founded: 'Octubre, 1985',
-}
-
-export const accreditation = {
-  icon: ShieldCheck,
-  title: 'Acreditación Institucional',
-  description:
-    'Reconocidos por el CEUB como carrera de excelencia académica con certificación de calidad en formación estadística.',
-  links: [
-    { href: '/institucional/acreditacion', label: 'Ver Acreditación', icon: CheckCircle2 },
-    { href: '/institucional/autoridades', label: 'Conoce Autoridades', icon: Landmark },
-  ],
-}
-
 export const missionVision = {
   mission: {
     icon: Target,
@@ -171,12 +151,10 @@ export const aboutDataFallback = {
   timelineHeader,
   valuesHeader,
   objectivesHeader,
-  ietaSummary,
   milestones,
   missionVision,
   values,
   objectives,
-  accreditation,
   graduateProfile: inicioGraduateProfile,
   graduateRoles: inicioGraduateRoles,
 }
@@ -237,12 +215,6 @@ const getAboutDataFromRecords = (records) => {
       eyebrow: value('nosotros_objetivo_seccion_etiqueta', objectivesHeader.eyebrow),
       title: value('nosotros_objetivo_seccion_titulo', objectivesHeader.title),
     },
-    ietaSummary: {
-      ...ietaSummary,
-      title: value('nosotros_ieta_titulo', ietaSummary.title),
-      text: value('nosotros_ieta_texto', ietaSummary.text),
-      founded: value('nosotros_ieta_fundacion', ietaSummary.founded),
-    },
     milestones: milestones.map((milestone, index) => {
       const number = String(index + 1).padStart(2, '0')
       return {
@@ -301,22 +273,6 @@ const getAboutDataFromRecords = (records) => {
         subtitle: value(`nosotros_egresado_rol_${number}_subtitulo`, role.subtitle),
       }
     }),
-    accreditation: {
-      ...accreditation,
-      title: value('nosotros_acreditacion_titulo', accreditation.title),
-      description: value(
-        'nosotros_acreditacion_descripcion',
-        accreditation.description,
-      ),
-      links: accreditation.links.map((link, index) => {
-        const number = String(index + 1).padStart(2, '0')
-        return {
-          ...link,
-          href: value(`nosotros_acreditacion_enlace_${number}_url`, link.href),
-          label: value(`nosotros_acreditacion_enlace_${number}_texto`, link.label),
-        }
-      }),
-    },
   }
 }
 

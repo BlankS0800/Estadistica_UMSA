@@ -6,6 +6,11 @@ const AuthoritiesStructureSection = ({ structure }) => (
       <div className="mb-12 text-center">
         <span className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.6em] text-[#c2410c]">{structure.subtitle}</span>
         <h2 className="mt-4 text-4xl font-black uppercase italic tracking-tighter text-slate-900 md:text-5xl">{structure.title}</h2>
+        {structure.description && (
+          <p className="mx-auto mt-8 max-w-2xl text-base font-medium italic leading-relaxed text-slate-500">
+            {structure.description}
+          </p>
+        )}
       </div>
 
       {structure.imageUrl ? (
@@ -18,7 +23,7 @@ const AuthoritiesStructureSection = ({ structure }) => (
         >
           <img
             src={structure.imageUrl}
-            alt={`${structure.subtitle}: ${structure.title}`}
+            alt={structure.title}
             loading="lazy"
             className="mx-auto h-auto w-full rounded-xl"
           />

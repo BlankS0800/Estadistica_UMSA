@@ -6,9 +6,6 @@ import {
   Microscope,
   Landmark,
   Users,
-  Briefcase,
-  ShieldCheck,
-  ScrollText,
 } from 'lucide-react'
 import { seccionPaginaApi } from './seccionPaginaService'
 
@@ -17,10 +14,6 @@ export const regulationsHero = {
   title: ['Repositorio', 'y', 'Marco Legal'],
   description:
     'Compendio normativo que rige la vida académica, administrativa e investigativa de la Carrera de Estadística, garantizando el respeto a la autonomía universitaria.',
-  chips: [
-    { symbol: '¶', label: 'Estatutos', subtitle: 'Universitarios' },
-    { symbol: 'ℓ', label: 'Garantía', subtitle: 'Académica' },
-  ],
   imageUrl: '/images/institucional/reglamentos_hero.jpeg',
 }
 
@@ -156,39 +149,11 @@ export const resolutionHighlight = {
   imageUrl: '/images/institucional/resolucion_fundacion.jpeg',
 }
 
-export const regulationBenefits = [
-  {
-    title: 'Seguridad Jurídica',
-    description: 'Normas claras para estudiantes, docentes y administrativos en cada proceso académico.',
-    symbol: 'A1',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Transparencia de Procesos',
-    description: 'Trazabilidad de decisiones mediante resoluciones, actas y reglamentos vigentes.',
-    symbol: 'A2',
-    icon: ScrollText,
-  },
-  {
-    title: 'Proyección Profesional',
-    description: 'Regulaciones que fortalecen prácticas, pasantías y modalidades de graduación aplicadas.',
-    symbol: 'A3',
-    icon: Briefcase,
-  },
-]
-
-export const regulationsCta = {
-  title: 'Referente Normativo',
-  label: 'Repositorio Normativo Actualizado',
-}
-
 export const regulationsDataFallback = {
   regulationsHero,
   universityFramework,
   internalRegulations,
   resolutionHighlight,
-  regulationBenefits,
-  regulationsCta,
   hasApiError: false,
 }
 
@@ -220,18 +185,6 @@ export async function getRegulationsData() {
     ],
     description: val('reglamentos_inicio_descripcion', regulationsHero.description),
     imageUrl: val('reglamentos_inicio_imagen', regulationsHero.imageUrl),
-    chips: [
-      {
-        symbol: val('reglamentos_chip_01_simbolo', regulationsHero.chips[0].symbol),
-        label: val('reglamentos_chip_01_etiqueta', regulationsHero.chips[0].label),
-        subtitle: val('reglamentos_chip_01_subtitulo', regulationsHero.chips[0].subtitle),
-      },
-      {
-        symbol: val('reglamentos_chip_02_simbolo', regulationsHero.chips[1].symbol),
-        label: val('reglamentos_chip_02_etiqueta', regulationsHero.chips[1].label),
-        subtitle: val('reglamentos_chip_02_subtitulo', regulationsHero.chips[1].subtitle),
-      },
-    ],
   }
 
   const dynamicFramework = universityFramework.map((law, index) => {
@@ -274,27 +227,11 @@ export async function getRegulationsData() {
     imageUrl: val('reglamentos_resolucion_imagen', resolutionHighlight.imageUrl),
   }
 
-  const dynamicBenefits = regulationBenefits.map((b, index) => {
-    const num = String(index + 1).padStart(2, '0')
-    return {
-      ...b,
-      title: val(`reglamentos_beneficio_${num}_titulo`, b.title),
-      description: val(`reglamentos_beneficio_${num}_descripcion`, b.description),
-    }
-  })
-
-  const dynamicCta = {
-    title: val('reglamentos_cta_titulo', regulationsCta.title),
-    label: val('reglamentos_cta_etiqueta', regulationsCta.label),
-  }
-
   return {
     regulationsHero: dynamicHero,
     universityFramework: dynamicFramework,
     internalRegulations: dynamicInternal,
     resolutionHighlight: dynamicResolution,
-    regulationBenefits: dynamicBenefits,
-    regulationsCta: dynamicCta,
     hasApiError: false,
   }
 }

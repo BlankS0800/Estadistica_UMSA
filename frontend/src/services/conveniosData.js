@@ -1,4 +1,4 @@
-import { Briefcase, Globe, HeartPulse, Handshake, Landmark, PieChart, Target, Building2 } from 'lucide-react'
+import { Briefcase, Globe, HeartPulse, Handshake, Landmark, Target, Building2 } from 'lucide-react'
 import { httpClient } from '../api/httpClient'
 import { seccionPaginaApi } from './seccionPaginaService'
 import { resolveMediaUrl } from './carouselUtils'
@@ -9,10 +9,6 @@ export const conveniosHero = {
   description:
     'Fortalecemos la formación profesional a través de convenios con instituciones gubernamentales y organismos privados, facilitando pasantías y trabajos dirigidos.',
   imageUrl: '/images/institucional/convenios_hero.jpeg',
-  chips: [
-    { symbol: 'pi', label: 'Impacto', subtitle: 'Profesional' },
-    { symbol: 'lambda', label: 'n = 12', subtitle: 'Convenios' },
-  ],
 }
 
 export const sectorsFallback = [
@@ -100,18 +96,11 @@ export const benefits = [
   },
 ]
 
-export const conveniosCta = {
-  title: 'Referente Nacional',
-  label: 'Vínculo Profesional Garantizado',
-  icon: PieChart,
-}
-
 export const conveniosDataFallback = {
   conveniosHero,
   sectors: sectorsFallback,
   proposal: proposalFallback,
   benefits,
-  conveniosCta,
   totalConveniosCount: 12,
   hasApiError: false,
 }
@@ -157,18 +146,6 @@ export async function getConveniosData() {
     ],
     description: val('convenios_inicio_descripcion', conveniosHero.description),
     imageUrl: val('convenios_inicio_imagen', conveniosHero.imageUrl),
-    chips: [
-      {
-        symbol: val('convenios_chip_01_simbolo', conveniosHero.chips[0].symbol),
-        label: val('convenios_chip_01_etiqueta', conveniosHero.chips[0].label),
-        subtitle: val('convenios_chip_01_subtitulo', conveniosHero.chips[0].subtitle),
-      },
-      {
-        symbol: val('convenios_chip_02_simbolo', conveniosHero.chips[1].symbol),
-        label: val('convenios_chip_02_etiqueta', conveniosHero.chips[1].label),
-        subtitle: val('convenios_chip_02_subtitulo', conveniosHero.chips[1].subtitle),
-      },
-    ],
   }
 
   const dynamicProposal = {
@@ -188,12 +165,6 @@ export async function getConveniosData() {
       description: val(`convenios_beneficio_${num}_descripcion`, b.description),
     }
   })
-
-  const dynamicCta = {
-    ...conveniosCta,
-    title: val('convenios_cta_titulo', conveniosCta.title),
-    label: val('convenios_cta_etiqueta', conveniosCta.label),
-  }
 
   // Mapear convenios desde la BD
   const rawConvenios =
@@ -235,7 +206,6 @@ export async function getConveniosData() {
     sectors: dynamicSectors,
     proposal: dynamicProposal,
     benefits: dynamicBenefits,
-    conveniosCta: dynamicCta,
     totalConveniosCount,
     hasApiError: sectionsResult.status === 'rejected' || conveniosResult.status === 'rejected',
   }
