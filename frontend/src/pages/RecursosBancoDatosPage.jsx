@@ -89,8 +89,9 @@ export default function RecursosBancoDatosPage() {
         />
 
         <section className="flex-1 min-w-0">
-          <BancoDatosSearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+          <BancoDatosSearchBar searchQuery={searchQuery} setSearchQuery={setSearchQuery} placeholder={data.texts?.placeholder} />
           <BancoDatosDatasetGrid
+            resultsTitle={data.texts?.resultsTitle}
             datasets={filteredDatasets}
             onSelectDataset={setSelectedDataset}
             searchQuery={searchQuery}

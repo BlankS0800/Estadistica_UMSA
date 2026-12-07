@@ -133,6 +133,11 @@ export async function loadDocumentosPageData() {
       categorias: documentosData.categorias,
       kardex,
       sello,
+      texts: {
+        placeholder: secMap.get('rec_docs_buscador_placeholder'),
+        helpTitle: secMap.get('rec_docs_dudas_titulo'),
+        helpDesc: secMap.get('rec_docs_dudas_descripcion'),
+      },
     };
   } catch (err) {
     console.error('Error cargando datos dinámicos de Documentos:', err);

@@ -86,6 +86,13 @@ export async function loadTesisPageData() {
       tabs: tesisData.tabs,
       modalidades: tesisData.modalidades,
       investigaciones: mappedTesis,
+      texts: {
+        placeholder: secMap.get('rec_tesis_buscador_placeholder'),
+        moreTitle: secMap.get('rec_tesis_buscar_titulo'),
+        moreDesc: secMap.get('rec_tesis_buscar_descripcion'),
+        moreButton: secMap.get('rec_tesis_buscar_boton'),
+        moreUrl: (secMap.get('rec_tesis_buscar_url') || '').trim(),
+      },
     };
   } catch (err) {
     console.error('Error cargando datos dinámicos de Tesis:', err);

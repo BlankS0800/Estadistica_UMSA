@@ -2,7 +2,7 @@ import React from 'react';
 import { HelpCircle, Phone, Mail } from 'lucide-react';
 import StatisticalOverlay from '../../atoms/resources/StatisticalOverlay';
 
-export default function DocumentosSidebar({ kardexInfo }) {
+export default function DocumentosSidebar({ kardexInfo, texts }) {
   return (
     <aside className="hidden lg:block">
       <div className="sticky top-28 space-y-8">
@@ -12,10 +12,10 @@ export default function DocumentosSidebar({ kardexInfo }) {
           <StatisticalOverlay opacity="0.05" color="#ffffff" />
           <div className="relative z-10">
             <h4 className="text-xl font-black uppercase tracking-tighter mb-6 flex items-center gap-3">
-              <HelpCircle className="text-[#ea580c]" /> ¿Dudas sobre Trámites?
+              <HelpCircle className="text-[#ea580c]" /> {texts?.helpTitle || '¿Dudas sobre Trámites?'}
             </h4>
             <p className="text-sm text-blue-200/80 font-medium italic leading-relaxed mb-8">
-              Si necesita orientación sobre certificados de notas, inscripciones o trámites de titulación, comuníquese con Kárdex Académico.
+              {texts?.helpDesc || 'Si necesita orientación sobre certificados de notas, inscripciones o trámites de titulación, comuníquese con Kárdex Académico.'}
             </p>
             
             <div className="space-y-4 pt-6 border-t border-white/10">

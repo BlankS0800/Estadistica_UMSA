@@ -206,11 +206,7 @@ export const getContactoDataFromRecords = (records) => {
       ctaLabel: value('contacto_hero_boton', contactHero.ctaLabel),
     },
 
-    faqs: contactFaqs.map((faq, index) => ({
-      ...faq,
-      question: value(`contacto_faq_${nn(index)}_pregunta`, faq.question),
-      answer: value(`contacto_faq_${nn(index)}_respuesta`, faq.answer),
-    })),
+    faqs: contactFaqs,
 
     formConfig: {
       ...contactFormConfig,

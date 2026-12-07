@@ -133,8 +133,21 @@ export async function loadBibliotecaPageData() {
       };
     });
 
+    const texts = {
+      booksTitle: secMap.get('rec_biblio_libros_titulo'),
+      authorsTitle: secMap.get('rec_biblio_indice_autores_titulo'),
+      authorsSub: secMap.get('rec_biblio_indice_autores_subtitulo'),
+      booksPlaceholder: secMap.get('rec_biblio_buscador_libros'),
+      authorsPlaceholder: secMap.get('rec_biblio_buscador_autores'),
+      moreTitle: secMap.get('rec_biblio_buscar_titulo'),
+      moreDesc: secMap.get('rec_biblio_buscar_descripcion'),
+      moreButton: secMap.get('rec_biblio_buscar_boton'),
+      moreUrl: (secMap.get('rec_biblio_buscar_url') || '').trim(),
+    };
+
     return {
       hero,
+      texts,
       libros: mappedLibros,
       autores: mappedAutores,
     };

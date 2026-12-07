@@ -396,7 +396,6 @@ export async function loadBancoDatosPageData() {
         secMap.get('rec_banco_hero_titulo_01') || bancoDatosData.hero.title[0],
         secMap.get('rec_banco_hero_titulo_02') || bancoDatosData.hero.title[1],
       ],
-      highlight: secMap.get('rec_banco_hero_highlight') || bancoDatosData.hero.highlight,
       description: secMap.get('rec_banco_hero_descripcion') || bancoDatosData.hero.description,
       stats: [
         {
@@ -453,6 +452,10 @@ export async function loadBancoDatosPageData() {
       hero,
       datasets: mappedDatasets,
       filtros: bancoDatosData.filtros,
+      texts: {
+        placeholder: secMap.get('rec_banco_buscador_placeholder'),
+        resultsTitle: secMap.get('rec_banco_resultados_titulo'),
+      },
     };
   } catch (err) {
     console.error('Error cargando datos dinámicos de Banco de Datos:', err);

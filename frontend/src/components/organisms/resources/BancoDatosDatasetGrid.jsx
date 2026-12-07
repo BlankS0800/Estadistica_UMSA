@@ -6,6 +6,7 @@ import FormatBadge from '../../molecules/resources/FormatBadge';
 import StatisticalOverlay from '../../atoms/resources/StatisticalOverlay';
 
 export default function BancoDatosDatasetGrid({
+  resultsTitle,
   datasets,
   onSelectDataset,
   searchQuery,
@@ -14,7 +15,7 @@ export default function BancoDatosDatasetGrid({
   return (
     <>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <h2 className="text-3xl md:text-4xl font-black text-[#001d3d] uppercase tracking-tighter">Resultados</h2>
+        <h2 className="text-3xl md:text-4xl font-black text-[#001d3d] uppercase tracking-tighter">{resultsTitle || 'Resultados'}</h2>
         <div className="bg-slate-100 px-6 py-3 rounded-xl border border-slate-200 w-max">
           <p className="text-xs md:text-sm font-black uppercase tracking-widest text-[#001d3d]">{datasets.length} Encontrados</p>
         </div>

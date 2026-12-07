@@ -6,6 +6,7 @@ import BookCover from '../../atoms/resources/BookCover';
 import { buildLibraryUrl } from '../../../services/recursosBibliotecaData';
 
 export default function BooksCatalogGrid({
+  texts,
   paginatedBooks,
   filteredBooks,
   searchQuery,
@@ -20,7 +21,7 @@ export default function BooksCatalogGrid({
       <div className="flex items-end justify-between mb-10 border-b-2 border-slate-100 pb-4">
          <div>
            <h2 className="text-3xl md:text-4xl font-black text-[#001d3d] uppercase tracking-tighter flex items-center gap-4 mb-2">
-             <Library className="text-[#ea580c]" size={36}/> Libros Destacados
+             <Library className="text-[#ea580c]" size={36}/> {texts?.booksTitle || 'Libros Destacados'}
            </h2>
          </div>
          <div className="bg-slate-100 px-6 py-3 rounded-xl border border-slate-200 hidden md:block">

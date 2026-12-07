@@ -6,6 +6,7 @@ import RadarChartDeco from '../../atoms/resources/RadarChartDeco';
 
 
 export default function AuthorsDirectoryGrid({
+  texts,
   paginatedAuthors,
   filteredAuthors,
   libros,
@@ -20,9 +21,9 @@ export default function AuthorsDirectoryGrid({
       <div className="flex flex-col items-start md:flex-row md:items-end justify-between mb-10 border-b-2 border-slate-100 pb-4">
          <div>
            <h2 className="text-3xl md:text-4xl font-black text-[#001d3d] uppercase tracking-tighter mb-2 flex items-center gap-3">
-             <Users className="text-[#ea580c]" size={36}/> Índice de Autores
+             <Users className="text-[#ea580c]" size={36}/> {texts?.authorsTitle || 'Índice de Autores'}
            </h2>
-           <p className="text-base font-medium italic text-slate-500">Investigadores, estadísticos y entidades institucionales.</p>
+           <p className="text-base font-medium italic text-slate-500">{texts?.authorsSub || 'Investigadores, estadísticos y entidades institucionales.'}</p>
          </div>
          <div className="bg-slate-100 px-6 py-3 rounded-xl border border-slate-200 hidden md:block">
            <p className="text-sm font-black uppercase tracking-widest text-[#001d3d]">{filteredAuthors.length} Registros</p>

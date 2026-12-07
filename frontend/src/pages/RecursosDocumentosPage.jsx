@@ -33,10 +33,11 @@ export default function RecursosDocumentosPage() {
           documentos={data.documentos}
           categorias={data.categorias}
           sello={data.sello}
+          placeholder={data.texts?.placeholder}
         />
 
         {/* COLUMNA DERECHA: SIDEBAR DE KARDEX */}
-        <DocumentosSidebar kardexInfo={data.kardex} />
+        <DocumentosSidebar kardexInfo={data.kardex} texts={data.texts} />
 
       </main>
 

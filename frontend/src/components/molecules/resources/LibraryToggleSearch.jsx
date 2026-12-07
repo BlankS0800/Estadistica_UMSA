@@ -3,6 +3,7 @@ import { Search, BookCopy, UserCircle } from 'lucide-react';
 import StatisticalOverlay from '../../atoms/resources/StatisticalOverlay';
 
 export default function LibraryToggleSearch({
+  texts,
   activeTab,
   setActiveTab,
   searchQuery,
@@ -41,7 +42,7 @@ export default function LibraryToggleSearch({
             type="text" 
             value={searchQuery} 
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={activeTab === 'libros' ? "BUSCAR LIBRO O TEMA..." : "BUSCAR AUTOR O INSTITUCIÓN..."}
+            placeholder={activeTab === 'libros' ? (texts?.booksPlaceholder || 'BUSCAR LIBRO O TEMA...') : (texts?.authorsPlaceholder || 'BUSCAR AUTOR O INSTITUCIÓN...')}
             className="w-full bg-slate-50 border border-slate-100 rounded-xl py-3.5 pl-14 pr-5 text-sm font-black uppercase tracking-widest text-[#001d3d] focus:outline-none focus:bg-white focus:border-[#ea580c] transition-all shadow-inner"
           />
         </form>

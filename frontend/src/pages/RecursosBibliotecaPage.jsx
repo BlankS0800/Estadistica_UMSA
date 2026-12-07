@@ -24,6 +24,7 @@ export default function RecursosBibliotecaPage() {
   const [books, setBooks] = useState(LIBROS);
   const [authors, setAuthors] = useState(AUTORES);
   const [heroData, setHeroData] = useState(null);
+  const [texts, setTexts] = useState(null);
 
   const [currentPageBooks, setCurrentPageBooks] = useState(1);
   const [currentPageAuthors, setCurrentPageAuthors] = useState(1);
@@ -40,6 +41,7 @@ export default function RecursosBibliotecaPage() {
       if (data.libros) setBooks(data.libros);
       if (data.autores) setAuthors(data.autores);
       if (data.hero) setHeroData(data.hero);
+      if (data.texts) setTexts(data.texts);
     });
     return () => {
       isMounted = false;
@@ -113,6 +115,7 @@ export default function RecursosBibliotecaPage() {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           handleSimpleSearch={handleSimpleSearch}
+          texts={texts}
         />
 
         <AnimatePresence mode="wait">
@@ -126,6 +129,7 @@ export default function RecursosBibliotecaPage() {
               currentPageBooks={currentPageBooks}
               setCurrentPageBooks={setCurrentPageBooks}
               totalBooksPages={totalBooksPages}
+              texts={texts}
             />
           ) : (
             <AuthorsDirectoryGrid
@@ -137,6 +141,7 @@ export default function RecursosBibliotecaPage() {
               currentPageAuthors={currentPageAuthors}
               setCurrentPageAuthors={setCurrentPageAuthors}
               totalAuthorsPages={totalAuthorsPages}
+              texts={texts}
             />
           )}
         </AnimatePresence>
@@ -148,18 +153,18 @@ export default function RecursosBibliotecaPage() {
               <Library size={28} aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-black uppercase tracking-tighter text-[#001d3d] md:text-3xl">
-              ¿Buscas más libros?
+              {texts?.moreTitle || '¿Buscas más libros?'}
             </h3>
             <p className="mt-3 text-sm font-medium italic leading-relaxed text-slate-500 md:text-base">
-              Explora el catálogo completo de la Biblioteca de la Carrera de Estadística en el sistema oficial de Bibliotecas UMSA.
+              {texts?.moreDesc || 'Explora el catálogo completo de la Biblioteca de la Carrera de Estadística en el sistema oficial de Bibliotecas UMSA.'}
             </p>
             <a
-              href={UMSA_LIBRARY_MORE_URL}
+              href={/^(https?:\/\/|\/|mailto:)/i.test(texts?.moreUrl || '') ? texts.moreUrl : UMSA_LIBRARY_MORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-[#ea580c] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl transition-colors hover:bg-[#001d3d] sm:text-sm"
             >
-              <span>Buscar más libros en Biblioteca UMSA</span>
+              <span>{texts?.moreButton || 'Buscar más libros en Biblioteca UMSA'}</span>
               <ExternalLink size={18} aria-hidden="true" />
             </a>
           </div>

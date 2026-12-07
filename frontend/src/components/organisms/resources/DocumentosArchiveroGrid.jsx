@@ -10,7 +10,7 @@ const ICON_MAP = {
   FileSignature
 };
 
-export default function DocumentosArchiveroGrid({ documentos, categorias, sello }) {
+export default function DocumentosArchiveroGrid({ documentos, categorias, sello, placeholder }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [openCategories, setOpenCategories] = useState(categorias.map(c => c.name));
 
@@ -44,7 +44,7 @@ export default function DocumentosArchiveroGrid({ documentos, categorias, sello 
             type="text" 
             value={searchQuery} 
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="ESCRIBA EL NOMBRE DEL FORMULARIO O REGLAMENTO..."
+            placeholder={placeholder || 'ESCRIBA EL NOMBRE DEL FORMULARIO O REGLAMENTO...'}
             className="w-full bg-slate-50 border border-slate-100 rounded-[1.5rem] py-5 pl-16 pr-6 text-base font-black uppercase tracking-widest text-[#001d3d] focus:outline-none focus:bg-white focus:border-[#ea580c] transition-all"
           />
         </div>

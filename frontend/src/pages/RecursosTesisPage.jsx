@@ -50,6 +50,7 @@ export default function RecursosTesisPage() {
       <main className="max-w-[1400px] mx-auto px-6 py-12 relative z-20">
         <TesisSearchBar
           activeTab="general"
+          placeholder={data.texts?.placeholder}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
         />
@@ -63,18 +64,18 @@ export default function RecursosTesisPage() {
               <GraduationCap size={28} aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-black uppercase tracking-tighter text-[#001d3d] md:text-3xl">
-              ¿Buscas más tesis?
+              {data.texts?.moreTitle || '¿Buscas más tesis?'}
             </h3>
             <p className="mt-3 text-sm font-medium italic leading-relaxed text-slate-500 md:text-base">
-              Consulta el repositorio completo de Cyber-Tesis y trabajos de grado en el portal oficial de la Carrera de Estadística UMSA.
+              {data.texts?.moreDesc || 'Consulta el repositorio completo de Cyber-Tesis y trabajos de grado en el portal oficial de la Carrera de Estadística UMSA.'}
             </p>
             <a
-              href={UMSA_CYBER_TESIS_URL}
+              href={/^(https?:\/\/|\/|mailto:)/i.test(data.texts?.moreUrl || '') ? data.texts.moreUrl : UMSA_CYBER_TESIS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-[#ea580c] px-8 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl transition-colors hover:bg-[#001d3d] sm:text-sm"
             >
-              <span>Ver más tesis en Cyber-Tesis UMSA</span>
+              <span>{data.texts?.moreButton || 'Ver más tesis en Cyber-Tesis UMSA'}</span>
               <ExternalLink size={18} aria-hidden="true" />
             </a>
           </div>
