@@ -133,11 +133,35 @@ export async function loadCurriculumPageData() {
       }),
     }
 
+    const pad = (i) => String(i + 1).padStart(2, '0')
+    const dynElectivesMeta = {
+      ...electivesMeta,
+      title: [
+        secMap.get('malla_optativas_titulo_01') || electivesMeta.title[0],
+        secMap.get('malla_optativas_titulo_02') || electivesMeta.title[1],
+      ],
+    }
+    const dynElectivesAreas = electivesAreas.map((area, ai) => ({
+      ...area,
+      title: secMap.get(`malla_area${pad(ai)}_nombre`) || area.title,
+      items: area.items.map((item, ii) => {
+        const k = `malla_area${pad(ai)}_materia_${pad(ii)}`
+        return {
+          ...item,
+          id: secMap.get(`${k}_sigla`) || item.id,
+          n: secMap.get(`${k}_nombre`) || item.n,
+          ht: Number(secMap.get(`${k}_horas`)) || item.ht,
+        }
+      }),
+    }))
+
     const validMaterias = Array.isArray(subjects) && subjects.length > 0 ? subjects : fallbackMaterias
 
     return {
       hero: dynamicHero,
       ciclosMeta: dynamicCiclosMeta,
+      electivesMeta: dynElectivesMeta,
+      electivesAreas: dynElectivesAreas,
       planes: Array.isArray(plans) && plans.length > 0 ? plans : [
         { idPlanEstudio: 1, nombrePlan: 'Plan Antiguo' },
         { idPlanEstudio: 2, nombrePlan: 'Plan Nuevo' },

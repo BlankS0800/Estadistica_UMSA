@@ -142,125 +142,52 @@ export async function loadGraduationPageData() {
   try {
     const sections = await seccionPaginaApi.list('/pregrado/modalidades-graduacion').catch(() => [])
     const secMap = buildSectionMap(sections)
+    const t = (key, fallback) => secMap.get(key) || fallback
+    const pad = (i) => String(i + 1).padStart(2, '0')
 
     const hero = {
       ...graduationHero,
-      eyebrow: secMap.get('graduacion_hero_badge') || graduationHero.eyebrow,
+      eyebrow: t('graduacion_hero_badge', graduationHero.eyebrow),
       title: [
-        secMap.get('graduacion_hero_titulo_01') || graduationHero.title[0],
-        secMap.get('graduacion_hero_titulo_02') || graduationHero.title[1],
-        secMap.get('graduacion_hero_titulo_03') || '',
+        t('graduacion_hero_titulo_01', graduationHero.title[0]),
+        t('graduacion_hero_titulo_02', graduationHero.title[1]),
       ],
+      highlights: graduationHero.highlights.map((item, i) =>
+        t(`graduacion_hero_destacado_${pad(i)}`, item),
+      ),
     }
-
-    const workshop = {
-      ...graduationWorkshop,
-      badge: secMap.get('graduacion_taller_badge') || graduationWorkshop.badge,
-      title: [
-        secMap.get('graduacion_taller_titulo') || graduationWorkshop.title[0],
-        graduationWorkshop.title[1],
-      ],
-      description: secMap.get('graduacion_taller_subtitulo') || graduationWorkshop.description,
-      ctaLabel: secMap.get('graduacion_taller_cta_label') || graduationWorkshop.ctaLabel,
-      ctaHref: secMap.get('graduacion_taller_cta_href') || graduationWorkshop.ctaHref,
-    }
-
-    const dynSteps = [
-      {
-        ...processSteps[0],
-        title: secMap.get('graduacion_paso1_title') || processSteps[0].title,
-        desc: secMap.get('graduacion_paso1_desc') || processSteps[0].desc,
-      },
-      {
-        ...processSteps[1],
-        title: secMap.get('graduacion_paso2_title') || processSteps[1].title,
-        desc: secMap.get('graduacion_paso2_desc') || processSteps[1].desc,
-      },
-      {
-        ...processSteps[2],
-        title: secMap.get('graduacion_paso3_title') || processSteps[2].title,
-        desc: secMap.get('graduacion_paso3_desc') || processSteps[2].desc,
-      },
-      {
-        ...processSteps[3],
-        title: secMap.get('graduacion_paso4_title') || processSteps[3].title,
-        desc: secMap.get('graduacion_paso4_desc') || processSteps[3].desc,
-      },
-    ]
 
     const dynModalitiesMeta = {
       ...graduationModalitiesMeta,
-      tag: secMap.get('graduacion_modalidades_tag') || graduationModalitiesMeta.tag,
-      title: secMap.get('graduacion_modalidades_title') || graduationModalitiesMeta.title,
-      sub: secMap.get('graduacion_modalidades_sub') || graduationModalitiesMeta.sub,
-      ctaLabel: secMap.get('graduacion_modalidades_cta_label') || graduationModalitiesMeta.ctaLabel,
+      tag: t('graduacion_vias_etiqueta', graduationModalitiesMeta.tag),
+      title: t('graduacion_vias_titulo', graduationModalitiesMeta.title),
+      sub: t('graduacion_vias_subtitulo', graduationModalitiesMeta.sub),
+    }
+
+    const modalityKeys = {
+      tesis: 'tesis',
+      trabajo_dirigido: 'dirigido',
+      proyecto: 'proyecto',
+      excelencia: 'excelencia',
     }
 
     const dynModalities = graduationModalities.map((m) => {
-      if (m.id === 'tesis') {
-        const points = [
-          secMap.get('graduacion_mod_tesis_p1'),
-          secMap.get('graduacion_mod_tesis_p2'),
-          secMap.get('graduacion_mod_tesis_p3'),
-        ].filter(Boolean)
-        return {
-          ...m,
-          title: secMap.get('graduacion_mod_tesis_title') || m.title,
-          tag: secMap.get('graduacion_mod_tesis_tag') || m.tag,
-          desc: secMap.get('graduacion_mod_tesis_desc') || m.desc,
-          points: points.length > 0 ? points : m.points,
-        }
+      const k = `graduacion_${modalityKeys[m.id] ?? m.id}`
+      return {
+        ...m,
+        tag: t(`${k}_etiqueta`, m.tag),
+        title: t(`${k}_titulo`, m.title),
+        desc: t(`${k}_descripcion`, m.desc),
+        points: m.points.map((point, i) => t(`${k}_punto_${pad(i)}`, point)),
+        ctaLabel: t(`${k}_boton_texto`, graduationModalitiesMeta.ctaLabel),
+        ctaUrl: (secMap.get(`${k}_boton_url`) || '').trim(),
       }
-      if (m.id === 'trabajo_dirigido') {
-        const points = [
-          secMap.get('graduacion_mod_tdir_p1'),
-          secMap.get('graduacion_mod_tdir_p2'),
-          secMap.get('graduacion_mod_tdir_p3'),
-        ].filter(Boolean)
-        return {
-          ...m,
-          title: secMap.get('graduacion_mod_tdir_title') || m.title,
-          tag: secMap.get('graduacion_mod_tdir_tag') || m.tag,
-          desc: secMap.get('graduacion_mod_tdir_desc') || m.desc,
-          points: points.length > 0 ? points : m.points,
-        }
-      }
-      if (m.id === 'proyecto') {
-        const points = [
-          secMap.get('graduacion_mod_proy_p1'),
-          secMap.get('graduacion_mod_proy_p2'),
-          secMap.get('graduacion_mod_proy_p3'),
-        ].filter(Boolean)
-        return {
-          ...m,
-          title: secMap.get('graduacion_mod_proy_title') || m.title,
-          tag: secMap.get('graduacion_mod_proy_tag') || m.tag,
-          desc: secMap.get('graduacion_mod_proy_desc') || m.desc,
-          points: points.length > 0 ? points : m.points,
-        }
-      }
-      if (m.id === 'excelencia') {
-        const points = [
-          secMap.get('graduacion_mod_exce_p1'),
-          secMap.get('graduacion_mod_exce_p2'),
-          secMap.get('graduacion_mod_exce_p3'),
-        ].filter(Boolean)
-        return {
-          ...m,
-          title: secMap.get('graduacion_mod_exce_title') || m.title,
-          tag: secMap.get('graduacion_mod_exce_tag') || m.tag,
-          desc: secMap.get('graduacion_mod_exce_desc') || m.desc,
-          points: points.length > 0 ? points : m.points,
-        }
-      }
-      return m
     })
-
 
     return {
       hero,
-      workshop,
-      processSteps: dynSteps,
+      workshop: graduationWorkshop,
+      processSteps,
       modalitiesMeta: dynModalitiesMeta,
       modalities: dynModalities,
     }

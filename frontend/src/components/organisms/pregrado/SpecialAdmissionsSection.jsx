@@ -117,7 +117,7 @@ function SpecialAdmissionsSection({ header, modalities, meta }) {
                 )}
                 {activeModality.hasTable && (
                 <button className="flex items-center gap-2 rounded-lg border-2 border-slate-200 bg-white px-8 py-3 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-[#001d3d] shadow-sm transition-colors hover:border-[#001d3d]" type="button">
-                  Descargar tabla de plazas
+                  {meta.tableCtaLabel || 'Descargar tabla de plazas'}
                 </button>
                 )}
               </div>

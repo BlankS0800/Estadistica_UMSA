@@ -350,103 +350,66 @@ export async function loadAdmissionsPageData() {
     ])
 
     const secMap = buildSectionMap(sections)
+    const t = (key, fallback) => secMap.get(key) || fallback
+    const list = (prefix, defaults) =>
+      defaults.map((item, i) => t(`${prefix}_${String(i + 1).padStart(2, '0')}`, item))
 
     const hero = {
       ...admissionsHero,
-      badge: secMap.get('admisiones_hero_badge') || admissionsHero.badge,
+      badge: t('admisiones_hero_badge', admissionsHero.badge),
       title: [
-        secMap.get('admisiones_hero_titulo_01') || admissionsHero.title[0],
-        secMap.get('admisiones_hero_titulo_02') || admissionsHero.title[1],
-        secMap.get('admisiones_hero_titulo_03') || admissionsHero.title[2],
+        t('admisiones_hero_titulo_01', admissionsHero.title[0]),
+        t('admisiones_hero_titulo_02', admissionsHero.title[1]),
+        t('admisiones_hero_titulo_03', admissionsHero.title[2]),
       ],
-      description: secMap.get('admisiones_hero_descripcion') || admissionsHero.description,
+      description: t('admisiones_hero_descripcion', admissionsHero.description),
       stats: {
         ...admissionsHero.stats,
-        value: secMap.get('admisiones_hero_cupos') || admissionsHero.stats.value,
+        label: t('admisiones_hero_cupos_etiqueta', admissionsHero.stats.label),
+        value: t('admisiones_hero_cupos', admissionsHero.stats.value),
+        channels: list('admisiones_hero_canal', admissionsHero.stats.channels),
       },
     }
 
     const regular = {
       ...regularAdmissions,
-      tag: secMap.get('admisiones_modalidades_tag') || regularAdmissions.tag,
-      title: secMap.get('admisiones_modalidades_titulo') || regularAdmissions.title,
-      sub: secMap.get('admisiones_modalidades_subtitulo') || regularAdmissions.sub,
-      cards: regularAdmissions.cards.map((c, idx) => {
-        if (idx === 0) {
-          return {
-            ...c,
-            badge: secMap.get('admision_psa_badge') || c.badge,
-            title: secMap.get('admision_psa_title') || c.title,
-            description: secMap.get('admision_psa_desc') || c.description,
-            topics: [
-              secMap.get('admision_psa_topic1') || c.topics[0],
-              secMap.get('admision_psa_topic2') || c.topics[1],
-              secMap.get('admision_psa_topic3') || c.topics[2],
-              secMap.get('admision_psa_topic4') || c.topics[3],
-            ],
-            cta: {
-              label: secMap.get('admision_psa_cta_label') || c.cta.label,
-              href: secMap.get('admision_psa_cta_href') || c.cta.href,
-            },
-          }
+      tag: t('admisiones_regulares_etiqueta', regularAdmissions.tag),
+      title: t('admisiones_regulares_titulo', regularAdmissions.title),
+      sub: t('admisiones_regulares_subtitulo', regularAdmissions.sub),
+      cards: regularAdmissions.cards.map((c) => {
+        const k = `admisiones_${c.id}`
+        return {
+          ...c,
+          badge: t(`${k}_etiqueta`, c.badge),
+          title: t(`${k}_titulo`, c.title),
+          description: t(`${k}_descripcion`, c.description),
+          cta: {
+            label: t(`${k}_boton_texto`, c.cta.label),
+            href: t(`${k}_boton_url`, c.cta.href),
+          },
         }
-        if (idx === 1) {
-          return {
-            ...c,
-            badge: secMap.get('admision_preu_badge') || c.badge,
-            title: secMap.get('admision_preu_title') || c.title,
-            description: secMap.get('admision_preu_desc') || c.description,
-            highlights: [
-              secMap.get('admision_preu_hl1') || c.highlights[0],
-              secMap.get('admision_preu_hl2') || c.highlights[1],
-            ],
-            cta: {
-              label: secMap.get('admision_preu_cta_label') || c.cta.label,
-              href: secMap.get('admision_preu_cta_href') || c.cta.href,
-            },
-          }
-        }
-        return c
       }),
     }
 
     const special = {
       ...specialAdmissions,
-      tag: secMap.get('admisiones_especiales_tag') || specialAdmissions.tag,
-      title: secMap.get('admisiones_especiales_titulo') || specialAdmissions.title,
-      sub: secMap.get('admisiones_especiales_subtitulo') || specialAdmissions.sub,
-    }
-
-    const reqItems = [
-      secMap.get('admision_req_item1'),
-      secMap.get('admision_req_item2'),
-      secMap.get('admision_req_item3'),
-      secMap.get('admision_req_item4'),
-      secMap.get('admision_req_item5'),
-      secMap.get('admision_req_item6'),
-    ].filter(Boolean)
-
-    const requirements = {
-      ...generalRequirements,
-      title: [
-        secMap.get('admisiones_requisitos_titulo')?.split(' ')[0] || generalRequirements.title[0],
-        secMap.get('admisiones_requisitos_titulo')?.split(' ').slice(1).join(' ') || generalRequirements.title[1],
-      ],
-      description: secMap.get('admisiones_requisitos_descripcion') || generalRequirements.description,
-      items: reqItems.length > 0 ? reqItems : generalRequirements.items,
+      tag: t('admisiones_especial_etiqueta', specialAdmissions.tag),
+      title: t('admisiones_especial_titulo', specialAdmissions.title),
+      sub: t('admisiones_especial_subtitulo', specialAdmissions.sub),
     }
 
     const dynSpecialMeta = {
       ...specialMeta,
-      title: secMap.get('admision_esp_title')
-        ? secMap.get('admision_esp_title').split(' ')
-        : specialMeta.title,
-      entity: secMap.get('admision_esp_sub') || specialMeta.entity,
+      entity: t('admisiones_especial_entidad', specialMeta.entity),
+      title: [
+        t('admisiones_especial_panel_titulo_01', specialMeta.title[0]),
+        t('admisiones_especial_panel_titulo_02', specialMeta.title[1]),
+      ],
     }
 
     const keyPrefix = {
       paralelas: 'paralelas',
-      profesionales: 'profesional',
+      profesionales: 'profesionales',
       cambio_carrera: 'cambio',
       traspasos_ext: 'traspaso',
       olimpiadas: 'olimpiadas',
@@ -456,33 +419,30 @@ export async function loadAdmissionsPageData() {
     }
 
     const dynSpecialModalities = specialModalities.map((item) => {
-      const k = `admision_esp_${keyPrefix[item.id] ?? item.id}`
-      const listFrom = (suffix, defaults, max) =>
-        Array.from({ length: Math.max(defaults.length, max) }, (_, i) =>
-          secMap.get(`${k}_${suffix}${i + 1}`) || defaults[i],
-        ).filter(Boolean)
-
+      const k = `admisiones_${keyPrefix[item.id] ?? item.id}`
       return {
         ...item,
-        title: secMap.get(`${k}_title`) || item.title,
-        desc: secMap.get(`${k}_desc`) || item.desc,
-        folder: secMap.get(`${k}_folder`) || item.folder,
-        horario: secMap.get(`${k}_horario`) || item.horario,
-        reqs: listFrom('req', item.reqs, 6),
-        proc: listFrom('proc', item.proc, 5),
+        title: t(`${k}_titulo`, item.title),
+        desc: t(`${k}_descripcion`, item.desc),
+        folder: item.folder ? t(`${k}_carpeta`, item.folder) : item.folder,
+        horario: item.horario ? t(`${k}_horario`, item.horario) : item.horario,
+        reqs: list(`${k}_requisito`, item.reqs).filter(Boolean),
+        proc: list(`${k}_proceso`, item.proc).filter(Boolean),
         cta: item.cta
           ? {
-              label: secMap.get(`${k}_cta_label`) || item.cta.label,
-              href: secMap.get(`${k}_cta_href`) || item.cta.href,
+              label: t(`${k}_boton_texto`, item.cta.label),
+              href: t(`${k}_boton_url`, item.cta.href),
             }
           : undefined,
       }
     })
 
-    let timeline = admissionsTimeline
+    const baseTimeline = admissionsTimeline
+
+    let timeline = baseTimeline
     if (convocatorias && convocatorias.length > 0) {
       timeline = {
-        ...admissionsTimeline,
+        ...baseTimeline,
         periods: convocatorias.map((c, idx) => ({
           id: `conv-${c.idConvocatoria}`,
           badge: idx === 0 ? 'Primera convocatoria' : 'Segunda convocatoria',
@@ -509,7 +469,7 @@ export async function loadAdmissionsPageData() {
       }
     }
 
-    return { hero, regular, special, requirements, timeline, specialModalities: dynSpecialModalities, specialMeta: dynSpecialMeta }
+    return { hero, regular, special, requirements: generalRequirements, timeline, specialModalities: dynSpecialModalities, specialMeta: dynSpecialMeta }
   } catch (err) {
     console.error('Error cargando admisiones dinámicas:', err)
     return {

@@ -5,8 +5,8 @@ import CurriculumCiclosSection from '../components/organisms/pregrado/Curriculum
 import {
   curriculumHero as defaultHero,
   defaultCiclosMeta,
-  electivesAreas,
-  electivesMeta,
+  electivesAreas as defaultElectivesAreas,
+  electivesMeta as defaultElectivesMeta,
   loadCurriculumPageData,
 } from '../services/pregradoCurriculumData'
 
@@ -14,6 +14,9 @@ function PregradoCurriculumPage() {
   const [hero, setHero] = useState(defaultHero)
   const [ciclosMeta, setCiclosMeta] = useState(defaultCiclosMeta)
   const [materias, setMaterias] = useState([])
+  const [planes, setPlanes] = useState([])
+  const [electivesMeta, setElectivesMeta] = useState(defaultElectivesMeta)
+  const [electivesAreas, setElectivesAreas] = useState(defaultElectivesAreas)
   const [selectedPlanId, setSelectedPlanId] = useState(2) // Plan Nuevo por defecto
 
   useEffect(() => {
@@ -23,7 +26,10 @@ function PregradoCurriculumPage() {
         if (!isMounted) return
         if (data.hero) setHero(data.hero)
         if (data.ciclosMeta) setCiclosMeta(data.ciclosMeta)
+        if (data.electivesMeta) setElectivesMeta(data.electivesMeta)
+        if (data.electivesAreas) setElectivesAreas(data.electivesAreas)
         if (data.planes && data.planes.length > 0) {
+          setPlanes(data.planes)
           // Si existe el plan con ID 2 (Plan Nuevo), usarlo, sino el primero
           const planNuevo = data.planes.find((p) => p.idPlanEstudio === 2 || p.nombrePlan.toLowerCase().includes('nuevo'))
           setSelectedPlanId(planNuevo ? planNuevo.idPlanEstudio : data.planes[0].idPlanEstudio)
@@ -41,7 +47,7 @@ function PregradoCurriculumPage() {
     }
   }, [])
 
-  // Solo se muestran las materias del plan de estudios vigente (Plan Nuevo)
+  // Se muestran las materias del plan seleccionado (Plan Nuevo por defecto)
   const materiasFiltradas = useMemo(() => {
     if (!selectedPlanId || materias.length === 0) return materias
     return materias.filter((m) => {
@@ -65,6 +71,9 @@ function PregradoCurriculumPage() {
             ciclosMeta={ciclosMeta}
             electivesAreas={electivesAreas}
             electivesMeta={electivesMeta}
+            planes={planes}
+            selectedPlanId={selectedPlanId}
+            onSelectPlan={setSelectedPlanId}
           />
         </div>
       </div>

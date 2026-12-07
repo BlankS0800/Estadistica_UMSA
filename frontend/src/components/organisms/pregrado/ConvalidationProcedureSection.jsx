@@ -25,7 +25,7 @@ function ConvalidationProcedureSection({ section, visuals }) {
         </div>
 
         <div className="md:w-2/3">
-          <h4 className="mb-6 border-b border-slate-100 pb-4 text-base md:text-xl font-black uppercase tracking-wide text-[#001d3d]">Requisitos para trámite manual</h4>
+          <h4 className="mb-6 border-b border-slate-100 pb-4 text-base md:text-xl font-black uppercase tracking-wide text-[#001d3d]">{section.requirementsTitle}</h4>
           <div className="grid gap-6 sm:grid-cols-2">
             {section.requirements.map((requirement, index) => (
               <div key={requirement} className="group flex items-start gap-4 rounded-2xl border border-slate-100 bg-[#f8fafc] p-5 transition-colors hover:border-blue-200">

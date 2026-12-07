@@ -44,6 +44,7 @@ export const convalidationProcedure = {
     'Formulario de Convalidación adquirido en Caja Universitaria.',
     'Presentar documentación en folder oficial de la Carrera.',
   ],
+  requirementsTitle: 'Requisitos para trámite manual',
   icon: BookOpen,
 }
 
@@ -64,42 +65,46 @@ export async function loadConvalidationPageData() {
   try {
     const sections = await seccionPaginaApi.list('/pregrado/convalidaciones').catch(() => [])
     const secMap = buildSectionMap(sections)
+    const t = (key, fallback) => secMap.get(key) || fallback
 
     const hero = {
       ...convalidationHero,
-      eyebrow: secMap.get('convalidacion_hero_eyebrow') || convalidationHero.eyebrow,
+      eyebrow: t('convalidacion_hero_eyebrow', convalidationHero.eyebrow),
       title: [
-        secMap.get('convalidacion_hero_titulo_01') || convalidationHero.title[0],
-        secMap.get('convalidacion_hero_titulo_02') || convalidationHero.title[1],
+        t('convalidacion_hero_titulo_01', convalidationHero.title[0]),
+        t('convalidacion_hero_titulo_02', convalidationHero.title[1]),
       ],
       highlights: [
-        secMap.get('convalidacion_hero_highlight_01') || convalidationHero.highlights[0],
-        secMap.get('convalidacion_hero_highlight_02') || convalidationHero.highlights[1],
+        t('convalidacion_hero_highlight_01', convalidationHero.highlights[0]),
+        t('convalidacion_hero_highlight_02', convalidationHero.highlights[1]),
       ],
     }
 
     const table = {
       ...convalidationTable,
-      tag: secMap.get('convalidacion_mapeo_tag') || convalidationTable.tag,
-      title: secMap.get('convalidacion_mapeo_titulo') || convalidationTable.title,
-      sub: secMap.get('convalidacion_mapeo_subtitulo') || convalidationTable.sub,
+      tag: t('convalidacion_tabla_etiqueta', convalidationTable.tag),
+      title: t('convalidacion_tabla_titulo', convalidationTable.title),
+      sub: t('convalidacion_tabla_subtitulo', convalidationTable.sub),
       imageUrl: resolveMediaUrl(secMap.get('convalidacion_tabla_imagen')) || convalidationTable.imageUrl,
-      downloadLabel: secMap.get('convalidacion_cta_label') || convalidationTable.downloadLabel,
+      downloadLabel: t('convalidacion_tabla_boton', convalidationTable.downloadLabel),
+      emptyText: t('convalidacion_tabla_vacio', convalidationTable.emptyText),
     }
-
-    const pasos = [1, 2, 3, 4, 5, 6]
-      .map((n) => secMap.get(`convalidacion_paso_${n}`))
-      .filter(Boolean)
 
     const procedure = {
       ...convalidationProcedure,
-      tag: secMap.get('convalidacion_procedimiento_tag') || convalidationProcedure.tag,
+      tag: t('convalidacion_procedimiento_etiqueta', convalidationProcedure.tag),
       title: [
-        secMap.get('convalidacion_procedimiento_titulo') || convalidationProcedure.title[0],
-        secMap.get('convalidacion_procedimiento_subtitulo') || convalidationProcedure.title[1],
+        t('convalidacion_procedimiento_titulo', convalidationProcedure.title[0]),
+        t('convalidacion_procedimiento_subtitulo', convalidationProcedure.title[1]),
       ],
-      description: secMap.get('convalidacion_procedimiento_descripcion') || convalidationProcedure.description,
-      requirements: pasos.length > 0 ? pasos : convalidationProcedure.requirements,
+      description: t('convalidacion_procedimiento_descripcion', convalidationProcedure.description),
+      requirementsTitle: t(
+        'convalidacion_procedimiento_requisitos_titulo',
+        convalidationProcedure.requirementsTitle,
+      ),
+      requirements: convalidationProcedure.requirements
+        .map((item, i) => t(`convalidacion_requisito_${String(i + 1).padStart(2, '0')}`, item))
+        .filter(Boolean),
     }
 
     return { hero, table, procedure }

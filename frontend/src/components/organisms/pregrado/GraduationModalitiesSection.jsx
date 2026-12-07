@@ -1,6 +1,10 @@
+import { resolveMediaUrl } from '../../../services/carouselUtils'
 import StatisticalSeal from '../../atoms/data/StatisticalSeal'
 import PregradoSectionHeader from '../../molecules/pregrado/PregradoSectionHeader'
 import { CheckCircle2 } from 'lucide-react'
+
+// Solo se aceptan enlaces http(s), mailto o rutas internas.
+const safeUrl = /^(https?:\/\/|\/(?!\/)|mailto:)/i
 
 function GraduationModalitiesSection({ meta, modalities }) {
   return (
@@ -47,9 +51,20 @@ function GraduationModalitiesSection({ meta, modalities }) {
               </ul>
             </div>
 
-            <button className="group/btn relative z-10 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-100 bg-[#f8fafc] py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-[#001d3d] transition-all hover:bg-[#001d3d] hover:text-white" type="button">
-              {meta.ctaLabel} <meta.ctaIcon size={14} className="group-hover/btn:animate-bounce" />
-            </button>
+            {safeUrl.test(modality.ctaUrl ?? '') ? (
+              <a
+                href={resolveMediaUrl(modality.ctaUrl)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/btn relative z-10 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-100 bg-[#f8fafc] py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-[#001d3d] transition-all hover:bg-[#001d3d] hover:text-white"
+              >
+                {modality.ctaLabel ?? meta.ctaLabel} <meta.ctaIcon size={14} className="group-hover/btn:animate-bounce" />
+              </a>
+            ) : (
+              <button className="group/btn relative z-10 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-100 bg-[#f8fafc] py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-[#001d3d] transition-all hover:bg-[#001d3d] hover:text-white" type="button">
+                {modality.ctaLabel ?? meta.ctaLabel} <meta.ctaIcon size={14} className="group-hover/btn:animate-bounce" />
+              </button>
+            )}
           </article>
           )
         })}

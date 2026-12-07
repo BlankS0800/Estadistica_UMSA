@@ -1,15 +1,10 @@
 import {
-  Activity,
   BadgeCheck,
-  Briefcase,
   Calculator,
   CheckCircle2,
-  Cpu,
   Database,
   GraduationCap,
   Microscope,
-  Network,
-  ShieldCheck,
   Sigma,
   TrendingUp,
   Binary,
@@ -25,39 +20,6 @@ export const pregradoHero = {
   imageUrl:
     '/images/pregrado/pregrado_hero.jpg',
   primaryCta: { label: 'Ver plan de estudios', href: '/pregrado/malla-curricular' },
-  secondaryCta: { label: 'Perfil del postulante', href: '/pregrado/perfil-profesional' },
-}
-
-export const applicantProfile = {
-  tag: 'Aptitud',
-  title: 'Vocación y Aptitudes',
-  sub: 'Buscamos mentes inquietas con base ética, curiosidad intelectual y capacidad para resolver problemas lógicos en escenarios reales.',
-  cards: [
-    {
-      title: 'Razonamiento Analítico',
-      description: 'Inclinación por matemáticas, abstracción y comprensión de fenómenos aleatorios.',
-      icon: Calculator,
-      colorClass: 'text-blue-600 bg-blue-50',
-    },
-    {
-      title: 'DNA Tecnológico',
-      description: 'Interés en programación, automatización y software especializado para analítica.',
-      icon: Cpu,
-      colorClass: 'text-[#ea580c] bg-orange-50',
-    },
-    {
-      title: 'Visión Interdisciplinaria',
-      description: 'Capacidad para traducir necesidades reales a modelos cuantitativos robustos.',
-      icon: Network,
-      colorClass: 'text-teal-600 bg-teal-50',
-    },
-    {
-      title: 'Compromiso Ético',
-      description: 'Responsabilidad y cuidado en el manejo de información sensible y datos públicos.',
-      icon: ShieldCheck,
-      colorClass: 'text-indigo-600 bg-indigo-50',
-    },
-  ],
 }
 
 export const graduateCompetencies = {
@@ -255,12 +217,6 @@ export const occupationalField = {
   },
 }
 
-export const pregradoStats = [
-  { icon: Activity, label: 'Dinámica laboral', value: '92%' },
-  { icon: Briefcase, label: 'Sectores de impacto', value: '12+' },
-  { icon: Database, label: 'Cursos cuantitativos', value: '40+' },
-]
-
 function buildSectionMap(sections) {
   const map = {}
   if (Array.isArray(sections)) {
@@ -293,25 +249,6 @@ export async function loadProfilePageData() {
         ...pregradoHero.primaryCta,
         label: secMap.get('perfil_hero_cta_principal') || pregradoHero.primaryCta.label,
       },
-      secondaryCta: {
-        ...pregradoHero.secondaryCta,
-        label: secMap.get('perfil_hero_cta_secundario') || pregradoHero.secondaryCta.label,
-      },
-    }
-
-    const applicant = {
-      ...applicantProfile,
-      tag: secMap.get('perfil_aptitud_etiqueta') || applicantProfile.tag,
-      title: secMap.get('perfil_aptitud_titulo') || applicantProfile.title,
-      sub: secMap.get('perfil_aptitud_subtitulo') || applicantProfile.sub,
-      cards: applicantProfile.cards.map((card, idx) => {
-        const num = String(idx + 1).padStart(2, '0')
-        return {
-          ...card,
-          title: secMap.get(`perfil_aptitud_card_${num}_titulo`) || card.title,
-          description: secMap.get(`perfil_aptitud_card_${num}_desc`) || card.description,
-        }
-      }),
     }
 
     const competencies = {
@@ -324,6 +261,21 @@ export async function loadProfilePageData() {
         title: secMap.get('perfil_competencias_grado_titulo') || graduateCompetencies.degree.title,
         subtitle: secMap.get('perfil_competencias_grado_subtitulo') || graduateCompetencies.degree.subtitle,
       },
+      accordions: graduateCompetencies.accordions.map((item, idx) => {
+        const num = String(idx + 1).padStart(2, '0')
+        return {
+          ...item,
+          title: secMap.get(`perfil_competencias_tarjeta_${num}_titulo`) || item.title,
+          bullets: item.bullets.map((bullet, bIdx) => {
+            const bNum = String(bIdx + 1).padStart(2, '0')
+            return {
+              ...bullet,
+              title: secMap.get(`perfil_competencias_tarjeta_${num}_punto_${bNum}_titulo`) || bullet.title,
+              text: secMap.get(`perfil_competencias_tarjeta_${num}_punto_${bNum}_texto`) || bullet.text,
+            }
+          }),
+        }
+      }),
     }
 
     const career = {
@@ -348,45 +300,35 @@ export async function loadProfilePageData() {
       }),
     }
 
+    const pad = (i) => String(i + 1).padStart(2, '0')
     const field = {
       ...occupationalField,
       tag: secMap.get('perfil_campo_etiqueta') || occupationalField.tag,
       title: secMap.get('perfil_campo_titulo') || occupationalField.title,
-      cta: {
-        ...occupationalField.cta,
-        title: secMap.get('perfil_campo_cta_titulo') || occupationalField.cta.title,
-        buttonLabel: secMap.get('perfil_campo_cta_boton') || occupationalField.cta.buttonLabel,
-      },
+      sectors: Object.fromEntries(
+        Object.entries(occupationalField.sectors).map(([name, items], si) => [
+          secMap.get(`perfil_campo_sector_${pad(si)}_nombre`) || name,
+          items.map((item, ii) => {
+            const k = `perfil_campo_sector_${pad(si)}_item_${pad(ii)}`
+            return {
+              ...item,
+              name: secMap.get(`${k}_nombre`) || item.name,
+              line: secMap.get(`${k}_linea`) || item.line,
+              description: secMap.get(`${k}_descripcion`) || item.description,
+            }
+          }),
+        ]),
+      ),
     }
 
-    const stats = [
-      {
-        ...pregradoStats[0],
-        value: secMap.get('perfil_stats_01_valor') || pregradoStats[0].value,
-        label: secMap.get('perfil_stats_01_etiqueta') || pregradoStats[0].label,
-      },
-      {
-        ...pregradoStats[1],
-        value: secMap.get('perfil_stats_02_valor') || pregradoStats[1].value,
-        label: secMap.get('perfil_stats_02_etiqueta') || pregradoStats[1].label,
-      },
-      {
-        ...pregradoStats[2],
-        value: secMap.get('perfil_stats_03_valor') || pregradoStats[2].value,
-        label: secMap.get('perfil_stats_03_etiqueta') || pregradoStats[2].label,
-      },
-    ]
-
-    return { hero, applicant, competencies, career, field, stats }
+    return { hero, competencies, career, field }
   } catch (err) {
     console.error('Error cargando datos de perfil:', err)
     return {
       hero: pregradoHero,
-      applicant: applicantProfile,
       competencies: graduateCompetencies,
       career: careerOutcomes,
       field: occupationalField,
-      stats: pregradoStats,
     }
   }
 }

@@ -32,6 +32,9 @@ export default function CurriculumCiclosSection({
   ciclosMeta = null,
   electivesAreas = [],
   electivesMeta = { title: ['Materias Optativas', 'Especialización de Perfil'] },
+  planes = [],
+  selectedPlanId = null,
+  onSelectPlan = () => {},
 }) {
   const buttonText = ciclosMeta?.buttonText || 'Descargar Malla (JPG)'
   const imageUrl = ciclosMeta?.imageUrl || '/images/pregrado/malla_curricular.jpg'
@@ -53,8 +56,27 @@ export default function CurriculumCiclosSection({
 
   return (
     <section className="mx-auto max-w-[1536px] px-4 md:px-12">
-      {/* Único elemento que se conserva de la parte superior: el botón de descarga */}
-      <div className="mb-10 flex justify-center md:justify-end">
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-4 md:justify-between">
+        {planes.length > 1 ? (
+          <div className="flex gap-2">
+            {planes.map((plan) => (
+              <button
+                key={plan.idPlanEstudio}
+                type="button"
+                onClick={() => onSelectPlan(plan.idPlanEstudio)}
+                className={`rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-wider shadow-md transition ${
+                  Number(selectedPlanId) === Number(plan.idPlanEstudio)
+                    ? 'bg-[#00447e] text-white'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                {plan.nombrePlan}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span />
+        )}
         <a
           href={imageUrl}
           target="_blank"
