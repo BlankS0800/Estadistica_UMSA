@@ -160,6 +160,27 @@ const KNOWN_GROUP_LABELS = {
   pasos: 'Pasos del Proceso',
   procedimiento: 'Procedimientos',
   taller: 'Taller de Titulación',
+  regulares: 'Modalidades Regulares',
+  psa: 'Vía Regular · PSA',
+  preu: 'Vía Regular · Pre-U',
+  paralelas: 'Especial · Carreras Paralelas',
+  profesionales: 'Especial · Admisión de Profesionales',
+  cambio: 'Especial · Cambio de Carrera',
+  traspaso: 'Especial · Traspasos',
+  olimpiadas: 'Especial · Olimpiadas Científicas',
+  notas: 'Especial · Mejores Bachilleres',
+  deportistas: 'Especial · Deportistas Destacados',
+  discapacidad: 'Especial · Personas con Discapacidad',
+  vias: 'Vías de Titulación',
+  dirigido: 'Trabajo Dirigido',
+  proyecto: 'Proyecto de Grado',
+  optativas: 'Materias Optativas (Etapa 04)',
+  area01: 'Optativas · Área 1',
+  area02: 'Optativas · Área 2',
+  area03: 'Optativas · Área 3',
+  area04: 'Optativas · Área 4',
+  area05: 'Optativas · Área 5',
+  tabla: 'Tabla de Convalidaciones',
   modalidad: 'Modalidades de Titulación',
   modalidades: 'Modalidades de Práctica',
   excelencia: 'Graduación por Excelencia',
@@ -314,6 +335,7 @@ function isVisibleSection(section) {
     if (/^inicio_acceso_\d+_stat$/.test(section.claveCampo)) return false
     return !HIDDEN_INICIO_PREFIXES.some((prefix) => section.claveCampo.startsWith(prefix))
   }
+  if (slug.startsWith('/estudiantes/') && section.claveCampo.startsWith('inicio_')) return false
   if (slug === '/pregrado/calendario-academico') {
     return VISIBLE_CALENDARIO_KEYS.has(section.claveCampo)
   }
@@ -352,8 +374,216 @@ function normalizeRawGroup(g) {
   return g
 }
 
+// Orden de campos dentro de un grupo (según aparecen en la página pública)
+const SUB_ORDER = [
+  'etiqueta', 'eyebrow', 'badge', 'titulo', 'subtitulo', 'descripcion', 'nombre', 'linea', 'entidad',
+  'panel', 'cupos_etiqueta', 'cupos', 'canal', 'carpeta', 'horario', 'requisito', 'proceso', 'punto',
+  'highlight', 'horas', 'creditos', 'imagen', 'boton', 'url',
+]
+
+function subRank(sub) {
+  const index = SUB_ORDER.findIndex((prefix) => sub.startsWith(prefix))
+  return index === -1 ? 99 : index
+}
+
+// Agrupa por el primer segmento tras el prefijo: { segmento: [orden, etiqueta] }
+function tokenLayout(prefix, map) {
+  return (key) => {
+    if (!key.startsWith(prefix)) return null
+    const rest = key.slice(prefix.length)
+    const cut = rest.indexOf('_')
+    const token = cut === -1 ? rest : rest.slice(0, cut)
+    const entry = map[token]
+    if (!entry) return null
+    return { key: token, label: entry[1], order: entry[0], sub: cut === -1 ? rest : rest.slice(cut + 1) }
+  }
+}
+
+// Estudiantes: nombres cortos de campo -> nombres con orden y etiqueta estándar
+const EST_SUB_ALIAS = { tag: 'etiqueta', sub: 'subtitulo', desc: 'descripcion', label: 'etiqueta', val: 'valor' }
+function estSub(sub) {
+  return sub.split('_').map((word) => EST_SUB_ALIAS[word] || word).join('_')
+}
+function estGroup(key, label, order, sub) {
+  return { key, label, order, sub: estSub(sub) }
+}
+function prefixLayout(rules) {
+  return (key) => {
+    for (const [prefix, groupKey, label, order, rename] of rules) {
+      if (key.startsWith(prefix)) {
+        const sub = key.slice(prefix.length)
+        return estGroup(groupKey, label, order, (rename && rename[sub]) || sub)
+      }
+    }
+    return null
+  }
+}
+
+function numbered(key, regex, build) {
+  const match = key.match(regex)
+  return match ? build(match, Number(match[1])) : null
+}
+
+// Páginas rehechas: grupos en el mismo orden en que aparecen en la página pública
+const PAGE_LAYOUTS = {
+  '/estudiantes/guia-seguimiento-tramites': (key) => {
+    if (key.startsWith('est_tramites_hero_')) return estGroup('hero', 'Portada (Hero)', 10, key.slice(18))
+    return (
+      numbered(key, /^est_tramites_tarjeta_(\d+)_paso_(\d+_.+)$/, (m, n) =>
+        estGroup(`flujo_${n}`, `Trámite ${n} · Flujo Operativo`, 21 + n * 2, m[2]),
+      ) ||
+      numbered(key, /^est_tramites_tarjeta_(\d+)_(.+)$/, (m, n) =>
+        estGroup(`tarjeta_${n}`, `Trámite ${n} · Datos y Requisitos`, 20 + n * 2, m[2]),
+      )
+    )
+  },
+  '/estudiantes/centro-estudiantes': (key) => {
+    if (key.startsWith('est_centro_hero_')) return estGroup('hero', 'Portada (Hero)', 10, key.slice(16))
+    const rules = [
+      [/^est_centro_canal_(\d+)_(.+)$/, (m, n) => estGroup(`canal_${n}`, `Portada · Botón de Canal ${n}`, 11 + n, m[2])],
+      [/^est_centro_stats_(\d+)_(.+)$/, (m, n) => estGroup(`stat_${n}`, `Portada · Tarjeta ${n}`, 20 + n, m[2])],
+      [/^est_centro_servicio_(\d+)_(.+)$/, (m, n) => estGroup(`servicio_${n}`, `Servicio ${n}`, 30 + n, m[2])],
+    ]
+    for (const [regex, build] of rules) {
+      const hit = numbered(key, regex, build)
+      if (hit) return hit
+    }
+    if (key.startsWith('est_centro_beneficios_')) return estGroup('beneficios', 'Servicios al Estudiante (encabezado)', 30, key.slice(22))
+    const nivel = key.match(/^est_centro_nivel_(base|cee|hcc|hcf)_(.+)$/)
+    if (nivel) {
+      const names = { base: [41, 'Bases Estudiantiles'], cee: [42, 'Centro de Estudiantes (CEE)'], hcc: [43, 'Consejo de Carrera (HCC)'], hcf: [44, 'Consejo Facultativo (HCF)'] }
+      return estGroup(`nivel_${nivel[1]}`, `Estructura · ${names[nivel[1]][1]}`, names[nivel[1]][0], nivel[2])
+    }
+    if (key.startsWith('est_centro_estructura_')) return estGroup('estructura', 'Estructura Democrática (encabezado)', 40, key.slice(22))
+    if (key.startsWith('est_centro_directiva_')) return estGroup('directiva', 'Directiva Actual (encabezado)', 50, key.slice(21))
+    return null
+  },
+  '/estudiantes/convocatorias-auxiliaturas': (key) => {
+    if (key.startsWith('est_aux_hero_')) return estGroup('hero', 'Portada (Hero)', 10, key.slice(13))
+    if (key.startsWith('est_aux_lista_')) return estGroup('lista', 'Convocatorias Vigentes (encabezado)', 20, key.slice(14))
+    return (
+      numbered(key, /^est_aux_proceso_paso_(\d+)_(.+)$/, (m, n) => estGroup(`paso_${n}`, `Guía de Postulación · Paso ${n}`, 30 + n, m[2])) ||
+      (key.startsWith('est_aux_proceso_') ? estGroup('proceso', 'Guía de Postulación (encabezado)', 30, key.slice(16)) : null)
+    )
+  },
+  '/estudiantes/pasantias-bolsa-trabajo': (key) => {
+    if (key.startsWith('est_pasantias_hero_')) return estGroup('hero', 'Portada (Hero)', 10, key.slice(19))
+    if (key.startsWith('est_pasantias_banco_')) return estGroup('banco', 'Banco de Plazas (encabezado y buscador)', 40, key.slice(20))
+    if (key.startsWith('est_pasantias_convenios_')) return estGroup('convenios', 'Apartado de Convenios', 50, key.slice(24))
+    return numbered(key, /^est_pasantias_modalidad_(\d+)_(.+)$/, (m, n) => estGroup(`modalidad_${n}`, `Modalidad ${n} · Tarjeta y Botón`, 20 + n, m[2]))
+  },
+  '/estudiantes/sociedad-cientifica': (key) => {
+    if (key.startsWith('est_sociedad_hero_')) return estGroup('hero', 'Portada (Hero)', 10, key.slice(18))
+    if (key.startsWith('est_sociedad_miembros_')) return estGroup('miembros', 'Miembros de la Sociedad Científica (encabezado)', 70, key.slice(22))
+    const rules = [
+      [/^est_sociedad_grupo_(\d+)_(.+)$/, (m, n) => estGroup(`grupo_${n}`, `Grupo de Estudio ${n}`, 20 + n, m[2])],
+      [/^est_sociedad_ventaja_(\d+)_(.+)$/, (m, n) => estGroup(`ventaja_${n}`, `Ventaja ${n}`, 30 + n, m[2])],
+      [/^est_sociedad_proceso_paso_(\d+)_(.+)$/, (m, n) => estGroup(`paso_${n}`, `Proceso de Admisión · Paso ${n}`, 40 + n, m[2])],
+    ]
+    for (const [regex, build] of rules) {
+      const hit = numbered(key, regex, build)
+      if (hit) return hit
+    }
+    if (key.startsWith('est_sociedad_grupos_')) return estGroup('grupos', 'Grupos de Estudio (encabezado)', 20, key.slice(20))
+    if (key.startsWith('est_sociedad_ventajas_')) return estGroup('ventajas', 'Ventajas de Pertenecer (encabezado)', 30, key.slice(22))
+    if (key.startsWith('est_sociedad_proceso_')) return estGroup('proceso', 'Proceso de Admisión (encabezado)', 40, key.slice(21))
+    return null
+  },
+  '/recursos/biblioteca': prefixLayout([
+    ['rec_biblio_hero_', 'hero', 'Portada (Hero)', 10],
+    ['rec_biblio_buscador_', 'buscador', 'Barra de Búsqueda', 20, { libros: 'buscador_libros', autores: 'buscador_autores' }],
+    ['rec_biblio_libros_', 'libros', 'Catálogo · Libros Destacados', 30],
+    ['rec_biblio_indice_autores_', 'autores', 'Directorio · Índice de Autores', 40],
+    ['rec_biblio_buscar_', 'buscar', 'Bloque «¿Buscas más libros?»', 50],
+  ]),
+  '/recursos/banco-datos': prefixLayout([
+    ['rec_banco_hero_', 'hero', 'Portada (Hero)', 10],
+    ['rec_banco_stats_c1_', 'indicador_1', 'Portada · Indicador 1', 11, { val: 'valor', lbl: 'etiqueta' }],
+    ['rec_banco_stats_c2_', 'indicador_2', 'Portada · Indicador 2', 12, { val: 'valor', lbl: 'etiqueta' }],
+    ['rec_banco_buscador_', 'resultados', 'Búsqueda y Resultados', 20, { placeholder: 'buscador' }],
+    ['rec_banco_resultados_', 'resultados', 'Búsqueda y Resultados', 20],
+  ]),
+  '/recursos/revistas': prefixLayout([
+    ['rec_revistas_hero_', 'hero', 'Portada (Hero)', 10],
+    ['rec_revistas_ieta_', 'ieta', 'Bloque «¿Te interesa conocer más?»', 30],
+  ]),
+  '/recursos/tesis': prefixLayout([
+    ['rec_tesis_hero_', 'hero', 'Portada (Hero)', 10],
+    ['rec_tesis_buscador_', 'busqueda', 'Barra de Búsqueda', 20, { placeholder: 'buscador' }],
+    ['rec_tesis_buscar_', 'buscar', 'Bloque «¿Buscas más tesis?»', 30],
+  ]),
+  '/recursos/documentos': prefixLayout([
+    ['rec_docs_hero_', 'hero', 'Portada (Hero)', 10],
+    ['rec_docs_buscador_', 'archivero', 'Archivero · Barra de Búsqueda', 20, { placeholder: 'buscador' }],
+    ['rec_docs_sello_', 'sello', 'Sello de Validez Institucional', 30],
+    ['rec_docs_dudas_', 'dudas', 'Panel «¿Dudas sobre Trámites?»', 40],
+    ['rec_docs_kardex_', 'kardex', 'Panel · Datos de Contacto de Kárdex', 41],
+  ]),
+  '/pregrado/perfil-profesional': (key) => {
+    if (key.startsWith('perfil_hero_')) return { key: 'hero', label: 'Portada (Hero)', order: 10, sub: key.slice(12) }
+    const card = key.match(/^perfil_competencias_tarjeta_(\d+)_(.+)$/)
+    if (card) {
+      return { key: `tarjeta_${card[1]}`, label: `Competencias · Tarjeta ${Number(card[1])}`, order: 20 + Number(card[1]), sub: card[2] }
+    }
+    if (key.startsWith('perfil_competencias_')) return { key: 'competencias', label: 'Competencias del Egresado', order: 20, sub: key.slice(20) }
+    if (key.startsWith('perfil_salidas_')) return { key: 'salidas', label: 'Salidas Profesionales', order: 40, sub: key.slice(15) }
+    const sector = key.match(/^perfil_campo_sector_(\d+)_(.+)$/)
+    if (sector) {
+      return { key: `sector_${sector[1]}`, label: `Campo Ocupacional · Pestaña ${Number(sector[1])}`, order: 50 + Number(sector[1]), sub: sector[2] }
+    }
+    if (key.startsWith('perfil_campo_')) return { key: 'campo', label: 'Campo Ocupacional', order: 50, sub: key.slice(13) }
+    return null
+  },
+  '/pregrado/malla-curricular': (key) => {
+    if (key.startsWith('malla_hero_')) return { key: 'hero', label: 'Portada (Hero)', order: 10, sub: key.slice(11) }
+    if (key === 'malla_ciclos_boton_texto') return { key: 'descarga', label: 'Botón de Descarga de la Malla', order: 20, sub: 'boton' }
+    if (key === 'malla_ciclos_imagen_url') return { key: 'descarga', label: 'Botón de Descarga de la Malla', order: 20, sub: 'imagen' }
+    const etapa = key.match(/^malla_ciclos_(\d+)_(nombre|descripcion)$/)
+    if (etapa) {
+      return { key: `etapa_${etapa[1]}`, label: `Etapa ${etapa[1]} · Ciclo Formativo`, order: 30 + Number(etapa[1]), sub: etapa[2] }
+    }
+    const head = key.match(/^malla_ciclos_(etiqueta|ruta_titulo|ruta_descripcion)$/)
+    if (head) return { key: 'ciclos', label: 'Encabezado de Ciclos Formativos', order: 30, sub: head[1].replace('ruta_', '') }
+    if (key.startsWith('malla_optativas_')) return { key: 'optativas', label: 'Etapa 04 · Materias Optativas', order: 40, sub: key.slice(16) }
+    const area = key.match(/^malla_area(\d+)_(.+)$/)
+    if (area) return { key: `area_${area[1]}`, label: `Etapa 04 · Área de Optativas ${Number(area[1])}`, order: 40 + Number(area[1]), sub: area[2] }
+    return null
+  },
+  '/pregrado/admisiones': tokenLayout('admisiones_', {
+    hero: [10, 'Portada (Hero)'],
+    regulares: [20, 'Modalidades Regulares (encabezado)'],
+    psa: [21, 'Vía Regular · PSA'],
+    preu: [22, 'Vía Regular · Pre-U'],
+    especial: [30, 'Modalidades Especiales (encabezado)'],
+    paralelas: [31, 'Especial · Carreras Paralelas'],
+    profesionales: [32, 'Especial · Admisión de Profesionales'],
+    cambio: [33, 'Especial · Cambio de Carrera'],
+    traspaso: [34, 'Especial · Traspasos (Sistema y Exterior)'],
+    olimpiadas: [35, 'Especial · Olimpiadas Científicas'],
+    notas: [36, 'Especial · Mejores Bachilleres (Por Notas)'],
+    deportistas: [37, 'Especial · Deportistas Destacados'],
+    discapacidad: [38, 'Especial · Personas con Discapacidad'],
+  }),
+  '/pregrado/convalidaciones': tokenLayout('convalidacion_', {
+    hero: [10, 'Portada (Hero)'],
+    tabla: [20, 'Tabla de Convalidaciones'],
+    procedimiento: [30, 'Proceso de Homologación'],
+    requisito: [31, 'Requisitos del Trámite Manual'],
+  }),
+  '/pregrado/modalidades-graduacion': tokenLayout('graduacion_', {
+    hero: [10, 'Portada (Hero)'],
+    vias: [20, 'Vías de Titulación (encabezado)'],
+    tesis: [31, 'Tarjeta · Tesis de Grado'],
+    dirigido: [32, 'Tarjeta · Trabajo Dirigido'],
+    proyecto: [33, 'Tarjeta · Proyecto de Grado'],
+    excelencia: [34, 'Tarjeta · Graduación por Excelencia'],
+  }),
+}
+
 function buildSectionGroups(pageSections) {
   if (!pageSections || pageSections.length === 0) return []
+
+  const pageLayout = PAGE_LAYOUTS[normalizePageSlug(pageSections[0].paginaSlug)]
 
   const keys = pageSections.map((s) => s.claveCampo)
   const p2Counts = {}
@@ -416,6 +646,13 @@ function buildSectionGroups(pageSections) {
       subKey = section.claveCampo.replace(/^inicio_/, '')
     }
 
+    const custom = pageLayout ? pageLayout(section.claveCampo) : null
+    if (custom) {
+      rawGroup = custom.key
+      groupLabel = custom.label
+      subKey = custom.sub
+    }
+
     const enhancedSection = {
       ...section,
       groupKey: rawGroup,
@@ -426,6 +663,7 @@ function buildSectionGroups(pageSections) {
       groupsMap.set(rawGroup, {
         key: rawGroup,
         label: groupLabel,
+        order: custom ? custom.order : 999,
         sections: [],
       })
     }
@@ -434,10 +672,16 @@ function buildSectionGroups(pageSections) {
   })
 
   // Colocar imágenes y carruseles primero dentro de cada grupo para encontrarlos de inmediato
-  return Array.from(groupsMap.values()).map((group) => ({
+  const groups = Array.from(groupsMap.values()).map((group) => ({
     ...group,
-    sections: [...group.sections].sort((a, b) => Number(isMediaSection(b)) - Number(isMediaSection(a))),
+    sections: [...group.sections].sort(
+      (a, b) =>
+        Number(isMediaSection(b)) - Number(isMediaSection(a)) ||
+        (pageLayout ? subRank(a.subKey) - subRank(b.subKey) : 0),
+    ),
   }))
+
+  return pageLayout ? groups.sort((a, b) => a.order - b.order) : groups
 }
 
 export default function TextEditorPage() {
@@ -1384,6 +1628,7 @@ export default function TextEditorPage() {
                   <IconFileText className="h-3.5 w-3.5" />
                   <span>Contenido de Página</span>
                 </button>
+                {!['/estudiantes/sociedad-cientifica', '/estudiantes/sociedades-cientificas'].includes(activePageSlug) && (
                 <button
                   type="button"
                   onClick={() => setPageMode('crud')}
@@ -1475,6 +1720,7 @@ export default function TextEditorPage() {
                     </>
                   )}
                 </button>
+                )}
 
                 {activePageSlug === '/recursos/biblioteca' && (
                   <button
@@ -1543,7 +1789,7 @@ export default function TextEditorPage() {
               <ConvocatoriaAuxiliaturaCrud />
             ) : (pageMode === 'pasantias' || (pageMode === 'crud' && ['/estudiantes/pasantias-bolsa-trabajo', '/estudiantes/pasantias'].includes(activePageSlug))) ? (
               <PasantiaCrud />
-            ) : (pageMode === 'publicaciones' || (pageMode === 'crud' && ['/estudiantes/sociedad-cientifica', '/estudiantes/sociedades-cientificas'].includes(activePageSlug))) ? (
+            ) : pageMode === 'publicaciones' ? (
               <PublicacionesEstudiantilesCrud />
             ) : pageMode === 'matriz' ? (
               <MatrizCientificaCrud />
