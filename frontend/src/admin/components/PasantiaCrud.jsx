@@ -26,6 +26,7 @@ const emptyForm = {
   empresa: '',
   fechaCierre: '',
   requisitos: '',
+  enlace: '',
 }
 
 export default function PasantiaCrud() {
@@ -76,6 +77,7 @@ export default function PasantiaCrud() {
       empresa: p.empresa,
       fechaCierre: cie,
       requisitos: p.requisitos,
+      enlace: p.enlace || '',
     })
     setIsFormOpen(true)
     setMessage('')
@@ -117,6 +119,7 @@ export default function PasantiaCrud() {
         empresa: form.empresa.trim(),
         fechaCierre: form.fechaCierre ? form.fechaCierre : null,
         requisitos: form.requisitos.trim(),
+        enlace: form.enlace.trim(),
       }
 
       if (editingId) {
@@ -288,6 +291,19 @@ export default function PasantiaCrud() {
                 value={form.requisitos}
                 onChange={(e) => setForm({ ...form, requisitos: e.target.value })}
                 placeholder="Ej. Estudiantes desde 7mo semestre, dominio de R o Python"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-umsa-blue focus:ring-1 focus:ring-sky-100"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Enlace del botón Postular (URL)
+              </label>
+              <input
+                type="url"
+                value={form.enlace}
+                onChange={(e) => setForm({ ...form, enlace: e.target.value })}
+                placeholder="https://..."
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-umsa-blue focus:ring-1 focus:ring-sky-100"
               />
             </div>

@@ -10,9 +10,10 @@ function statusStyles(status) {
   return 'bg-white/10 text-white/55 border-white/20'
 }
 
+const isLinkOk = (u) => typeof u === 'string' && /^(https?:\/\/|\/)/i.test(u.trim())
+
 function StudentsCallCard({
   call,
-  viewIcon: ViewIcon,
   downloadIcon: DownloadIcon,
 }) {
   const CallIcon = call.icon
@@ -71,14 +72,17 @@ function StudentsCallCard({
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="button" className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#001d3d] py-3.5 text-xs font-black uppercase tracking-widest text-white shadow-lg transition-colors hover:bg-[#ea580c]">
-              {ViewIcon ? <ViewIcon size={16} /> : null}
-              Vista previa
-            </button>
-            <button type="button" className="flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-[#001d3d] bg-white py-3.5 text-xs font-black uppercase tracking-widest text-[#001d3d] transition-colors hover:bg-slate-100">
-              {DownloadIcon ? <DownloadIcon size={16} /> : null}
-              Descargar
-            </button>
+            {isLinkOk(call.link) ? (
+              <a href={call.link} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-[#001d3d] bg-white py-3.5 text-xs font-black uppercase tracking-widest text-[#001d3d] transition-colors hover:bg-slate-100">
+                {DownloadIcon ? <DownloadIcon size={16} /> : null}
+                Descargar
+              </a>
+            ) : (
+              <button type="button" disabled className="flex flex-1 cursor-not-allowed items-center justify-center gap-2 rounded-2xl border-2 border-[#001d3d] bg-white py-3.5 text-xs font-black uppercase tracking-widest text-[#001d3d] opacity-50">
+                {DownloadIcon ? <DownloadIcon size={16} /> : null}
+                Descargar
+              </button>
+            )}
           </div>
         </div>
       </div>

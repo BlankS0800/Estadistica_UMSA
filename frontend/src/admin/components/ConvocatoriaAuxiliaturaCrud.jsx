@@ -20,6 +20,7 @@ const emptyForm = {
   fechaCierre: '',
   plazas: 1,
   estado: 'Abierta',
+  enlace: '',
 }
 
 export default function ConvocatoriaAuxiliaturaCrud() {
@@ -71,6 +72,7 @@ export default function ConvocatoriaAuxiliaturaCrud() {
       fechaCierre: cie,
       plazas: c.plazas,
       estado: c.estado,
+      enlace: c.enlace || '',
     })
     setIsFormOpen(true)
     setMessage('')
@@ -232,6 +234,17 @@ export default function ConvocatoriaAuxiliaturaCrud() {
                 value={form.descripcion}
                 onChange={(e) => setForm({ ...form, descripcion: e.target.value })}
                 placeholder="Áreas de conocimiento, asignaturas a apoyar y condiciones del concurso de méritos..."
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-umsa-blue"
+              />
+            </label>
+
+            <label className="text-xs font-semibold text-slate-700 sm:col-span-3">
+              Enlace del botón Descargar (URL)
+              <input
+                type="url"
+                value={form.enlace}
+                onChange={(e) => setForm({ ...form, enlace: e.target.value })}
+                placeholder="https://drive.google.com/..."
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-umsa-blue"
               />
             </label>

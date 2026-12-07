@@ -40,6 +40,16 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
         WHERE "link" IS NULL OR TRIM("link") = '';
       `);
 
+      // 1b. Convocatorias de auxiliatura y pasantías: enlace editable por registro
+      await this.$executeRawUnsafe(`
+        ALTER TABLE "convocatoria_auxiliatura"
+        ADD COLUMN IF NOT EXISTS "enlace" VARCHAR(500);
+      `);
+      await this.$executeRawUnsafe(`
+        ALTER TABLE "pasantia"
+        ADD COLUMN IF NOT EXISTS "enlace" VARCHAR(500);
+      `);
+
       // 2. Revistas: imagen de portada editable opcional
       await this.$executeRawUnsafe(`
         ALTER TABLE "revista"

@@ -9,6 +9,7 @@ export interface PasantiaDto {
   empresa: string;
   fechaCierre?: string | Date;
   requisitos: string;
+  enlace?: string | null;
 }
 
 @Injectable()
@@ -50,6 +51,7 @@ export class PasantiaService {
           empresa: data.empresa,
           fechaCierre: data.fechaCierre ? new Date(data.fechaCierre) : null,
           requisitos: data.requisitos,
+          enlace: data.enlace?.trim() || null,
         },
       }),
     );
@@ -70,6 +72,7 @@ export class PasantiaService {
             fechaCierre: data.fechaCierre ? new Date(data.fechaCierre) : null,
           }),
           ...(data.requisitos !== undefined && { requisitos: data.requisitos }),
+          ...(data.enlace !== undefined && { enlace: data.enlace?.trim() || null }),
         },
       }),
     );

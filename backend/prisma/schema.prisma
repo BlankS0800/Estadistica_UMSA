@@ -195,6 +195,7 @@ model ConvocatoriaAuxiliatura {
   fechaCierre      DateTime? @map("fecha_cierre") @db.Date
   plazas           Int       @map("plazas")
   estado           String    @map("estado") @db.VarChar(100)
+  enlace           String?   @map("enlace") @db.VarChar(500)
 
   @@map("convocatoria_auxiliatura")
 }
@@ -208,6 +209,7 @@ model Pasantia {
   empresa     String    @map("empresa") @db.VarChar(255)
   fechaCierre DateTime? @map("fecha_cierre") @db.Date
   requisitos  String    @map("requisitos") @db.Text
+  enlace      String?   @map("enlace") @db.VarChar(500)
 
   @@map("pasantia")
 }

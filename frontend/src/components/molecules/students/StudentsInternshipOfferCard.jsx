@@ -27,13 +27,26 @@ function StudentsInternshipOfferCard({ offer, postulateIcon: PostulateIcon }) {
         </p>
         <div className="flex items-center gap-3 md:justify-end">
           <span className="flex-1 text-xs font-black uppercase tracking-widest text-red-500 md:flex-none">{offer.date}</span>
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#001d3d] px-5 py-2.5 text-xs font-black uppercase tracking-widest text-white shadow-md transition-colors hover:bg-[#ea580c]"
-          >
-            {PostulateIcon ? <PostulateIcon size={14} /> : null}
-            Postular
-          </button>
+          {/^(https?:\/\/|\/)/i.test((offer.link || '').trim()) ? (
+            <a
+              href={offer.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#001d3d] px-5 py-2.5 text-xs font-black uppercase tracking-widest text-white shadow-md transition-colors hover:bg-[#ea580c]"
+            >
+              {PostulateIcon ? <PostulateIcon size={14} /> : null}
+              Postular
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#001d3d] px-5 py-2.5 text-xs font-black uppercase tracking-widest text-white opacity-50 shadow-md"
+            >
+              {PostulateIcon ? <PostulateIcon size={14} /> : null}
+              Postular
+            </button>
+          )}
         </div>
       </div>
     </article>

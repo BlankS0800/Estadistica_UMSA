@@ -9,6 +9,7 @@ export interface ConvocatoriaAuxiliaturaDto {
   fechaCierre?: string | Date;
   plazas: number;
   estado: string;
+  enlace?: string | null;
 }
 
 @Injectable()
@@ -50,6 +51,7 @@ export class ConvocatoriaAuxiliaturaService {
           fechaCierre: data.fechaCierre ? new Date(data.fechaCierre) : null,
           plazas: Number(data.plazas) || 0,
           estado: data.estado,
+          enlace: data.enlace?.trim() || null,
         },
       }),
     );
@@ -72,6 +74,7 @@ export class ConvocatoriaAuxiliaturaService {
           }),
           ...(data.plazas !== undefined && { plazas: Number(data.plazas) }),
           ...(data.estado !== undefined && { estado: data.estado }),
+          ...(data.enlace !== undefined && { enlace: data.enlace?.trim() || null }),
         },
       }),
     );
