@@ -240,54 +240,30 @@ export async function loadStudentsInternshipsData() {
           reqs: p.requisitos || 'Revisar requisitos en secretaría',
           type: p.tipo || 'Pasantía',
           date: cie,
+          link: p.enlace || '',
         }
       })
     }
 
     const dynamicModalities = studentsInternshipModalities.map((m, idx) => {
-      const num = idx + 1
+      const num = String(idx + 1).padStart(2, '0')
+      const k = `est_pasantias_modalidad_${num}_`
       return {
         ...m,
-        title: secMap.get(`est_pasantias_mod_${num}_titulo`) || m.title,
-        tag: secMap.get(`est_pasantias_mod_${num}_tag`) || m.tag,
-        desc: secMap.get(`est_pasantias_mod_${num}_desc`) || m.desc,
+        title: secMap.get(`${k}titulo`) || m.title,
+        tag: secMap.get(`${k}etiqueta`) || m.tag,
+        desc: secMap.get(`${k}descripcion`) || m.desc,
+        buttonLabel: secMap.get(`${k}boton`) || 'Ver reglamento',
+        link: (secMap.get(`${k}url`) || '').trim(),
       }
     })
 
-    const dynamicProcess = studentsInternshipProcess.map((p, idx) => {
-      const num = idx + 1
-      return {
-        ...p,
-        title: secMap.get(`est_pasantias_paso_${num}_titulo`) || p.title,
-        desc: secMap.get(`est_pasantias_paso_${num}_desc`) || p.desc,
-      }
-    })
-
-    const dynamicReqs = [
-      secMap.get('est_pasantias_req_1'),
-      secMap.get('est_pasantias_req_2'),
-      secMap.get('est_pasantias_req_3'),
-      secMap.get('est_pasantias_req_4'),
-    ].filter(Boolean)
-
-    const dynamicDocs = studentsInternshipDocuments.map((d, idx) => {
-      const num = idx + 1
-      return {
-        ...d,
-        title: secMap.get(`est_pasantias_doc_${num}_titulo`) || d.title,
-        desc: secMap.get(`est_pasantias_doc_${num}_desc`) || d.desc,
-      }
-    })
-
-    const dynamicTestimonials = studentsInternshipTestimonials.map((t, idx) => {
-      const num = idx + 1
-      return {
-        ...t,
-        name: secMap.get(`est_pasantias_test_${num}_nombre`) || t.name,
-        role: secMap.get(`est_pasantias_test_${num}_cargo`) || t.role,
-        quote: secMap.get(`est_pasantias_test_${num}_texto`) || t.quote,
-      }
-    })
+    const offersHeader = {
+      tag: secMap.get('est_pasantias_banco_etiqueta'),
+      title: secMap.get('est_pasantias_banco_titulo'),
+      sub: secMap.get('est_pasantias_banco_subtitulo'),
+      placeholder: secMap.get('est_pasantias_banco_buscador'),
+    }
       const customHref = (secMap.get('est_pasantias_convenios_url') || '').trim()
       const dynamicConvenios = {
         tag: secMap.get('est_pasantias_convenios_tag') || studentsInternshipConvenios.tag,
@@ -301,11 +277,12 @@ export async function loadStudentsInternshipsData() {
       hero: dynamicHero,
       convenios: dynamicConvenios,
       modalities: dynamicModalities,
-      process: dynamicProcess,
+      process: studentsInternshipProcess,
       offers: dynamicOffers,
-      requirements: dynamicReqs.length > 0 ? dynamicReqs : studentsInternshipRequirements,
-      documents: dynamicDocs,
-      testimonials: dynamicTestimonials,
+      offersHeader,
+      requirements: studentsInternshipRequirements,
+      documents: studentsInternshipDocuments,
+      testimonials: studentsInternshipTestimonials,
       mapNodes: studentsInternshipMapNodes,
       ui: studentsInternshipUi,
     }

@@ -57,6 +57,7 @@ function StudentsInternshipsPage() {
         <StudentsInternshipsModalitiesSection modalities={data.modalities} />
         <StudentsInternshipsOffersSection
           offers={filteredOffers}
+          header={data.offersHeader}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           searchIcon={data.ui.searchIcon}

@@ -179,7 +179,6 @@ export async function loadStudentsCenterData() {
         secMap.get('est_centro_hero_titulo_02') || studentsCenterHero.title[1],
       ],
       description: secMap.get('est_centro_hero_descripcion') || studentsCenterHero.description,
-      ctaLabel: secMap.get('est_centro_hero_cta') || studentsCenterHero.ctaLabel,
     }
 
     // 2. Stats
@@ -215,6 +214,37 @@ export async function loadStudentsCenterData() {
       }
     })
 
+    // 4b. Servicios, niveles de estructura y encabezados editables
+    const dynamicServices = studentsCenterServices.map((s, idx) => {
+      const num = String(idx + 1).padStart(2, '0')
+      return {
+        ...s,
+        title: secMap.get(`est_centro_servicio_${num}_titulo`) || s.title,
+        desc: secMap.get(`est_centro_servicio_${num}_descripcion`) || s.desc,
+      }
+    })
+    const st = studentsCenterStructure
+    const lvl = (k, d0) => ({
+      title: secMap.get(`est_centro_nivel_${k}_titulo`) || d0.title,
+      subtitle: secMap.get(`est_centro_nivel_${k}_subtitulo`) || d0.subtitle,
+    })
+    dynamicStructure.level1 = lvl('base', st.level1)
+    dynamicStructure.level2 = lvl('cee', st.level2)
+    dynamicStructure.level3 = [
+      { ...st.level3[0], ...lvl('hcc', st.level3[0]) },
+      { ...st.level3[1], ...lvl('hcf', st.level3[1]) },
+    ]
+    const servicesHeader = {
+      tag: secMap.get('est_centro_beneficios_etiqueta'),
+      title: secMap.get('est_centro_beneficios_titulo'),
+      sub: secMap.get('est_centro_beneficios_subtitulo'),
+    }
+    const leadershipHeader = {
+      tag: secMap.get('est_centro_directiva_etiqueta'),
+      title: secMap.get('est_centro_directiva_titulo'),
+      sub: secMap.get('est_centro_directiva_subtitulo'),
+    }
+
     // 5. Directiva / Delegados
     let dynamicCee = directivaCee
     let dynamicHcf = delegadosHcf
@@ -247,7 +277,9 @@ export async function loadStudentsCenterData() {
       stats: dynamicStats,
       structure: dynamicStructure,
       channels: dynamicChannels,
-      services: studentsCenterServices,
+      services: dynamicServices,
+      servicesHeader,
+      leadershipHeader,
       directivaCee: dynamicCee,
       delegadosHcf: dynamicHcf,
       delegadosAcademico: dynamicAca,

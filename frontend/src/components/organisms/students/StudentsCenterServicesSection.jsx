@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types'
 
-function StudentsCenterServicesSection({ services, sectionHeaderComponent }) {
+function StudentsCenterServicesSection({ services, sectionHeaderComponent, header }) {
   const SectionHeader = sectionHeaderComponent
 
   return (
@@ -21,9 +21,9 @@ function StudentsCenterServicesSection({ services, sectionHeaderComponent }) {
 
       <div className="mx-auto max-w-[1536px] rounded-[3.5rem] border border-white/15 bg-[linear-gradient(160deg,#001d3d_0%,#003666_55%,#00447e_100%)] px-6 py-14 shadow-2xl md:px-12">
         <SectionHeader
-          tag="Beneficios"
-          title="Servicios al Estudiante"
-          sub="El CEE trabaja para brindar apoyo académico, institucional y extracurricular a todos los estudiantes regulares de la carrera."
+          tag={header?.tag || 'Beneficios'}
+          title={header?.title || 'Servicios al Estudiante'}
+          sub={header?.sub || 'El CEE trabaja para brindar apoyo académico, institucional y extracurricular a todos los estudiantes regulares de la carrera.'}
           center
           light
         />

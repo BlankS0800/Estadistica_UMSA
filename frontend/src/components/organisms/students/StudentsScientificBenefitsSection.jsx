@@ -1,6 +1,6 @@
 import StudentsCenterSectionHeader from '../../molecules/students/StudentsCenterSectionHeader'
 
-function StudentsScientificBenefitsSection({ benefits, admissionSteps }) {
+function StudentsScientificBenefitsSection({ benefits, admissionSteps, headers }) {
   return (
     <section className="relative mt-10 overflow-hidden border-b-[8px] border-[#ea580c] bg-[#001d3d] px-6 py-24 text-white shadow-2xl md:px-12">
       <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '36px 36px' }} />
@@ -11,9 +11,9 @@ function StudentsScientificBenefitsSection({ benefits, admissionSteps }) {
 
       <div className="relative mx-auto max-w-[1536px]">
         <StudentsCenterSectionHeader
-          tag="Crecimiento profesional"
-          title="¿Por qué pertenecer a la sociedad?"
-          sub="Acceso a certificaciones, publicaciones, eventos y networking con investigadores del área."
+          tag={headers?.benefits?.tag || 'Crecimiento profesional'}
+          title={headers?.benefits?.title || '¿Por qué pertenecer a la sociedad?'}
+          sub={headers?.benefits?.sub || 'Acceso a certificaciones, publicaciones, eventos y networking con investigadores del área.'}
           center
           light
         />
@@ -35,9 +35,9 @@ function StudentsScientificBenefitsSection({ benefits, admissionSteps }) {
 
         <div className="mt-20">
           <StudentsCenterSectionHeader
-            tag="Filtro de excelencia"
-            title="Proceso de admisión"
-            sub="El ingreso es selectivo y busca estudiantes con interés real por la investigación estadística."
+            tag={headers?.steps?.tag || 'Filtro de excelencia'}
+            title={headers?.steps?.title || 'Proceso de admisión'}
+            sub={headers?.steps?.sub || 'El ingreso es selectivo y busca estudiantes con interés real por la investigación estadística.'}
             center
             light
           />

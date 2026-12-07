@@ -43,8 +43,8 @@ function StudentsScientificSocietyPage() {
 
       <div className="relative z-10">
         <StudentsScientificHeroSection hero={data.hero} />
-        <StudentsScientificResearchSection researchLines={data.researchLines} studyNodes={data.studyNodes} />
-        <StudentsScientificBenefitsSection benefits={data.benefits} admissionSteps={data.admissionSteps} />
+        <StudentsScientificResearchSection researchLines={data.researchLines} studyNodes={data.studyNodes} header={data.headers?.research} />
+        <StudentsScientificBenefitsSection benefits={data.benefits} admissionSteps={data.admissionSteps} headers={data.headers} />
         <StudentsScientificMembersSection meta={data.membersMeta} members={data.members} />
       </div>
     </div>

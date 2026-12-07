@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types'
 
-function StudentsCenterLeadershipSection({ directiva, delegadosHcf, delegadosAcademico, sectionHeaderComponent }) {
+function StudentsCenterLeadershipSection({ directiva, delegadosHcf, delegadosAcademico, sectionHeaderComponent, header }) {
   const SectionHeader = sectionHeaderComponent
 
   return (
@@ -15,9 +15,9 @@ function StudentsCenterLeadershipSection({ directiva, delegadosHcf, delegadosAca
 
       <div className="relative z-10 mx-auto max-w-[1536px] px-6 md:px-12">
         <SectionHeader
-          tag="Equipo de trabajo"
-          title="Directiva actual"
-          sub="Conoce a los representantes elegidos democráticamente para velar por el desarrollo integral de la comunidad estudiantil."
+          tag={header?.tag || 'Equipo de trabajo'}
+          title={header?.title || 'Directiva actual'}
+          sub={header?.sub || 'Conoce a los representantes elegidos democráticamente para velar por el desarrollo integral de la comunidad estudiantil.'}
           center
           light
         />

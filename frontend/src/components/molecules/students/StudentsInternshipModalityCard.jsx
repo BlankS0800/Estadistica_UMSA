@@ -45,12 +45,24 @@ function StudentsInternshipModalityCard({ modality }) {
         <p className="text-sm font-medium italic leading-relaxed text-slate-500">{modality.desc}</p>
       </div>
 
-      <button
-        type="button"
-        className={`relative z-10 w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 text-xs font-black uppercase tracking-widest text-[#001d3d] transition-colors ${tones.action}`}
-      >
-        Ver reglamento
-      </button>
+      {/^(https?:\/\/|\/)/i.test(modality.link || '') ? (
+        <a
+          href={modality.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`relative z-10 block w-full rounded-2xl border border-slate-200 bg-slate-50 py-3.5 text-center text-xs font-black uppercase tracking-widest text-[#001d3d] transition-colors ${tones.action}`}
+        >
+          {modality.buttonLabel || 'Ver reglamento'}
+        </a>
+      ) : (
+        <button
+          type="button"
+          disabled
+          className={`relative z-10 w-full cursor-not-allowed rounded-2xl border border-slate-200 bg-slate-50 py-3.5 text-xs font-black uppercase tracking-widest text-[#001d3d] opacity-60 transition-colors ${tones.action}`}
+        >
+          {modality.buttonLabel || 'Ver reglamento'}
+        </button>
+      )}
     </article>
   )
 }

@@ -1,4 +1,6 @@
-function StudentsCenterHeroSection({ hero, stats, channels, onChannelAction }) {
+const isLinkOk = (u) => typeof u === 'string' && /^(https?:\/\/|\/)/i.test(u.trim())
+
+function StudentsCenterHeroSection({ hero, stats, channels }) {
   const HeroIcon = hero.icon
   const LeftShape = hero.leftShape
   const RightShape = hero.rightShape
@@ -32,44 +34,39 @@ function StudentsCenterHeroSection({ hero, stats, channels, onChannelAction }) {
           <div className="flex flex-col gap-4 sm:flex-row">
             {channels.map((channel) => {
               const ChannelIcon = channel.icon
+              const Tag = isLinkOk(channel.href) ? 'a' : 'button'
+              const tagProps = Tag === 'a' ? { href: channel.href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button', disabled: true }
               return (
-                <button
+                <Tag
                   key={channel.label}
-                  type="button"
-                  onClick={() => onChannelAction?.(channel.label)}
+                  {...tagProps}
                   className={`flex items-center justify-center gap-3 rounded-2xl border px-8 py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest transition-all hover:-translate-y-1 ${channel.tone === 'blue' ? 'border-white/15 bg-white/10 text-white hover:bg-white hover:text-[#00447e]' : 'border-white/15 bg-white/10 text-white hover:bg-white hover:text-[#b45309]'}`}
                 >
                   {ChannelIcon ? <ChannelIcon size={16} /> : null}
                   {channel.label}
-                </button>
+                </Tag>
               )
             })}
           </div>
         </div>
 
-        <div className="grid gap-4 rounded-[3rem] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-md">
+        <div className="rounded-[3rem] border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-md">
           <div className="grid grid-cols-2 gap-4">
             {stats.map((stat) => {
               const StatIcon = stat.icon
               return (
-                <div key={stat.label} className="rounded-[2rem] border border-white/10 bg-white/10 p-5 text-white">
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.3em] text-white/50">{stat.label}</span>
-                    {StatIcon ? <StatIcon size={16} className="text-[#ea580c]" /> : null}
+                <div key={stat.label} className="flex min-h-[180px] flex-col justify-between rounded-[2rem] border border-white/10 bg-white/10 p-6 text-white">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-sm font-black uppercase leading-snug tracking-[0.18em] text-white/60">{stat.label}</span>
+                    {StatIcon ? <StatIcon size={18} className="mt-0.5 shrink-0 text-[#ea580c]" /> : null}
                   </div>
-                  <div className="text-3xl font-black tracking-tighter text-white">{stat.value}</div>
-                  <div className="mt-1 text-sm sm:text-base md:text-lg font-bold uppercase tracking-widest text-blue-100/60">{stat.suffix}</div>
+                  <div>
+                    <div className="text-4xl font-black tracking-tighter text-white">{stat.value}</div>
+                    <div className="mt-1 text-sm font-bold uppercase tracking-widest text-blue-100/60">{stat.suffix}</div>
+                  </div>
                 </div>
               )
             })}
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {channels.map((channel) => (
-              <div key={channel.label} className="rounded-[2rem] border border-white/10 bg-white/5 p-5 text-white">
-                <p className="text-base sm:text-base md:text-lg font-black uppercase tracking-[0.3em] text-white/50">Canal oficial</p>
-                <p className="mt-2 text-base font-black uppercase tracking-tight text-white">{channel.label}</p>
-              </div>
-            ))}
           </div>
         </div>
       </div>

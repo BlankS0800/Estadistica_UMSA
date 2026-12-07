@@ -7,14 +7,15 @@ function StudentsInternshipsOffersSection({
   onSearchChange,
   searchIcon: SearchIcon,
   postulateIcon,
+  header,
 }) {
   return (
     <section className="mx-auto max-w-[1536px] px-6 py-24 md:px-12">
       <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <StudentsSectionHeader
-          tag="Oportunidades"
-          title="Banco de plazas"
-          sub="Ofertas actuales habilitadas bajo convenios institucionales para la carrera."
+          tag={header?.tag || 'Oportunidades'}
+          title={header?.title || 'Banco de plazas'}
+          sub={header?.sub || 'Ofertas actuales habilitadas bajo convenios institucionales para la carrera.'}
         />
 
         <div className="relative w-full md:w-[360px]">
@@ -25,7 +26,7 @@ function StudentsInternshipsOffersSection({
             type="text"
             value={searchTerm}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Buscar empresa, rol o área..."
+            placeholder={header?.placeholder || 'Buscar empresa, rol o área...'}
             className="w-full rounded-full border-2 border-slate-200 bg-white py-4 pl-12 pr-6 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-[#001d3d] shadow-sm transition-all focus:border-[#001d3d] focus:outline-none"
           />
         </div>

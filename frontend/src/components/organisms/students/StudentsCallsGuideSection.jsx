@@ -1,6 +1,6 @@
 import StudentsSectionHeader from '../../molecules/students/StudentsSectionHeader'
 
-function StudentsCallsGuideSection({ steps }) {
+function StudentsCallsGuideSection({ steps, header }) {
   return (
     <section className="relative overflow-hidden border-y border-slate-200 bg-white px-6 py-20 md:px-10">
       <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'radial-gradient(#001d3d 1.1px, transparent 1.1px)', backgroundSize: '34px 34px' }} />
@@ -11,9 +11,9 @@ function StudentsCallsGuideSection({ steps }) {
 
       <div className="relative mx-auto max-w-[1280px]">
         <StudentsSectionHeader
-          tag="Procedimiento"
-          title="Guía de postulación"
-          sub="Sigue estos pasos para evitar observaciones y asegurar una entrega completa del expediente."
+          tag={header?.tag || 'Procedimiento'}
+          title={header?.title || 'Guía de postulación'}
+          sub={header?.sub || 'Sigue estos pasos para evitar observaciones y asegurar una entrega completa del expediente.'}
           center
         />
 

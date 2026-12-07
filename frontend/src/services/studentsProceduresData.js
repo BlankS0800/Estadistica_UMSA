@@ -219,42 +219,28 @@ export async function loadStudentsProceduresData() {
       placeholder: secMap.get('est_tramites_hero_placeholder') || studentsHero.placeholder,
     }
 
-    // 2. Systems
-    const dynamicSystems = studentsSystems.map((sys, idx) => {
-      const num = String(idx + 1).padStart(2, '0')
-      const tag = secMap.get(`est_tramites_sistema_${num}_tag`)
-      const title = secMap.get(`est_tramites_sistema_${num}_titulo`)
-      const caption = secMap.get(`est_tramites_sistema_${num}_caption`)
-      const url = secMap.get(`est_tramites_sistema_${num}_url`)
-      return {
-        ...sys,
-        tag: tag || sys.tag,
-        title: title || sys.title,
-        caption: caption || sys.caption,
-        href: url || sys.href,
-      }
-    })
-
     const dynamicProcedures = studentsProcedures.map((proc, idx) => {
-      const num = idx + 1
-      const title = secMap.get(`est_tramites_item_${num}_title`)
-      const tag = secMap.get(`est_tramites_item_${num}_tag`)
-      const desc = secMap.get(`est_tramites_item_${num}_desc`)
-      const reqsRaw = secMap.get(`est_tramites_item_${num}_reqs`)
+      const num = String(idx + 1).padStart(2, '0')
+      const k = `est_tramites_tarjeta_${num}_`
+      const reqsRaw = secMap.get(`${k}requisitos`)
       return {
         ...proc,
-        title: title || proc.title,
-        tag: tag || proc.tag,
-        desc: desc || proc.desc,
+        title: secMap.get(`${k}titulo`) || proc.title,
+        tag: secMap.get(`${k}etiqueta`) || proc.tag,
+        desc: secMap.get(`${k}descripcion`) || proc.desc,
         requirements: reqsRaw
           ? reqsRaw.split('\n').map((r) => r.trim()).filter(Boolean)
           : proc.requirements,
+        steps: proc.steps.map((st, j) => ({
+          t: secMap.get(`${k}paso_${j + 1}_titulo`) || st.t,
+          d: secMap.get(`${k}paso_${j + 1}_descripcion`) || st.d,
+        })),
       }
     })
 
     return {
       hero: dynamicHero,
-      systems: dynamicSystems,
+      systems: studentsSystems,
       procedures: dynamicProcedures,
       ui: studentsUi,
     }

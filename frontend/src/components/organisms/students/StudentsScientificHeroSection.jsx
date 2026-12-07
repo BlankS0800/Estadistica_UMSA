@@ -28,12 +28,15 @@ function StudentsScientificHeroSection({ hero }) {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/10 px-7 py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/20"
-        >
-          {hero.ctaLabel}
-        </button>
+        {/^(https?:\/\/|\/)/i.test(hero.ctaUrl || '') ? (
+          <a href={hero.ctaUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/10 px-7 py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/20">
+            {hero.ctaLabel}
+          </a>
+        ) : (
+          <button type="button" disabled className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/10 px-7 py-4 text-sm sm:text-base md:text-lg font-black uppercase tracking-widest text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white/20 cursor-not-allowed opacity-70">
+            {hero.ctaLabel}
+          </button>
+        )}
       </div>
 
       {LeftShape ? <LeftShape className="absolute -left-10 top-20 text-white/10" size={250} /> : null}

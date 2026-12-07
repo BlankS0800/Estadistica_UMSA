@@ -53,6 +53,7 @@ function StudentsCenterPage() {
         />
         <StudentsCenterServicesSection
           services={data.services}
+          header={data.servicesHeader}
           sectionHeaderComponent={StudentsCenterSectionHeader}
         />
         <StudentsCenterStructureSection
@@ -61,6 +62,7 @@ function StudentsCenterPage() {
         />
         <StudentsCenterLeadershipSection
           directiva={data.directivaCee}
+          header={data.leadershipHeader}
           delegadosHcf={data.delegadosHcf}
           delegadosAcademico={data.delegadosAcademico}
           sectionHeaderComponent={StudentsCenterSectionHeader}

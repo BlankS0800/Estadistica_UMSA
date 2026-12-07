@@ -2,7 +2,7 @@ import StudentsCenterSectionHeader from '../../molecules/students/StudentsCenter
 import StudentsScientificLineCard from '../../molecules/students/StudentsScientificLineCard'
 import StudentsScientificCard from '../../molecules/students/StudentsScientificCard'
 
-function StudentsScientificResearchSection({ researchLines, studyNodes }) {
+function StudentsScientificResearchSection({ researchLines, studyNodes, header }) {
   return (
     <section className="relative z-10 mx-auto -mt-16 max-w-[1536px] px-6 md:px-12">
       <div className="grid gap-8 lg:grid-cols-3">
@@ -13,9 +13,9 @@ function StudentsScientificResearchSection({ researchLines, studyNodes }) {
 
       <div className="mt-20 rounded-[3rem] border border-slate-200 bg-white p-8 shadow-xl md:p-10">
         <StudentsCenterSectionHeader
-          tag="Especialización"
-          title="Grupos de estudio estratégicos"
-          sub="Nodos de investigación donde la teoría se convierte en práctica con proyectos y experimentación real."
+          tag={header?.tag || 'Especialización'}
+          title={header?.title || 'Grupos de estudio estratégicos'}
+          sub={header?.sub || 'Nodos de investigación donde la teoría se convierte en práctica con proyectos y experimentación real.'}
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">

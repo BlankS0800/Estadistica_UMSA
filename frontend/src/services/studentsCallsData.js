@@ -237,6 +237,7 @@ export async function loadStudentsCallsData() {
           status: c.estado || fallback.status,
           icon,
           plazas: c.plazas || fallback.plazas,
+          link: c.enlace || '',
           requirements: fallback.requirements,
           steps: fallback.steps,
         }
@@ -244,26 +245,30 @@ export async function loadStudentsCallsData() {
     }
 
     const dynamicSteps = studentsCallsSteps.map((s, idx) => {
-      const num = idx + 1
+      const num = String(idx + 1).padStart(2, '0')
       return {
         ...s,
-        title: secMap.get(`est_aux_paso_${num}_titulo`) || s.title,
-        desc: secMap.get(`est_aux_paso_${num}_desc`) || s.desc,
+        title: secMap.get(`est_aux_proceso_paso_${num}_titulo`) || s.title,
+        desc: secMap.get(`est_aux_proceso_paso_${num}_descripcion`) || s.desc,
       }
     })
-
-    const dynamicRequirements = studentsCallsRequirements.map((r, idx) => {
-      const num = idx + 1
-      return {
-        ...r,
-        title: secMap.get(`est_aux_req_${num}_titulo`) || r.title,
-        desc: secMap.get(`est_aux_req_${num}_desc`) || r.desc,
-      }
-    })
+    const dynamicRequirements = studentsCallsRequirements
+    const listHeader = {
+      tag: secMap.get('est_aux_lista_etiqueta'),
+      title: secMap.get('est_aux_lista_titulo'),
+      sub: secMap.get('est_aux_lista_subtitulo'),
+    }
+    const guideHeader = {
+      tag: secMap.get('est_aux_proceso_etiqueta'),
+      title: secMap.get('est_aux_proceso_titulo'),
+      sub: secMap.get('est_aux_proceso_subtitulo'),
+    }
 
     return {
       hero: dynamicHero,
       calls: dynamicCalls,
+      listHeader,
+      guideHeader,
       steps: dynamicSteps,
       requirements: dynamicRequirements,
       ui: studentsCallsUi,

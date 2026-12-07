@@ -252,6 +252,7 @@ export async function loadStudentsScientificSocietyData() {
       ],
       description: secMap.get('est_sociedad_hero_descripcion') || studentsScientificHero.description,
       ctaLabel: secMap.get('est_sociedad_hero_cta') || studentsScientificHero.ctaLabel,
+      ctaUrl: (secMap.get('est_sociedad_hero_cta_url') || '').trim(),
     }
 
     // 2. Líneas de Investigación (Matriz Científica)
@@ -279,52 +280,28 @@ export async function loadStudentsScientificSocietyData() {
       }))
     }
 
-    const dynamicNodes = studyNodes.map((n, idx) => {
-      const num = idx + 1
-      return {
-        ...n,
-        title: secMap.get(`est_sociedad_nodo_${num}_titulo`) || n.title,
-        tag: secMap.get(`est_sociedad_nodo_${num}_tag`) || n.tag,
-        desc: secMap.get(`est_sociedad_nodo_${num}_desc`) || n.desc,
-      }
+    const grp = (p) => ({
+      tag: secMap.get(`est_sociedad_${p}_etiqueta`),
+      title: secMap.get(`est_sociedad_${p}_titulo`),
+      sub: secMap.get(`est_sociedad_${p}_subtitulo`),
     })
-
-    const dynamicBenefits = benefits.map((b, idx) => {
-      const num = idx + 1
-      return {
-        ...b,
-        title: secMap.get(`est_sociedad_ben_${num}_titulo`) || b.title,
-        desc: secMap.get(`est_sociedad_ben_${num}_desc`) || b.desc,
-      }
-    })
-
-    const dynamicSteps = admissionSteps.map((s, idx) => {
-      const num = idx + 1
-      return {
-        ...s,
-        title: secMap.get(`est_sociedad_paso_${num}_titulo`) || s.title,
-        desc: secMap.get(`est_sociedad_paso_${num}_desc`) || s.desc,
-      }
-    })
-
-    const dynamicJournals = journals.map((j, idx) => {
-      const num = idx + 1
-      return {
-        ...j,
-        title: secMap.get(`est_sociedad_rev_${num}_titulo`) || j.title,
-        desc: secMap.get(`est_sociedad_rev_${num}_desc`) || j.desc,
-      }
-    })
-
-    const dynamicTestimonials = societyTestimonials.map((t, idx) => {
-      const num = idx + 1
-      return {
-        ...t,
-        name: secMap.get(`est_sociedad_test_${num}_nombre`) || t.name,
-        role: secMap.get(`est_sociedad_test_${num}_cargo`) || t.role,
-        quote: secMap.get(`est_sociedad_test_${num}_texto`) || t.quote,
-      }
-    })
+    const pad = (i) => String(i + 1).padStart(2, '0')
+    const dynamicNodes = studyNodes.map((n, idx) => ({
+      ...n,
+      title: secMap.get(`est_sociedad_grupo_${pad(idx)}_titulo`) || n.title,
+      desc: secMap.get(`est_sociedad_grupo_${pad(idx)}_descripcion`) || n.desc,
+    }))
+    const dynamicBenefits = benefits.map((b, idx) => ({
+      ...b,
+      title: secMap.get(`est_sociedad_ventaja_${pad(idx)}_titulo`) || b.title,
+      desc: secMap.get(`est_sociedad_ventaja_${pad(idx)}_descripcion`) || b.desc,
+    }))
+    const dynamicSteps = admissionSteps.map((s, idx) => ({
+      ...s,
+      title: secMap.get(`est_sociedad_proceso_paso_${pad(idx)}_titulo`) || s.title,
+      desc: secMap.get(`est_sociedad_proceso_paso_${pad(idx)}_descripcion`) || s.desc,
+    }))
+    const headers = { research: grp('grupos'), benefits: grp('ventajas'), steps: grp('proceso') }
 
     const dynamicMembersMeta = {
       eyebrow: secMap.get('est_sociedad_miembros_etiqueta') || membersMetaDefault.eyebrow,
@@ -344,9 +321,10 @@ export async function loadStudentsScientificSocietyData() {
       studyNodes: dynamicNodes,
       benefits: dynamicBenefits,
       admissionSteps: dynamicSteps,
+      headers,
       papers: dynamicPapers,
-      journals: dynamicJournals,
-      societyTestimonials: dynamicTestimonials,
+      journals: journals,
+      societyTestimonials,
       societyMapNodes,
       societyUi,
       membersMeta: dynamicMembersMeta,

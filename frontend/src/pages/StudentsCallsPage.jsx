@@ -56,10 +56,10 @@ function StudentsCallsPage() {
         />
         <StudentsCallsListSection
           calls={filteredCalls}
-          viewIcon={data.ui.cardViewIcon}
+          header={data.listHeader}
           downloadIcon={data.ui.cardDownloadIcon}
         />
-        <StudentsCallsGuideSection steps={data.steps} />
+        <StudentsCallsGuideSection steps={data.steps} header={data.guideHeader} />
       </div>
     </div>
   )
